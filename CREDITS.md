@@ -38,3 +38,9 @@
 ## 07 작동 방식 (s-fl)
 - SVG 도식·애니메이션은 코드로 직접 작성. 시나리오는 개념 예시.
 - 근거: 데스크탑 앱도 모델은 클라우드 API에서 실행, 도구 실행만 로컬(Claude Code Docs platforms) · 웹 에이전트는 클라우드 샌드박스/가상 컴퓨터에서 실행(Claude Code on the web, Codex Cloud, ChatGPT agent).
+
+## 08 Gemini 웹앱 vs Antigravity (s-gm)
+- 로고: Gemini sparkle (gstatic.com/lamda/images, gemini.google 공식 페이지) · Antigravity 로고 (antigravity.google/assets/image/antigravity-logo.png). 상표 © Google. 교육용 발표에서 제품 식별 목적으로만 사용.
+- Gemini Spark(24/7 클라우드 에이전트, Gemini 3.5, Antigravity 하네스 기반): blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app (2026.5.19) · blog.google I/O 2026 100가지 발표.
+- Gemini macOS 앱 Spark 로컬 파일 작업(2026.6.30, Ultra·영어): gemini.google/release-notes
+- Antigravity 2.0 / IDE / CLI: cloud.google.com/blog "Choosing your surface" (2026.6.10)
