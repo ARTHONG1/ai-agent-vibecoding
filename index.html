@@ -339,6 +339,64 @@
     <b>주의:</b> 네이버·쿠팡과 충돌, 과기정통부 AI 에이전트 안전 회의(12.4), 뮤즈 민감정보 노출 보도(로이터).
   </aside>
 </section>
+<!-- 10 스킬이 뭔가요 -->
+<section class="slide" id="s-sk" data-title="스킬(SKILL)이 뭔가요">
+  <div class="sk-head">
+    <div class="kicker">10 · Agent Skills</div>
+    <h2>AI에게 주는 <span class="grad">업무 매뉴얼</span>, 스킬</h2>
+    <p class="sk-sub">한 번 써 두면, AI가 필요할 때 알아서 꺼내 쓴다</p>
+  </div>
+  <div class="sk-row">
+    <div class="sk-folder f">
+      <div class="sk-tab">가정통신문 /</div>
+      <ul class="sk-tree">
+        <li class="on"><i class="doc"></i>SKILL.md <em>필수 · 매뉴얼</em></li>
+        <li><i class="doc"></i>학교양식.hwp <em>선택 · 양식</em></li>
+        <li><i class="dir"></i>scripts / <em>선택 · 도구</em></li>
+      </ul>
+      <div class="sk-cap">스킬 = <b>폴더 하나</b></div>
+    </div>
+    <div class="sk-arrow"></div>
+    <div class="sk-doc f">
+      <div class="sk-dh"><span>SKILL.md</span><small>그냥 글</small></div>
+      <div class="sk-meta">
+        <div><b>이름</b>가정통신문</div>
+        <div><b>언제</b>가정통신문을 쓸 때</div>
+      </div>
+      <ol class="sk-steps">
+        <li>학교 양식을 연다</li>
+        <li>날짜 · 장소는 표로 정리</li>
+        <li>맞춤법 검사 후 저장</li>
+      </ol>
+      <div class="sk-cap"><b class="y">코딩이 아니라 글쓰기</b></div>
+    </div>
+    <div class="sk-side f">
+      <div class="sk-pt"><b>신규 선생님께 드리는<br>인수인계 파일</b>처럼</div>
+      <div class="sk-pt sm">매번 말로 설명 ✕<br>파일 하나 건네기 ○</div>
+      <button class="primary sk-play" data-v="kS1MJFZWMq4" data-cap="Creating custom Skills with Claude · Anthropic 공식 (48초)">▶ 48초 데모 보기</button>
+    </div>
+  </div>
+  <div class="sk-where f">
+    <div class="sk-wt">어디에서 쓰나 <span>한 번 만들면 여러 AI에서 같이 쓰는 <b>공개 표준</b></span></div>
+    <div class="sk-chips">
+      <span><img src="assets/logos/si-claude.svg" alt="">Claude</span>
+      <span><img src="assets/logos/si-openai.svg" alt="">Codex</span>
+      <span><img src="assets/logos/gemini-sparkle.svg" alt="">Gemini CLI</span>
+      <span><img src="assets/logos/antigravity-logo.png" alt="">Antigravity</span>
+      <span><img src="assets/logos/si-cursor.svg" alt="">Cursor</span>
+      <span><img src="assets/logos/si-githubcopilot.svg" alt="">GitHub Copilot</span>
+    </div>
+  </div>
+  <div class="sk-src">출처: agentskills.io (Agent Skills 공개 표준) · anthropic.com · 영상 © Anthropic · 로고 © 각 회사 · 가정통신문 매뉴얼은 개념 예시</div>
+  <div class="pm-modal" id="skModal"><div class="pm-mbox"><div class="pm-mv" id="skMv"></div><div class="pm-mcap"><span id="skCap"></span><button id="skClose">닫기 ✕</button></div></div></div>
+  <aside class="notes">
+    <b>핵심:</b> 스킬 = SKILL.md 한 장이 든 폴더. 이름·언제 쓰는지·작업 순서를 글로 적는다. 필요하면 양식·스크립트도 함께.<br>
+    <b>작동:</b> AI는 평소 스킬의 이름·설명만 기억 → 관련 부탁이 오면 본문을 펼쳐 읽고 그대로 일한다(점진적 공개). 그래서 많이 깔아도 가볍다.<br>
+    <b>어디서:</b> Anthropic이 처음 공개, 지금은 agentskills.io 공개 표준. Claude · Codex · Gemini CLI · Cursor · GitHub Copilot 등, 이 발표를 만든 Antigravity도 지원.<br>
+    <b>비유:</b> 신규 선생님께 인수인계 파일을 건네는 것. 클릭 4번으로 폴더 → 매뉴얼 → 비유 → 쓰이는 곳. 영상 48초.
+  </aside>
+</section>
+
 
 
 
@@ -356,6 +414,7 @@
 <script src="computer-use.js"></script>
 <script src="flow-sim.js"></script>
 <script src="pm-sim.js"></script>
+<script src="skill.js"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체

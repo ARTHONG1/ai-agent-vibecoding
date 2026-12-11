@@ -51,3 +51,9 @@
 - 수치·사실: 연합뉴스 yna.co.kr/view/AKR20261113158900017 · Korea Herald koreaherald.com/article/10958329 (약 70만 명, 2026.12.3) · 헤럴드경제 biz.heraldcorp.com/article/10966479 (11월 MAU, 모바일인덱스) · 한국경제 hankyung.com/article/2026111574381 · pickle.com
 - Muse: about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/ · axios.com/2026/09/08/meta-debuts-muse-personal-ai-agent · Reuters · AP
 - KTX 예매 시나리오, 좌석·금액(59,800원)은 구조 설명용 개념 예시. 뮤즈의 비밀번호 저장 위치는 공식 확인되지 않아 표시하지 않음.
+
+## 10 스킬이 뭔가요 (s-sk)
+- 정의·구조·지원 제품: agentskills.io (Agent Skills 공개 표준 — "SKILL.md가 든 폴더", "한 번 만들어 여러 에이전트에서 재사용")
+- 영상(YouTube 임베드): Anthropic 공식「Creating custom Skills with Claude」kS1MJFZWMq4 (48초)
+- 로고: Claude · OpenAI · Cursor · GitHub Copilot — Simple Icons(CC0) 경로, 상표 © 각 회사 / Gemini · Antigravity © Google
+- 가정통신문 매뉴얼은 설명용 개념 예시
