@@ -345,3 +345,10 @@ body.overview #ov{display:grid}
 .hn-pick button{font-size:17px;padding:8px 14px}
 .hn-lb{width:max-content}
 .hn-lb.big b{font-size:30px;line-height:1.2}
+/* 05 v3 실물 3D · 단계 자막 */
+.hn-cap{position:absolute;left:50%;bottom:150px;transform:translate(-50%,12px);max-width:1180px;width:max-content;padding:16px 28px 16px 20px;border-radius:16px;background:rgba(8,10,20,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);font-size:27px;font-weight:600;line-height:1.4;color:#e8eaf6;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;display:flex;gap:16px;align-items:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.hn-cap.show{opacity:1;transform:translate(-50%,0)}
+.hn-cap i{font-style:normal;flex:none;min-width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#05060f;font-weight:900;font-size:22px}
+.hn-cap b{color:var(--c)}
+#hnRaw > div.now{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.hn-lb{transition:opacity .4s}
