@@ -22,3 +22,8 @@
 - 영상: Anthropic 공식 YouTube, 2024-10-22 — "Claude | Computer use for coding" (vH2f7cjXjKI, 3:03), "…for automating operations" (ODaHJzOyVCQ, 2:03), "…for orchestrating tasks" (jqx18KgIzAE, 2:04). YouTube 임베드로 재생(파일 미보관).
 - 설명 문구 근거: anthropic.com/news/3-5-models-and-computer-use (2024-10-22) — "use computers the way people do—by looking at a screen, moving a cursor, clicking buttons, and typing text", OSWorld 14.9%.
 - 정의 근거: anthropic.com/research/building-effective-agents (2024-12-19).
+
+## 05 하네스 해부도 (s-hn)
+- 3D 오브젝트: Three.js로 직접 생성(외부 이미지·모델 없음).
+- 근거: ReAct arXiv 2210.03629 (2022.10.6) · OpenAI 함수 호출 (2023.6.13) · Anthropic computer use (2024.10.22, 픽셀 세기 훈련: anthropic.com/news/developing-computer-use) · MCP (2024.11.25, anthropic.com/news/model-context-protocol).
+- 시나리오·도구 이름은 개념 예시.
