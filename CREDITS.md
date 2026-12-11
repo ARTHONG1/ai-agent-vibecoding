@@ -44,3 +44,10 @@
 - Gemini Spark(24/7 클라우드 에이전트, Gemini 3.5, Antigravity 하네스 기반): blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app (2026.5.19) · blog.google I/O 2026 100가지 발표.
 - Gemini macOS 앱 Spark 로컬 파일 작업(2026.6.30, Ultra·영어): gemini.google/release-notes
 - Antigravity 2.0 / IDE / CLI: cloud.google.com/blog "Choosing your surface" (2026.6.10)
+
+## 09 피클 · 뮤즈 (s-pm)
+- 아이콘: Pickle 앱 아이콘(App Store id 6795790129) © Pickle · Muse from Meta 앱 아이콘(App Store id 6760173601) © Meta
+- 영상(YouTube 임베드): 크랩 KLAB「한국을 뒤집어 놓은 AI 비서의 정체｜크랩」INzmDe0wrGM · Muse 공식「Take the full tour of Muse」wHn0hTjvFoo
+- 수치·사실: 연합뉴스 yna.co.kr/view/AKR20261113158900017 · Korea Herald koreaherald.com/article/10958329 (약 70만 명, 2026.12.3) · 헤럴드경제 biz.heraldcorp.com/article/10966479 (11월 MAU, 모바일인덱스) · 한국경제 hankyung.com/article/2026111574381 · pickle.com
+- Muse: about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/ · axios.com/2026/09/08/meta-debuts-muse-personal-ai-agent · Reuters · AP
+- KTX 예매 시나리오, 좌석·금액(59,800원)은 구조 설명용 개념 예시. 뮤즈의 비밀번호 저장 위치는 공식 확인되지 않아 표시하지 않음.

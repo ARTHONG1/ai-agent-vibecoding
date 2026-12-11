@@ -294,6 +294,52 @@
     <b>참고:</b> Gemini macOS 앱에도 Spark가 들어와 로컬 파일 작업 가능(2026.6.30, 현재 Ultra·영어 한정). 발표에서는 단순화.
   </aside>
 </section>
+<!-- 09 피클 · 뮤즈 -->
+<section class="slide" id="s-pm" data-title="피클 · 뮤즈 · 일은 클라우드, 열쇠는 폰">
+  <div class="pm-head">
+    <div class="kicker">09 · Pickle &amp; Muse</div>
+    <h2>일은 <span class="c">클라우드</span>에서, 열쇠는 <span class="y">내 폰</span>에</h2>
+  </div>
+  <div class="pm-main">
+    <div class="pm-cards">
+      <div class="pm-card" data-app="pickle">
+        <img src="assets/logos/pickle-icon.png" alt="Pickle 앱 아이콘">
+        <div class="pm-nm">Pickle <span>피클</span></div>
+        <div class="pm-one">한국인이 만든 개인 AI 비서<br><b>출시 2달 만에 70만 명</b></div>
+        <button class="pm-demo" data-v="INzmDe0wrGM" data-cap="한국을 뒤집어 놓은 AI 비서의 정체 · 크랩 KLAB">▶ 데모 보기</button>
+      </div>
+      <div class="pm-card" data-app="muse">
+        <img src="assets/logos/muse-icon.png" alt="Muse 앱 아이콘">
+        <div class="pm-nm">Muse <span>뮤즈</span></div>
+        <div class="pm-one">메타의 개인 AI 에이전트<br><b>12월 10일 한국 출시</b></div>
+        <button class="pm-demo" data-v="wHn0hTjvFoo" data-cap="Take the full tour of Muse · Muse 공식">▶ 데모 보기</button>
+      </div>
+    </div>
+    <div class="pm-simw">
+      <div class="pm-tabs"><button class="on" data-m="pickle">피클</button><button data-m="muse">뮤즈</button><span class="pm-req">부탁: "다음 주 토요일 서울→부산 KTX 예매해 줘" <small>(개념 예시)</small></span></div>
+      <div class="pm-box">
+        <svg class="pm-svg" id="pmSvg" viewBox="0 0 1240 660"></svg>
+        <div class="pm-gate" id="pmGate"><span id="pmGateT">59,800원 결제할까요?</span><button class="primary" id="pmOk">승인</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="pm-bot">
+    <button class="primary" id="pmNext">▶ 1단계</button>
+    <button id="pmReset">↺</button>
+    <div class="pm-now" id="pmNow">▶를 누르면 한 단계씩 진행</div>
+    <div class="pm-end" id="pmEnd">AI가 잘하는 이유 = <b>더 많이 맡겨서</b> · 그래서 <b class="y">열쇠와 승인은 내 손에</b></div>
+  </div>
+  <div class="pm-src">출처: 연합뉴스(2026.11.13) · Korea Herald(2026.12.3) · 헤럴드경제(모바일인덱스) · pickle.com · about.fb.com(2026.9.8) · Axios · 아이콘 © Pickle · © Meta · 영상 © 크랩 KLAB · © Meta</div>
+  <div class="pm-modal" id="pmModal"><div class="pm-mbox"><div class="pm-mv" id="pmMv"></div><div class="pm-mcap"><span id="pmCap"></span><button id="pmClose">닫기 ✕</button></div></div></div>
+  <aside class="notes">
+    <b>핵심:</b> 피클·뮤즈는 폰에 설치하는 앱이지만 실제 일은 클라우드(AI의 컴퓨터·브라우저)에서 한다. 앱은 창문.<br>
+    <b>피클:</b> 2024 한국인 팀 창업(YC W25, 대표 박채근). 10.14 한국 베타 → 약 70만 명(Korea Herald 12.3), 11월 MAU 57.7만(전월 약 17배). 비밀번호·카드는 폰 금고에 암호화, AI에게 넘기지 않음. 결제·예약 전 승인.<br>
+    <b>뮤즈:</b> 메타, 미국 9.8 출시·40일 1천만 다운로드, 한국 12.10. Muse Secure VM(전용 클라우드 컴퓨터)에서 브라우저 작업, Sentinel이 허용·차단·사용자에게 묻기. (비밀번호 저장 위치는 공식 확인 안 됨)<br>
+    <b>왜 웹앱 AI보다 잘하나:</b> 내 로그인 열쇠·세밀한 권한·승인, 전화·메시지 같은 더 많은 손, 오래 일하고 기억함. 더 많이 맡기니 더 잘함 → 열쇠·승인은 내 손에.<br>
+    <b>주의:</b> 네이버·쿠팡과 충돌, 과기정통부 AI 에이전트 안전 회의(12.4), 뮤즈 민감정보 노출 보도(로이터).
+  </aside>
+</section>
+
 
 
 
@@ -309,6 +355,7 @@
 <script src="vs-agent.js"></script>
 <script src="computer-use.js"></script>
 <script src="flow-sim.js"></script>
+<script src="pm-sim.js"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
