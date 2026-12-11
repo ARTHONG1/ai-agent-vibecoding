@@ -34,3 +34,7 @@
 - ChatGPT Work(데스크탑 앱에서 로컬 파일·앱·브라우저): help.openai.com/en/articles/20001275-chatgpt-work-and-codex
 - Antigravity 2.0 / CLI / IDE / SDK: cloud.google.com/blog (2026.6.10 "Choosing your surface") · blog.google I/O 2026 (2026.5.19)
 - 사례(학부모 안내문)는 개념 예시.
+
+## 07 작동 방식 (s-fl)
+- SVG 도식·애니메이션은 코드로 직접 작성. 시나리오는 개념 예시.
+- 근거: 데스크탑 앱도 모델은 클라우드 API에서 실행, 도구 실행만 로컬(Claude Code Docs platforms) · 웹 에이전트는 클라우드 샌드박스/가상 컴퓨터에서 실행(Claude Code on the web, Codex Cloud, ChatGPT agent).

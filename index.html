@@ -174,25 +174,25 @@
 <section class="slide" id="s-wd" data-title="웹앱 vs 데스크탑">
   <div class="wd-head">
     <div class="kicker">06 · Web vs Desktop</div>
-    <h2>웹앱은 내가 AI에게 <span class="wd-c">찾아가고</span>,<br>데스크탑은 AI가 <span class="wd-v">내 컴퓨터로 들어온다</span></h2>
+    <h2>웹앱은 AI가 <span class="wd-c">자기 컴퓨터</span>에서,<br>데스크탑은 AI가 <span class="wd-v">내 컴퓨터</span>에서 일한다</h2>
   </div>
   <div class="wd-tb">
     <div class="wd-hc"></div>
     <div class="wd-hc wd-web">
       <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36"/></svg>
-      <div><b>웹앱</b><small>브라우저 · 클라우드</small></div>
+      <div><b>웹앱</b><small>브라우저 · 클라우드 가상 컴퓨터</small></div>
     </div>
     <div class="wd-hc wd-desk">
       <svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="22" rx="2"/><path d="M4 38h40M18 32l-2 6M30 32l2 6"/></svg>
       <div><b>데스크탑 앱</b><small>내 컴퓨터에 설치</small></div>
     </div>
 
-    <div class="wd-k">AI가 일하는 곳</div><div class="wd-x">회사 서버 (클라우드)</div><div class="wd-x win-d">내 컴퓨터</div>
-    <div class="wd-k">내 파일</div><div class="wd-x">올려 준 것만</div><div class="wd-x win-d">허락한 폴더를 직접</div>
-    <div class="wd-k">내 프로그램</div><div class="wd-x">연결된 서비스만</div><div class="wd-x win-d">화면을 보고 직접 조작</div>
-    <div class="wd-k">결과물</div><div class="wd-x">다운로드해서 내가 정리</div><div class="wd-x win-d">내 폴더에 바로 저장</div>
-    <div class="wd-k">컴퓨터를 끄면</div><div class="wd-x win-w">클라우드에서 계속 일함</div><div class="wd-x">멈춤</div>
-    <div class="wd-k">시작하기</div><div class="wd-x win-w">설치 없이 바로</div><div class="wd-x">설치 · 권한 설정 필요</div>
+    <div class="wd-k">AI가 일하는 곳</div><div class="wd-x wd-n">AI의 가상 컴퓨터 (클라우드)</div><div class="wd-x wd-n">내 컴퓨터</div>
+    <div class="wd-k">내 파일</div><div class="wd-x">올리고 · 내려받아야</div><div class="wd-x win-d">허락한 폴더에서 바로</div>
+    <div class="wd-k">내 프로그램 (한글 등)</div><div class="wd-x">그 컴퓨터엔 없음</div><div class="wd-x win-d">그대로 사용</div>
+    <div class="wd-k">내 로그인 (나이스·메일)</div><div class="wd-x">없음 · 새로 로그인</div><div class="wd-x win-d">로그인된 상태 그대로</div>
+    <div class="wd-k">내 컴퓨터를 끄면</div><div class="wd-x win-w">계속 일함</div><div class="wd-x">멈춤</div>
+    <div class="wd-k">AI가 실수하면</div><div class="wd-x win-w">내 컴퓨터와 분리돼 안전</div><div class="wd-x">승인이 꼭 필요</div>
 
     <div class="wd-k wd-pk">대표 제품</div>
     <div class="wd-x wd-pr"><span>claude.ai</span><span>chatgpt.com</span><span>gemini.google.com</span></div>
@@ -205,11 +205,45 @@
   </div>
   <div class="wd-src">출처: Claude Code Docs · Claude Academy · OpenAI Help Center · Google Cloud Blog (2026)</div>
   <aside class="notes">
-    <b>핵심:</b> 차이는 AI가 '어디서' 일하느냐. 웹앱은 회사 서버에서 일하니 자료를 내가 올리고 결과를 내가 받아 옮긴다. 데스크탑은 AI가 내 컴퓨터 안에서 허락한 폴더·프로그램을 직접 다룬다.<br>
-    <b>균형:</b> 위 4줄은 데스크탑이 유리, 아래 2줄(끄면 계속 / 설치 없이)은 웹이 유리. 무조건 하나가 낫다가 아님. 강력한 만큼 '승인'(5장 차단기)이 중요.<br>
-    <b>근거:</b> Claude Cowork의 로컬 폴더·컴퓨터 사용은 데스크탑 앱 필요 · ChatGPT Work는 데스크탑 앱에서 로컬 파일·앱 사용 · Claude Code 웹은 접속을 끊어도 계속 실행.
+    <b>핵심:</b> 둘 다 AI가 '컴퓨터를 쓰며' 일한다. 차이는 누구의 컴퓨터냐. 웹앱 에이전트는 회사 서버의 가상 컴퓨터(VM·샌드박스)에서, 데스크탑 앱은 내 컴퓨터에서.<br>
+    <b>그래서:</b> 웹앱은 내 파일을 올리고 결과를 내려받아야 하고, 그 컴퓨터엔 한글·내 로그인이 없다. 대신 내 컴퓨터를 꺼도 계속 일하고, 실수해도 내 컴퓨터는 안전. 데스크탑은 내 폴더·프로그램·로그인을 그대로 쓰지만 강력한 만큼 승인(5장 차단기)이 중요.<br>
+    <b>근거:</b> ChatGPT agent는 자체 가상 컴퓨터 사용 · Claude Code 웹/Codex Cloud는 클라우드 샌드박스, 접속을 끊어도 계속 · Cowork 로컬 폴더·컴퓨터 사용과 ChatGPT Work 로컬 파일·앱은 데스크탑 앱 필요.
   </aside>
 </section>
+
+<!-- 07 작동 방식: 웹앱 vs 데스크탑 -->
+<section class="slide" id="s-fl" data-title="작동 방식 · 웹앱 vs 데스크탑">
+  <div class="fl-head">
+    <div class="kicker">07 · How it works</div>
+    <h2>같은 부탁, 두 가지 <span class="grad">작동 방식</span></h2>
+    <div class="fl-req">부탁: "바탕화면 안내문 폴더의 파일들, 날짜를 12월 20일로 고쳐 줘"</div>
+  </div>
+  <div class="fl-pans">
+    <div class="fl-pan web" id="flWeb">
+      <div class="fl-t"><b>웹앱</b><span>손(하네스)과 작업 컴퓨터가 클라우드에</span></div>
+      <svg class="fl-svg" viewBox="0 0 800 620"></svg>
+      <div class="fl-st"><span class="fl-now">대기 중</span><span class="fl-cnt">선생님이 한 일 <b>0</b></span></div>
+    </div>
+    <div class="fl-pan desk" id="flDesk">
+      <div class="fl-t"><b>데스크탑 앱</b><span>손(하네스)과 작업 컴퓨터가 내 컴퓨터에</span></div>
+      <svg class="fl-svg" viewBox="0 0 800 620"></svg>
+      <div class="fl-st"><span class="fl-now">대기 중</span><span class="fl-cnt">선생님이 한 일 <b>0</b></span></div>
+      <div class="fl-gate" id="flGate"><span>AI: "안내문 폴더를 열어도 될까요?"</span><button class="primary" id="flOk">승인</button></div>
+    </div>
+  </div>
+  <div class="fl-bot">
+    <button class="primary" id="flRun">▶ 시작</button>
+    <button id="flReset">↺ 처음부터</button>
+    <div class="fl-end" id="flEnd">두뇌는 같은 곳, <b>손이 있는 곳</b>이 다르다</div>
+  </div>
+  <aside class="notes">
+    <b>핵심:</b> 두 방식 모두 두뇌(LLM)는 회사 서버. 차이는 5장의 하네스(손)와 실제 작업하는 컴퓨터의 위치.<br>
+    <b>왼쪽 웹앱:</b> 생각→행동→관찰 고리가 클라우드 안(AI의 가상 컴퓨터)에서만 돈다. 내 파일은 선생님이 올리고, 결과도 선생님이 내려받아 저장.<br>
+    <b>오른쪽 데스크탑:</b> 하네스가 내 컴퓨터에 설치된 앱. 두뇌가 클라우드에서 생각하면, 손이 내 폴더·한글을 직접 연다. 그래서 처음에 승인(5장 차단기)이 필요. 선생님은 승인 1번.<br>
+    ▶ 시작 → 오른쪽에서 승인 버튼을 직접 누르세요.
+  </aside>
+</section>
+
 
 
 </div>
@@ -222,6 +256,7 @@
 <script src="instructor-data.js"></script>
 <script src="vs-agent.js"></script>
 <script src="computer-use.js"></script>
+<script src="flow-sim.js"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
