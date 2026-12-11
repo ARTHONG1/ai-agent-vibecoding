@@ -26,7 +26,7 @@ const W = 1400, H = 1080;
 const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.setSize(W, H, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, W / H, .1, 200);
 const CAM0 = new THREE.Vector3(0, 22, 22), LOOK0 = new THREE.Vector3(0, 0, 2.2);
 cam.position.copy(CAM0); cam.lookAt(LOOK0);
@@ -45,7 +45,7 @@ const root = new THREE.Group(); root.scale.setScalar(.72); scene.add(root);
 const M = {
   metal: (c = 0xc9ced8, r = .28) => new THREE.MeshStandardMaterial({ color: c, metalness: 1, roughness: r }),
   plastic: (c, r = .45) => new THREE.MeshPhysicalMaterial({ color: c, metalness: 0, roughness: r, clearcoat: .6, clearcoatRoughness: .25 }),
-  paper: (map) => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .9, map }),
+  paper: (map) => new THREE.MeshStandardMaterial(map ? { color: 0xffffff, roughness: .9, map } : { color: 0xf4f1ea, roughness: .9 }),
   glass: () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .04, transmission: 1, thickness: .6, ior: 1.45, transparent: true, opacity: 1, envMapIntensity: 1.4, clearcoat: 1 }),
   glow: c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1.5, roughness: .4 })
 };
