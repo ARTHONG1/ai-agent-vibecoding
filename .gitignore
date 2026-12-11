@@ -1,0 +1,9 @@
+# 공개 배포 제외: 백업·조사 메모·미사용 자산
+_backup*/
+*.backup*
+2026-12-11-*.md
+instructor.js
+videos/
+images/eniac.jpg
+images/karpathy.webp
+.DS_Store

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent와 바이브코딩</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="s-cover" data-title="표지">
+  <canvas class="bg" id="swarm"></canvas>
+  <h1 class="sr-only">AI Agent와 바이브코딩</h1>
+  <div class="cv-kicker kicker">2026 · Keynote</div>
+  <div class="cv-hint" id="cvHint"><span class="key">SPACE</span> 에이전트 소집</div>
+  <div class="cv-sub f">
+    <p class="lead">말로 만드는 소프트웨어의 시대</p>
+    <p class="cv-meta mono"><span id="cvCount">0</span> agents · self-organized</p>
+  </div>
+  <aside class="notes">
+    <b>대기:</b> 입장하는 동안 그대로 둡니다. 빛 입자 하나하나가 '에이전트'입니다.<br>
+    <b>오프닝:</b> 스페이스 → 흩어져 있던 에이전트들이 모여 "AI Agent"를 쓰고, 다시 흩어져 최종 제목을 완성합니다.<br>
+    <b>시연:</b> 마우스로 제목을 휘저으면 흩어졌다가 스스로 복구됩니다(=에이전트의 자기 수정 루프). 클릭하면 충격파.<br>
+    멘트: "지시 한 번에, 수천 개의 작은 에이전트가 스스로 협력해 결과물을 만듭니다. 오늘 이야기가 바로 이겁니다."
+  </aside>
+</section>
+
+<!-- 02 강사 소개 A: 활동 은하수 (WebGL) -->
+<section class="slide" id="s-me" data-title="강사 소개 · 활동 은하수">
+  <div class="gx-side">
+    <div class="gx-prof">
+      <div class="gx-ava"><img src="images/instructor/profile.png" alt="홍찬우 캐릭터"></div>
+      <div><h1 class="gx-name">홍찬우 <small>회장</small></h1><p class="gx-tag">에듀테크로 교실을 변화시키는 교사</p><p class="gx-org mono">인천봉수초 · ACE 연구회</p></div>
+    </div>
+    <div class="gx-tabs" id="gxTabs"><button data-t="act" class="on">주요 활동 <b>122</b></button><button data-t="award">수상 이력 <b>10</b></button><button data-t="book">대표 저서 <b>3</b></button></div>
+    <div class="gx-list" id="gxList"></div>
+  </div>
+  <div class="gx-panel" id="gxPanel">
+    <div class="gx-view" id="gxView">
+      <canvas id="gxCv"></canvas>
+      <div class="gx-title"><h3>활동 은하수</h3><p id="gxSub">활동 122건 · 별 122개</p></div>
+      <button class="gx-icon gx-wide" id="gxWide" title="크게 보기">⛶</button>
+      <div class="gx-ring" id="gxRing"></div>
+      <div class="gx-tip" id="gxTip"></div>
+    </div>
+    <div class="gx-bar">
+      <button id="gxPause">움직임 멈춤</button><button id="gxForm">은하수 형성</button><button id="gxTour">▶ 자동 투어</button>
+      <span class="gx-years" id="gxYears"><button data-y="all" class="on">전체</button><button data-y="2023">2023</button><button data-y="2024">2024</button><button data-y="2025">2025</button><button data-y="2026">2026</button></span>
+      <span class="gx-nav"><button class="gx-icon" id="gxPrev">←</button><button class="gx-icon" id="gxNext">→</button></span>
+    </div>
+    <div class="gx-info" id="gxInfo"><span class="yr mono" id="gxYr">2023 → 2026</span><p class="t" id="gxT">별을 눌러 활동을 확인하세요</p><p class="d" id="gxD">별 하나 = 실제 활동 하나 · 안쪽에서 바깥쪽으로 시간이 흐릅니다</p></div>
+  </div>
+  <div class="credit">Source: classddok.com/about · 홍찬우 프로필 (활동 122 · 수상 10 · 저서 3)</div>
+  <aside class="notes">
+    <b>입장:</b> 흩어진 빛이 모여 은하수가 만들어집니다(약 4초). 별 122개 = 실제 활동 122건, 안쪽(2023) → 바깥(2026).<br>
+    <b>시연:</b> 반짝이는 별을 클릭하면 아래에 그 활동이 뜹니다. 왼쪽 목록을 눌러도 해당 별로 이동. ← → 버튼으로 차례로 넘김, 연도 버튼으로 그 해만 강조, ⛶ 로 은하수 전체화면.<br>
+    <b>자동 투어:</b> ▶ 를 누르면 별을 하나씩 짚어 가며 자동 소개.<br>
+    멘트: "저는 개발자가 아니라 초등학교 교사입니다. 2023년 9개였던 별이 올해는 56개가 됐습니다. 그 바깥쪽 별 대부분이 AI 에이전트와 바이브코딩입니다."
+  </aside>
+</section>
+
+<!-- 03 챗봇 vs 에이전트 (인터랙티브 시뮬레이션) -->
+<section class="slide" id="s-vs" data-title="같은 부탁, 다른 결과">
+  <div class="z vs3">
+    <div class="vs3-top">
+      <div><div class="kicker">Chatbot vs AI Agent</div><h2>같은 부탁, <span class="grad">다른 결과</span></h2></div>
+      <div class="vs3-ask">
+        <div class="vs3-chips" id="vsChips">
+          <button class="chip on" data-k="trip">🚌 체험학습 안내장</button>
+          <button class="chip" data-k="quiz">📱 받아쓰기 퀴즈 앱</button>
+          <button class="chip" data-k="week">🗓️ 주간학습안내</button>
+        </div>
+        <div class="vs3-req"><span id="vsReq"></span><button class="primary" id="vsRun">▶ 똑같이 부탁하기</button></div>
+      </div>
+    </div>
+    <div class="vs3-grid">
+      <div class="card vs3-bot">
+        <div class="vs3-h"><span class="vs3-ico">💬</span>챗봇<span class="vs3-st" id="botSt">대기</span></div>
+        <div class="vs3-chat" id="botChat"></div>
+        <div class="vs3-todo" id="botTodo"></div>
+      </div>
+      <div class="card vs3-ag">
+        <div class="vs3-h"><span class="vs3-ico">🤖</span>AI 에이전트<span class="vs3-st" id="agSt">대기</span></div>
+        <div class="vs3-agbody">
+          <svg id="agSvg" viewBox="0 0 520 470"></svg>
+          <div class="vs3-right">
+            <div class="vs3-log" id="agLog"></div>
+            <div class="vs3-out" id="agOut"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="vs3-foot">
+      <div class="vs3-meter"><span>선생님이 직접 할 일</span>
+        <b class="mut">챗봇</b><span class="vs3-bar"><i id="mBot"></i></span><b id="nBot">–</b>
+        <b class="c">에이전트</b><span class="vs3-bar"><i id="mAg"></i></span><b id="nAg">–</b></div>
+      <div class="vs3-take f">챗봇은 <b>답</b>을 주고, 에이전트는 <b class="grad">일을 끝낸다</b></div>
+    </div>
+    <div class="vs3-note mono">개념 시뮬레이션 · 실제 소요 시간과 다름</div>
+  </div>
+  <aside class="notes">
+    <b>시연:</b> 위 칩으로 부탁을 고르고 ▶ 를 누르면 같은 부탁이 양쪽에 동시에 들어갑니다.<br>
+    챗봇은 빨리 '글'을 주지만 남은 일이 선생님 몫으로 쌓입니다. 에이전트는 도구(검색·일정·문서·파일·실행·메시지)를 직접 쓰고, 검증에서 틀린 걸 스스로 고칩니다.<br>
+    마지막 '보내기'처럼 되돌릴 수 없는 일은 <b>사람 승인</b>을 기다립니다 → 승인 버튼을 청중 앞에서 누르세요.<br>
+    스페이스 → 핵심 문장 등장. 멘트: "챗봇은 답을 주고, 에이전트는 일을 끝냅니다."
+  </aside>
+</section>
+
+<!-- 04 AI 에이전트란? — Claude Computer Use 영상 -->
+<section class="slide" id="s-what" data-title="AI 에이전트란? · 컴퓨터를 쓰는 AI">
+  <div class="z cu">
+    <div class="cu-left">
+      <div class="kicker">2024.10.22 · Claude Computer Use</div>
+      <h2>AI가 <span class="grad">컴퓨터를</span><br>직접 쓰기 시작했다</h2>
+      <p class="cu-lead">사람처럼 <b>화면을 보고, 마우스를 움직이고, 클릭하고, 타이핑</b>합니다.</p>
+      <ol class="cu-loop" id="cuLoop">
+        <li><i>👀</i><b>본다</b><span>화면을 캡처해 상황 파악</span></li>
+        <li><i>🧠</i><b>판단한다</b><span>목표까지 다음 한 걸음 결정</span></li>
+        <li><i>🖱️</i><b>실행한다</b><span>클릭·입력·프로그램 실행</span></li>
+        <li><i>🔁</i><b>확인한다</b><span>결과를 보고 틀리면 다시</span></li>
+      </ol>
+      <div class="cu-def f">
+        <div class="cu-def-k mono">AI AGENT =</div>
+        <p>목표를 주면 <b>스스로 계획</b>하고, <b>도구를 써서</b>,<br>결과를 확인하며 <b class="grad">끝까지 해내는 AI</b></p>
+      </div>
+    </div>
+    <div class="cu-right">
+      <div class="cu-tabs" id="cuTabs">
+        <button class="chip on" data-v="vH2f7cjXjKI">💻 코딩 · 3:03</button>
+        <button class="chip" data-v="ODaHJzOyVCQ">📋 업무 자동화 · 2:03</button>
+        <button class="chip" data-v="jqx18KgIzAE">🗺️ 일정 계획 · 2:04</button>
+      </div>
+      <div class="cu-video" id="cuVideo">
+        <iframe id="cuFrame" title="Claude Computer Use 시연 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="cu-src mono">영상: Anthropic 공식 YouTube (2024.10.22) · 인터넷 연결 필요</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <b>배경:</b> 2024년 10월 22일 Anthropic이 Claude 3.5 Sonnet과 함께 '컴퓨터 사용(computer use)'을 공개 베타로 발표. "사람처럼 화면을 보고, 커서를 움직이고, 버튼을 클릭하고, 텍스트를 입력" — 공개 베타로 이 기능을 낸 최초의 프런티어 모델. 당시 Anthropic 스스로 "아직 실험적이고 때로 번거롭고 오류가 잦다"고 밝힘(OSWorld 14.9%).<br>
+    <b>시연:</b> 오른쪽 영상 재생(기본: 코딩 3:03). 코딩 영상에서 Python이 없다는 오류를 화면으로 읽고 python3로 스스로 다시 시도하는 장면 = 왼쪽 '🔁 확인한다'. 탭으로 다른 영상 전환 가능.<br>
+    스페이스 → 정의 등장. 멘트: "AI 에이전트는 목표를 주면 스스로 계획하고, 도구를 써서, 결과를 확인하며 끝까지 해내는 AI입니다." (Anthropic의 정의: LLM이 자신의 과정과 도구 사용을 스스로 결정하는 시스템)
+  </aside>
+</section>
+
+</div>
+<div id="hud"><div id="bar"></div></div>
+<div id="num"></div>
+<div id="help">← → 이동 · F 전체화면 · N 노트 · O 전체보기</div>
+<div id="notes"></div>
+<div id="ov"></div>
+<script src="sims.js"></script>
+<script src="instructor-data.js"></script>
+<script src="vs-agent.js"></script>
+<script src="computer-use.js"></script>
+<script src="deck.js"></script>
+<script type="module">
+  // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
+  const ok = !!document.createElement('canvas').getContext('webgl2') && !new URLSearchParams(location.search).has('2d');
+  if (ok) { import('./instructor-gl.js'); await import('./cover-gl.js'); }
+  else { const s = document.createElement('script'); s.src = 'cover-swarm.js'; s.onload = () => document.getElementById('s-cover').classList.contains('active') && HOOKS['s-cover'].enter(); document.body.appendChild(s); }
+</script>
+</body>
+</html>

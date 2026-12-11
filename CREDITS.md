@@ -1,0 +1,24 @@
+# 미디어 출처 (credits)
+
+| 파일 | 원본 | 저작자 | 라이선스 |
+|---|---|---|---|
+| images/eniac.jpg | [Two women operating ENIAC](https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg) | U.S. Army 사진가(미상) | Public domain |
+| images/karpathy.webp | [Andrej karpathy 2016](https://commons.wikimedia.org/wiki/File:Andrej_karpathy_2016.webp) | Sk aman khan | CC0 |
+| videos/autonomous-lab.webm | [Robot arm R1 … autonomous laboratory](https://commons.wikimedia.org/wiki/File:Robot_arm_R1_operation_of_the_autonomous_laboratory_for_the_accelerated_synthesis_of_novel_materials_(handling_powders_and_slurries_in_the_sample_preparation_station).webm) | Szymanski et al. (Nature 624, 86–91, 2023) | CC BY 4.0 |
+| videos/keyboard.webm | [System76 Launch keyboard video soothing](https://commons.wikimedia.org/wiki/File:System76_Launch_keyboard_video_soothing.webm) | System76 | CC BY-SA 4.0 |
+
+- 각 슬라이드 오른쪽 아래에도 출처를 표기했습니다.
+- A-Lab 수치(17일, 353회 실험, 57개 목표 중 36개 합성)는 [Nature 논문](https://www.nature.com/articles/s41586-023-06734-w) 현재 게재본 기준입니다. 초기 보도의 "41개"는 이후 정정된 수치입니다.
+
+## 강사 소개 (슬라이드 2~3) — images/instructor/
+- profile.png: classddok.com/about 게시 프로필 사진 (본인 자료)
+- book-vibe.jpg, book-agent.jpg: YES24 상품 이미지 (goods/152079426, 195612765)
+- book-gemini.jpg: 교보문고 상품 이미지 (9791192775975)
+- app1~10.jpg: 개인 포트폴리오 사이트 /projects 스크린샷 (본인 자료, 1200px로 축소)
+- 활동 122·수상 10: classddok.com/about 프로필 → instructor-data.js (2026-12-11 수집)
+- 2번 슬라이드 '활동 은하수': Three.js(WebGL)로 직접 구현 (instructor-gl.js). 구성 아이디어는 classddok.com/about 프로필의 '활동 은하수'를 참고
+
+## 04 AI 에이전트란? (s-what)
+- 영상: Anthropic 공식 YouTube, 2024-10-22 — "Claude | Computer use for coding" (vH2f7cjXjKI, 3:03), "…for automating operations" (ODaHJzOyVCQ, 2:03), "…for orchestrating tasks" (jqx18KgIzAE, 2:04). YouTube 임베드로 재생(파일 미보관).
+- 설명 문구 근거: anthropic.com/news/3-5-models-and-computer-use (2024-10-22) — "use computers the way people do—by looking at a screen, moving a cursor, clicking buttons, and typing text", OSWorld 14.9%.
+- 정의 근거: anthropic.com/research/building-effective-agents (2024-12-19).
