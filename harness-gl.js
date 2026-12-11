@@ -21,126 +21,163 @@ const T = {
 const ERA = [['2022.10', 'ReAct 루프', 'loop'], ['2023.06', '함수 호출', 'call'], ['2023~', '이미지 보는 눈', 'obs'], ['2024.10', '컴퓨터 사용', 'tools'], ['2024.11', 'MCP', 'mcp']];
 $('hnEra').innerHTML = ERA.map(([y, t]) => `<span><b>${y}</b>${t}</span>`).join('');
 
-// ---------- 장면 ----------
+// ---------- 장면 (GPU 입자 · 셰이더 발광 — 표지/은하와 같은 방식) ----------
 const W = 1400, H = 1080;
-const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.setSize(W, H, false);
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true, powerPreference: 'high-performance' });
+const PR = Math.min(devicePixelRatio, 1.5); renderer.setPixelRatio(PR); renderer.setSize(W, H, false);
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, W / H, .1, 200);
 cam.position.set(0, 3.2, 29); cam.lookAt(0, -.6, 0);
 const root = new THREE.Group(); root.scale.setScalar(.86); scene.add(root);
-scene.add(new THREE.AmbientLight(0x6a6fa8, .9));
-const key = new THREE.PointLight(0x9b7bff, 260, 40); key.position.set(-6, 8, 10); scene.add(key);
-const rim = new THREE.PointLight(0x22d3ee, 220, 40); rim.position.set(8, -4, 8); scene.add(rim);
-const core = new THREE.PointLight(0xb69cff, 60, 12); root.add(core);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
+const COL = c => new THREE.Color(c);
 
-// 발광 스프라이트 텍스처
-const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
-  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,255,255,.45)'); r.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
-const glow = (color, s) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: .55 })); m.scale.set(s, s, 1); return m; };
-const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: .25, metalness: .35, roughness: .3, ...o });
-const glass = (color, op = .22) => new THREE.MeshPhysicalMaterial({ color, emissive: color, emissiveIntensity: .2, transparent: true, opacity: op, roughness: .1, metalness: .1, depthWrite: false, side: THREE.DoubleSide });
-const wire = (geo, color, op = .5) => new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color, transparent: true, opacity: op, blending: THREE.AdditiveBlending }));
+const VS = `attribute vec3 aStart; attribute float aSize, aDelay, aSeed, aK;
+uniform float uScale, uForm, uTime, uPR, uPulse, uHold, uFill, uMode, uOp, uUseCol, uDir; uniform vec3 uCol;
+varying vec3 vC; varying float vA, vH;
+void main(){ float k = smoothstep(aDelay, aDelay + .5, uForm); vec3 p = mix(aStart, position, k);
+  vec4 mv = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * mv;
+  float tw = .72 + .28 * sin(uTime * 2.3 + aSeed * 50.);
+  float a = (.2 + .8 * k) * tw * (1. + uPulse * 1.4);
+  if (uMode == 1.) a *= smoothstep(aK * 10. - .2, aK * 10. + .2, uFill) * .9 + .1 * step(.99, aSeed);
+  if (uMode == 2.) { float f = fract(aK * 7. - uTime * .55 * uDir); a *= .55 + 2.2 * pow(f, 6.); }
+  if (uMode == 3.) a *= 1. + uHold * (1. + sin(uTime * 14.));
+  vH = uHold; vC = mix(color, uCol, uUseCol); vA = a * uOp;
+  gl_PointSize = aSize * uPR * (uScale / -mv.z) * (1. + uPulse * .7); }`;
+const FS = `varying vec3 vC; varying float vA, vH; void main(){ vec2 c = gl_PointCoord - .5; float d = dot(c, c) * 4.;
+  float core = exp(-d * 14.), halo = exp(-d * 3.) * .6; float a = (core + halo) * vA * 1.7;
+  vec3 col = mix(vC, vec3(1., .35, .3), vH * .45); gl_FragColor = vec4(mix(col, vec3(1.), core * .55) * a, a); }`;
+const G = { uScale: { value: 120 }, uForm: { value: 0 }, uTime: { value: 0 }, uPR: { value: PR } };
+function cloud(b, o = {}) {
+  const n = b.S.length, g = new THREE.BufferGeometry(), st = new Float32Array(n * 3), dl = new Float32Array(n), sd = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const a = rnd() * 6.283, z = rnd() * 2 - 1, r = 9 + rnd() * 18, q = Math.sqrt(1 - z * z);
+    st.set([b.P[i * 3] + Math.cos(a) * q * r, b.P[i * 3 + 1] + z * r * .6, b.P[i * 3 + 2] + Math.sin(a) * q * r], i * 3); dl[i] = rnd() * .5; sd[i] = rnd(); }
+  const A = (k, a, s) => g.setAttribute(k, new THREE.BufferAttribute(a, s));
+  A('position', new Float32Array(b.P), 3); A('color', new Float32Array(b.C), 3); A('aSize', new Float32Array(b.S), 1); A('aK', new Float32Array(b.K), 1);
+  A('aStart', st, 3); A('aDelay', dl, 1); A('aSeed', sd, 1);
+  const u = { ...G, uPulse: { value: 0 }, uHold: { value: 0 }, uFill: { value: 0 }, uMode: { value: o.mode || 0 }, uOp: { value: o.op ?? 1 }, uUseCol: { value: o.useCol || 0 }, uDir: { value: 1 }, uCol: { value: COL(o.col || '#ffffff') } };
+  const m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const pts = new THREE.Points(g, m); pts.frustumCulled = false; return pts;
+}
+const Bf = () => ({ P: [], C: [], S: [], K: [] });
+const add = (b, x, y, z, c, s, k = 0) => { b.P.push(x, y, z); b.C.push(c.r, c.g, c.b); b.S.push(s); b.K.push(k); };
+const jit = (c, a = .12) => c.clone().offsetHSL((rnd() - .5) * a, 0, (rnd() - .5) * .15);
 
-// ---------- 부품 (모두 코드로 만든 3D 오브젝트) ----------
+// ---------- 부품 ----------
 const N = {}, pickables = [];
-function node(k, pos, group, lbOff = -1.9, big) {
+function node(k, pos, group, lbOff = -1.9, big, r = 1.6) {
   group.position.set(...pos); root.add(group);
-  group.traverse(o => { if (o.isMesh) { o.userData.k = k; pickables.push(o); } });
+  const px = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), new THREE.MeshBasicMaterial({ visible: false })); px.userData.k = k; group.add(px); pickables.push(px);
   const lb = document.createElement('div'); lb.className = 'hn-lb' + (big ? ' big' : '');
   lb.innerHTML = `<b>${T[k][1].split(' (')[0].split(' · ')[0]}</b><span>${T[k][0].split(' · ')[0]}</span>`;
   lb.onclick = () => select(k); labels.appendChild(lb);
-  N[k] = { g: group, p: new THREE.Vector3(...pos), lb, off: lbOff, pulse: 0 };
+  N[k] = { g: group, p: new THREE.Vector3(...pos), lb, off: lbOff, pulse: 0, mats: [] };
+  group.traverse(o => o.isPoints && N[k].mats.push(o.material));
 }
-// 두뇌(LLM): 회전하는 다면체 + 와이어 + 발광 코어 + 궤도 링
-{ const g = new THREE.Group();
-  const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1.9, 1), std(0x7c5cff, { flatShading: true, transparent: true, opacity: .55, emissiveIntensity: .45 }));
-  const w = wire(new THREE.IcosahedronGeometry(1.95, 1), 0xc4b5fd, .9), inner = new THREE.Mesh(new THREE.SphereGeometry(.9, 32, 16), new THREE.MeshBasicMaterial({ color: 0xe9e3ff }));
-  const r1 = new THREE.Mesh(new THREE.TorusGeometry(2.8, .03, 8, 120), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: .7 }));
-  const r2 = r1.clone(); r2.rotation.x = Math.PI / 2.3; r1.rotation.x = Math.PI / 2.8; r1.rotation.y = .5;
-  g.add(ico, w, inner, r1, r2, glow(0x8b5cf6, 9)); g.userData.spin = [ico, w]; g.userData.rings = [r1, r2];
-  node('llm', [0, .8, 0], g, -3.4, true); }
-// 컨텍스트 창: 유리 상자 안에 쌓이는 판 (게이지와 연동)
-const slabs = [];
-{ const g = new THREE.Group(), box = new THREE.BoxGeometry(2.6, 3.4, 1.6);
-  g.add(new THREE.Mesh(box, glass(0x34d399, .12)), wire(box, 0x34d399, .8));
-  for (let i = 0; i < 10; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(2.2, .22, 1.2), std(i < 2 ? 0xfbbf24 : 0x34d399, { emissiveIntensity: .6 })); s.position.y = -1.45 + i * .32; s.visible = false; g.add(s); slabs.push(s); }
-  g.rotation.y = .35; node('ctx', [-6, -.6, 0], g, -2.5); }
-// 시스템 프롬프트: 떠 있는 매뉴얼 판 3장
-{ const g = new THREE.Group();
-  for (let i = 0; i < 3; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.2, .06), std(0xfbbf24, { emissiveIntensity: .3 + i * .15, transparent: true, opacity: .75 })); p.position.set(i * .22, i * .22, -i * .3); g.add(p); }
-  g.add(wire(new THREE.BoxGeometry(1.8, 1.2, .06), 0xfde68a, .9)); g.rotation.set(-.2, .5, .08); node('sys', [-9.3, 2.2, -1], g, -1.6); }
-// 장기 메모리: 디스크 스택
-{ const g = new THREE.Group();
-  for (let i = 0; i < 4; i++) { const d = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, .28, 40), std(0x60a5fa, { emissiveIntensity: .35 + i * .1 })); d.position.y = i * .36; g.add(d); const dw = wire(new THREE.CylinderGeometry(1, 1, .28, 20), 0xbfdbfe, .35); dw.position.copy(d.position); g.add(dw); }
-  g.rotation.x = .25; node('mem', [-2.4, -5.6, -.5], g, -1.2); }
-// 목표: 빛나는 크리스털
-{ const g = new THREE.Group(), o = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), std(0xfbbf24, { emissiveIntensity: .7, flatShading: true }));
-  const ow = wire(new THREE.OctahedronGeometry(1.05, 0), 0xfff1a8, .8); o.scale.y = 1.5; ow.scale.y = 1.5;
-  g.add(o, ow, glow(0xfbbf24, 4)); g.userData.spin = [o, ow];
-  node('goal', [-9.6, -4.2, 0], g, -2.2); }
-// 도구 호출: 코드 줄이 새겨진 주문서 카드
-{ const g = new THREE.Group(), c = document.createElement('canvas'); c.width = 256; c.height = 320; const x = c.getContext('2d');
-  x.fillStyle = '#0b1230'; x.fillRect(0, 0, 256, 320); x.strokeStyle = '#22d3ee'; x.lineWidth = 6; x.strokeRect(3, 3, 250, 314);
-  x.font = 'bold 30px monospace'; x.fillStyle = '#22d3ee'; x.fillText('{ "tool":', 20, 60);
-  [['#fbbf24', 150], ['#a78bfa', 190], ['#34d399', 120], ['#a78bfa', 170], ['#fbbf24', 100]].forEach(([col, w], i) => { x.fillStyle = col; x.fillRect(40, 100 + i * 36, w, 14); });
-  x.fillStyle = '#22d3ee'; x.fillText('}', 20, 300);
-  const card = new THREE.Mesh(new THREE.BoxGeometry(1.7, 2.1, .06), (() => { const s = std(0x22d3ee), f = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) }); return [s, s, s, s, f, s]; })());
-  g.add(card, glow(0x22d3ee, 4.5)); g.rotation.y = -.3; node('call', [4.6, 3.3, 0], g, -1.9); }
-// 도구: 공전하는 공구 오브젝트들
-{ const g = new THREE.Group(), cols = [0x22d3ee, 0xf472b6, 0x34d399, 0xfbbf24];
-  const geos = [new THREE.BoxGeometry(.8, .8, .8), new THREE.TorusGeometry(.42, .16, 12, 32), new THREE.ConeGeometry(.45, .9, 24), new THREE.CylinderGeometry(.35, .35, .9, 24)];
-  const hub = new THREE.Mesh(new THREE.SphereGeometry(.55, 24, 12), std(0xffffff, { emissiveIntensity: .8 })); g.add(hub);
-  g.userData.orbit = geos.map((ge, i) => { const m = new THREE.Mesh(ge, std(cols[i], { emissiveIntensity: .5 })); g.add(m); return m; });
-  g.add(new THREE.Mesh(new THREE.TorusGeometry(1.5, .02, 6, 90), new THREE.MeshBasicMaterial({ color: 0x8b93b8, transparent: true, opacity: .5 })));
-  node('tools', [8, -.2, 0], g, -2.3); }
-// MCP: 규격 커넥터 (본체 + 핀)
-{ const g = new THREE.Group(), b = new THREE.Mesh(new THREE.BoxGeometry(1.6, .8, .9), std(0xa78bfa, { metalness: .8, roughness: .25 }));
-  g.add(b, wire(new THREE.BoxGeometry(1.6, .8, .9), 0xddd6fe, .7));
-  for (let i = 0; i < 4; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(.12, .5, .12), std(0xfde68a, { metalness: 1, emissiveIntensity: .6 })); p.position.set(-.45 + i * .3, .65, 0); g.add(p); }
-  g.rotation.set(.3, -.5, 0); node('mcp', [9.4, -4.4, 0], g, -1.4); }
-// 관찰(눈): 렌즈 + 조리개 링
-{ const g = new THREE.Group(), eye = new THREE.Mesh(new THREE.SphereGeometry(.85, 32, 16), std(0x34d399, { emissiveIntensity: .35, metalness: .6 }));
-  const iris = new THREE.Mesh(new THREE.CircleGeometry(.42, 32), new THREE.MeshBasicMaterial({ color: 0x05060f })); iris.position.z = .86;
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.25, .06, 10, 60), std(0x34d399, { emissiveIntensity: .8 }));
-  g.add(eye, iris, ring, glow(0x34d399, 4)); g.userData.rings = [ring]; node('obs', [3.4, -4.6, 0], g, -1.9); }
-// 가드레일: 육각 방패
-{ const g = new THREE.Group(), sh = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, .2, 6), std(0xfbbf24, { transparent: true, opacity: .45, emissiveIntensity: .4 }));
-  const sw = wire(new THREE.CylinderGeometry(1.15, 1.15, .2, 6), 0xfde68a, 1); sh.rotation.x = sw.rotation.x = Math.PI / 2;
-  g.add(sh, sw, glow(0xfbbf24, 3.5));
-  g.userData.shield = sh; node('guard', [10, 3.6, 0], g, -1.7); }
-// 하네스: 전체를 감싸는 발광 프레임
+const ring = (b, r, n, c, s, tilt = 0, jt = .05) => { for (let i = 0; i < n; i++) { const a = i / n * 6.283; add(b, Math.cos(a) * r + gauss() * jt, Math.sin(a) * r * Math.sin(tilt) + gauss() * jt, Math.sin(a) * r * Math.cos(tilt) + gauss() * jt, jit(c), s); } };
+const seg = (b, A, B, n, c, s, jt = .03) => { for (let i = 0; i < n; i++) { const t = rnd(); add(b, A[0] + (B[0] - A[0]) * t + gauss() * jt, A[1] + (B[1] - A[1]) * t + gauss() * jt, A[2] + (B[2] - A[2]) * t + gauss() * jt, jit(c, .06), s); } };
+const boxEdges = (b, w, h, d, n, c, s) => { const x = w / 2, y = h / 2, z = d / 2, V = [[-x, -y, -z], [x, -y, -z], [x, y, -z], [-x, y, -z], [-x, -y, z], [x, -y, z], [x, y, z], [-x, y, z]];
+  [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([i, j]) => seg(b, V[i], V[j], n, c, s)); };
+const BIG = matchMedia('(max-width:1200px)').matches ? .55 : 1;
+
+// 두뇌(LLM): 성운 구 + 백색 코어 + 궤도 입자 고리 2개
+{ const g = new THREE.Group(), b = Bf(), cv1 = COL('#8b5cf6'), cv2 = COL('#e9e3ff'), cv3 = COL('#22d3ee');
+  for (let i = 0; i < 7000 * BIG; i++) { const t = Math.pow(rnd(), 1.8), r = t * 2.1, a = rnd() * 6.283, z = rnd() * 2 - 1, q = Math.sqrt(1 - z * z);
+    add(b, Math.cos(a) * q * r, z * r, Math.sin(a) * q * r, t < .25 ? cv2 : jit(cv1.clone().lerp(COL('#f472b6'), rnd() * .35)), t < .25 ? 3.4 + rnd() * 2 : 1.4 + rnd() * 2.2); }
+  const core = cloud(b); g.add(core);
+  const rings = [[2.9, 1.15, cv3], [3.3, -.55, COL('#c4b5fd')]].map(([r, tl, c]) => { const rb = Bf(); ring(rb, r, 1300 * BIG, c, 1.6 + rnd(), 0, .07);
+    const p = cloud(rb); const h = new THREE.Group(); h.add(p); h.rotation.x = tl; h.rotation.z = tl * .4; g.add(h); return p; });
+  g.userData.spin = [core]; g.userData.rings = rings; node('llm', [0, .8, 0], g, -3.6, true, 2.4); }
+// 컨텍스트 창: 입자 상자 — 대화가 쌓일수록 아래부터 채워짐
+const slabs = [], ctxFill = Array(10).fill(false);
+for (let i = 0; i < 10; i++) slabs.push({ set visible(v) { ctxFill[i] = v; } });
+{ const g = new THREE.Group(), e = Bf(), f = Bf(), cg = COL('#34d399'), cy = COL('#fbbf24');
+  boxEdges(e, 2.6, 3.4, 1.6, 70, cg, 2.2); g.add(cloud(e, { op: .8 }));
+  for (let i = 0; i < 3200 * BIG; i++) { const k = rnd(); add(f, (rnd() - .5) * 2.3, -1.6 + k * 3.2, (rnd() - .5) * 1.3, k < .2 ? jit(cy) : jit(cg), 1.4 + rnd() * 1.8, k); }
+  const fill = cloud(f, { mode: 1 }); g.add(fill); g.userData.fill = fill; g.rotation.y = .35; node('ctx', [-6, -.6, 0], g, -2.6, false, 2); }
+// 시스템 프롬프트: 떠 있는 빛의 문서 3장 (줄글 = 점선)
+{ const g = new THREE.Group(), b = Bf(), c = COL('#fbbf24');
+  for (let s = 0; s < 3; s++) { const ox = s * .25, oy = s * .25, oz = -s * .35;
+    boxEdges(b, 1.8, 1.2, 0, 22, c, 1.8); for (let i = b.S.length - 12 * 22; i < b.S.length; i++) { b.P[i * 3] += ox; b.P[i * 3 + 1] += oy; b.P[i * 3 + 2] += oz; }
+    for (let l = 0; l < 4; l++) { const w = .6 + rnd() * .7; seg(b, [-.7 + ox, .35 - l * .22 + oy, oz], [-.7 + w + ox, .35 - l * .22 + oy, oz], 26, COL('#fde68a'), 1.5, .01); } }
+  g.add(cloud(b)); g.rotation.set(-.2, .5, .08); node('sys', [-9.3, 2.2, -1], g, -1.6, false, 1.3); }
+// 장기 메모리: 빛 원반 4층
+{ const g = new THREE.Group(), b = Bf(), c = COL('#60a5fa');
+  for (let l = 0; l < 4; l++) for (let i = 0; i < 380; i++) { const a = rnd() * 6.283, r = i < 220 ? 1 : Math.sqrt(rnd()) * .95; add(b, Math.cos(a) * r, l * .36 + gauss() * .03, Math.sin(a) * r, jit(i < 220 ? COL('#bfdbfe') : c), i < 220 ? 1.8 : 1.2); }
+  g.add(cloud(b)); g.rotation.x = .25; node('mem', [-2.4, -5.6, -.5], g, -1.2, false, 1.3); }
+// 목표: 빛나는 팔면체 결정 + 코어
+{ const g = new THREE.Group(), b = Bf(), c = COL('#fbbf24'), V = [[1, 0, 0], [-1, 0, 0], [0, 1.5, 0], [0, -1.5, 0], [0, 0, 1], [0, 0, -1]];
+  [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [4, 3], [3, 5], [5, 2]].forEach(([i, j]) => seg(b, V[i], V[j], 40, c, 2, .02));
+  for (let i = 0; i < 500; i++) { const r = Math.pow(rnd(), 2) * .6, a = rnd() * 6.283, z = rnd() * 2 - 1, q = Math.sqrt(1 - z * z); add(b, Math.cos(a) * q * r, z * r * 1.3, Math.sin(a) * q * r, COL('#fff1a8'), 2.5 + rnd() * 2); }
+  const p = cloud(b); g.add(p); g.userData.spin = [p]; node('goal', [-9.6, -4.2, 0], g, -2.3, false, 1.4); }
+// 도구 호출: 빛으로 쓴 JSON 주문서 카드
+{ const g = new THREE.Group(), b = Bf(), c = COL('#22d3ee');
+  boxEdges(b, 1.7, 2.1, 0, 34, c, 2);
+  seg(b, [-.6, .75, 0], [-.6, .45, 0], 10, c, 2.2); seg(b, [-.6, .75, 0], [-.45, .75, 0], 6, c, 2.2); seg(b, [-.6, -.75, 0], [-.6, -.45, 0], 10, c, 2.2); seg(b, [-.6, -.75, 0], [-.45, -.75, 0], 6, c, 2.2);
+  [['#fbbf24', .9], ['#a78bfa', 1.1], ['#34d399', .7], ['#a78bfa', 1], ['#fbbf24', .6]].forEach(([col, w], i) => seg(b, [-.35, .45 - i * .22, 0], [-.35 + w, .45 - i * .22, 0], 34, COL(col), 1.7, .012));
+  const p = cloud(b); g.add(p); g.rotation.y = -.3; node('call', [4.6, 3.3, 0], g, -1.9, false, 1.4); }
+// 도구: 중심 허브 + 공전하는 4개의 입자 위성 + 궤도
+{ const g = new THREE.Group(), hb = Bf(), cols = ['#22d3ee', '#f472b6', '#34d399', '#fbbf24'];
+  for (let i = 0; i < 600; i++) { const r = Math.pow(rnd(), 2) * .55, a = rnd() * 6.283, z = rnd() * 2 - 1, q = Math.sqrt(1 - z * z); add(hb, Math.cos(a) * q * r, z * r, Math.sin(a) * q * r, COL('#ffffff'), 2 + rnd() * 2); }
+  ring(hb, 1.6, 500, COL('#8b93b8'), 1.2, 0, .03); g.add(cloud(hb));
+  g.userData.orbit = cols.map(col => { const sb = Bf(), c = COL(col); for (let i = 0; i < 420; i++) { const r = Math.pow(rnd(), 1.5) * .45, a = rnd() * 6.283, z = rnd() * 2 - 1, q = Math.sqrt(1 - z * z); add(sb, Math.cos(a) * q * r, z * r, Math.sin(a) * q * r, jit(c), 1.6 + rnd() * 2.2); }
+    const p = cloud(sb); g.add(p); return p; });
+  node('tools', [8, -.2, 0], g, -2.4, false, 1.8); }
+// MCP: 규격 커넥터 (입자 본체 + 4개 핀)
+{ const g = new THREE.Group(), b = Bf(), c = COL('#a78bfa');
+  boxEdges(b, 1.6, .8, .9, 30, c, 2); for (let i = 0; i < 500; i++) add(b, (rnd() - .5) * 1.5, (rnd() - .5) * .7, (rnd() - .5) * .8, jit(c), 1.1);
+  for (let i = 0; i < 4; i++) seg(b, [-.45 + i * .3, .4, 0], [-.45 + i * .3, .95, 0], 24, COL('#fde68a'), 2.2, .02);
+  g.add(cloud(b)); g.rotation.set(.3, -.5, 0); node('mcp', [9.4, -4.4, 0], g, -1.5, false, 1.2); }
+// 관찰(눈): 동공 + 홍채 입자 + 회전 조리개 고리
+{ const g = new THREE.Group(), b = Bf(), c = COL('#34d399');
+  for (let i = 0; i < 1600; i++) { const a = rnd() * 6.283, r = .35 + Math.pow(rnd(), .7) * .55; add(b, Math.cos(a) * r, Math.sin(a) * r, gauss() * .05, jit(r < .5 ? COL('#a7f3d0') : c), 1.3 + rnd() * 1.6); }
+  const eye = cloud(b); g.add(eye); const rb = Bf(); ring(rb, 1.25, 700, c, 2, Math.PI / 2, .03); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; seg(rb, [Math.cos(a) * 1.35, Math.sin(a) * 1.35, 0], [Math.cos(a) * 1.6, Math.sin(a) * 1.6, 0], 10, COL('#a7f3d0'), 1.8, .01); }
+  const rp = cloud(rb); const rh = new THREE.Group(); rh.add(rp); g.add(rh); g.userData.rings = [rh]; node('obs', [3.4, -4.6, 0], g, -2, false, 1.5); }
+// 가드레일: 육각 에너지 방패 (보류 시 붉게 깜빡임)
+{ const g = new THREE.Group(), b = Bf(), c = COL('#fbbf24'), V = [...Array(6)].map((_, i) => [Math.cos(i / 6 * 6.283 + Math.PI / 6) * 1.15, Math.sin(i / 6 * 6.283 + Math.PI / 6) * 1.15, 0]);
+  V.forEach((p, i) => { seg(b, p, V[(i + 1) % 6], 60, c, 2.4, .015); seg(b, p.map(x => x * .7), V[(i + 1) % 6].map(x => x * .7), 30, COL('#fde68a'), 1.6, .01); });
+  for (let i = 0; i < 700; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 1; add(b, Math.cos(a) * r, Math.sin(a) * r, gauss() * .04, jit(c), 1); }
+  const p = cloud(b, { mode: 3 }); g.add(p); g.userData.shield = p; node('guard', [10, 3.6, 0], g, -1.8, false, 1.4); }
+// 하네스: 둥근 사각 경계를 따라 흐르는 입자 띠 + 얇은 성운 막
 const hFrame = new THREE.Group();
 { const sh = new THREE.Shape(), [x0, y0, x1, y1, r] = [-11, -7.4, 11.4, 5.4, .8];
   sh.moveTo(x0 + r, y0); sh.lineTo(x1 - r, y0); sh.quadraticCurveTo(x1, y0, x1, y0 + r); sh.lineTo(x1, y1 - r); sh.quadraticCurveTo(x1, y1, x1 - r, y1);
   sh.lineTo(x0 + r, y1); sh.quadraticCurveTo(x0, y1, x0, y1 - r); sh.lineTo(x0, y0 + r); sh.quadraticCurveTo(x0, y0, x0 + r, y0);
-  const pts = sh.getPoints(30).map(p => new THREE.Vector3(p.x, p.y, -2));
-  const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 300, .05, 6, true);
-  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: .55 })); hFrame.add(m);
-  const pl = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), new THREE.MeshBasicMaterial({ color: 0x1a1240, transparent: true, opacity: .18, depthWrite: false }));
-  pl.position.set((x0 + x1) / 2, (y0 + y1) / 2, -2.05); hFrame.add(pl); hFrame.userData.tube = m; }
-node('harness', [0, 0, 0], hFrame, 0);
-pickables.splice(pickables.indexOf(hFrame.children[1]), 1); // 빈 배경 클릭은 하네스로 잡지 않음
-N.harness.lbPos = new THREE.Vector3(-8.6, 5.4, -2);
+  const pts = sh.getSpacedPoints(4000 * BIG | 0), b = Bf(), c1 = COL('#8b5cf6'), c2 = COL('#22d3ee');
+  pts.forEach((p, i) => { const t = i / pts.length; add(b, p.x + gauss() * .05, p.y + gauss() * .05, -2 + gauss() * .08, c1.clone().lerp(c2, .5 + .5 * Math.sin(t * 12.566)), 1.6 + rnd() * 1.6, t); });
+  const fr = cloud(b, { mode: 2 }); fr.material.uniforms.uDir.value = -1; hFrame.add(fr); hFrame.userData.tube = fr;
+  const m = Bf(); for (let i = 0; i < 2600 * BIG; i++) add(m, x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0), -2.4 - rnd() * .6, jit(COL('#3b2a7a'), .2), 1.2 + rnd() * 2.5);
+  hFrame.add(cloud(m, { op: .35 })); }
+root.add(hFrame); hFrame.position.set(0, 0, 0);
+{ const lb = document.createElement('div'); lb.className = 'hn-lb'; lb.innerHTML = `<b>${T.harness[1]}</b><span>${T.harness[0]}</span>`; lb.onclick = () => select('harness'); labels.appendChild(lb);
+  N.harness = { g: hFrame, p: new THREE.Vector3(), lb, off: 0, pulse: 0, mats: [], lbPos: new THREE.Vector3(-8.6, 5.4, -2) }; }
 
-// ---------- 연결선 (곡선 튜브) ----------
+// ---------- 연결선: 베지어 곡선 위를 흐르는 입자 ----------
 const E = {};
 const EDGES = [['goal', 'ctx'], ['sys', 'ctx'], ['mem', 'ctx'], ['ctx', 'llm'], ['llm', 'call'], ['call', 'tools'], ['tools', 'obs'], ['obs', 'ctx'], ['call', 'guard'], ['guard', 'tools'], ['tools', 'mcp']];
+const base = COL('#8b5cf6');
 EDGES.forEach(([a, b]) => {
   const A = N[a].p, B = N[b].p, M = A.clone().lerp(B, .5); M.z += 2.2;
-  const curve = new THREE.QuadraticBezierCurve3(A, M, B);
-  const mat = new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false });
-  root.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, .045, 6), mat));
+  const curve = new THREE.QuadraticBezierCurve3(A, M, B), bb = Bf(), n = Math.round(curve.getLength() * 55);
+  for (let i = 0; i < n; i++) { const t = i / n, p = curve.getPoint(t); add(bb, p.x + gauss() * .05, p.y + gauss() * .05, p.z + gauss() * .05, COL('#ffffff'), 1.3 + rnd() * 1.4, t); }
+  const pts = cloud(bb, { mode: 2, useCol: 1, col: '#8b5cf6', op: .85 }); root.add(pts);
+  const mat = { get color() { return pts.material.uniforms.uCol.value; }, get opacity() { return pts.material.uniforms.uOp.value; }, set opacity(v) { pts.material.uniforms.uOp.value = v; }, u: pts.material.uniforms };
   E[a + '>' + b] = { curve, mat, dir: 1 }; E[b + '>' + a] = { curve, mat, dir: -1 };
 });
-// 배경 입자
-{ const n = 1400, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = (Math.random() - .5) * 60; pos[i * 3 + 1] = (Math.random() - .5) * 34; pos[i * 3 + 2] = -6 - Math.random() * 30; }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8b93b8, size: .09, transparent: true, opacity: .6, depthWrite: false }))); }
-// 패킷 (빛 + 꼬리)
-const packet = new THREE.Group(); packet.add(new THREE.Mesh(new THREE.SphereGeometry(.22, 16, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })), glow(0x22d3ee, 2.6)); packet.visible = false; root.add(packet);
-const TRAIL = 40, trailPos = new Float32Array(TRAIL * 3), trailGeo = new THREE.BufferGeometry(); trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
-const trail = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: .8, blending: THREE.AdditiveBlending })); trail.frustumCulled = false; root.add(trail);
+// 배경 별 (깊이감)
+{ const b = Bf(); for (let i = 0; i < 3000 * BIG; i++) add(b, (rnd() - .5) * 80, (rnd() - .5) * 46, -8 - rnd() * 40, jit(COL(rnd() < .7 ? '#c7d4ff' : '#b79cff'), .1), 1 + rnd() * 2.6);
+  const s = cloud(b, { op: .55 }); scene.add(s); }
+// 패킷: 혜성 (머리 + 입자 꼬리)
+const packet = new THREE.Group();
+{ const b = Bf(); for (let i = 0; i < 260; i++) { const r = Math.pow(rnd(), 2) * .35, a = rnd() * 6.283, z = rnd() * 2 - 1, q = Math.sqrt(1 - z * z); add(b, Math.cos(a) * q * r, z * r, Math.sin(a) * q * r, i < 60 ? COL('#ffffff') : jit(COL('#22d3ee')), 3 + rnd() * 4); }
+  packet.add(cloud(b)); packet.visible = false; root.add(packet); }
+const TRAIL = 90, trailPos = new Float32Array(TRAIL * 3), trailGeo = new THREE.BufferGeometry();
+{ const C = new Float32Array(TRAIL * 3), S = new Float32Array(TRAIL), c = COL('#22d3ee'); for (let i = 0; i < TRAIL; i++) { const f = 1 - i / TRAIL; C.set([c.r * f + .2 * f, c.g * f, c.b * f], i * 3); S[i] = 7 * f + 1; }
+  trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3)); trailGeo.setAttribute('color', new THREE.BufferAttribute(C, 3)); trailGeo.setAttribute('aSize', new THREE.BufferAttribute(S, 1));
+  ['aStart'].forEach(k => trailGeo.setAttribute(k, new THREE.BufferAttribute(trailPos, 3)));
+  trailGeo.setAttribute('aDelay', new THREE.BufferAttribute(new Float32Array(TRAIL), 1)); trailGeo.setAttribute('aSeed', new THREE.BufferAttribute(new Float32Array(TRAIL), 1)); trailGeo.setAttribute('aK', new THREE.BufferAttribute(new Float32Array(TRAIL), 1)); }
+const trailMat = new THREE.ShaderMaterial({ uniforms: { ...G, uForm: { value: 1 }, uPulse: { value: 0 }, uHold: { value: 0 }, uFill: { value: 0 }, uMode: { value: 0 }, uOp: { value: 0 }, uUseCol: { value: 0 }, uDir: { value: 1 }, uCol: { value: COL('#fff') } }, vertexShader: VS, fragmentShader: FS, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+const trail = new THREE.Points(trailGeo, trailMat); trail.frustumCulled = false; root.add(trail);
 
 // ---------- 설명 패널 ----------
 const panel = $('hnPanel'), card = $('hnCard'), raw = $('hnRaw');
@@ -219,6 +256,7 @@ $('hnStep').onclick = () => { if (stepRes) return stepRes(); if (!$('hnRun').dis
 $('hnErr').onclick = e => { errOn = !errOn; e.target.classList.toggle('on', errOn); };
 function reset() { run++; moving = null; packet.visible = false; pkt.classList.remove('show'); setCtx(0); raw.innerHTML = ''; $('hnRun').disabled = false; $('hnOk')?.remove(); stepRes = null; for (const n in N) N[n].lb.classList.remove('on'); $('hnEra').querySelectorAll('span').forEach(s => s.classList.remove('on')); N.guard.g.userData.hold = false; intro(); setMode('card'); }
 
+
 // ---------- 상호작용 (클릭·드래그) ----------
 const ray = new THREE.Raycaster(), mp = new THREE.Vector2();
 let drag = null, rotY = 0, rotX = 0;
@@ -228,45 +266,47 @@ view.addEventListener('pointerdown', e => { if (e.target.closest('.hn-lb')) retu
 addEventListener('pointermove', e => {
   if (!slide.classList.contains('active')) return;
   if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.m = Math.max(drag.m, Math.abs(dx) + Math.abs(dy)); rotY = drag.ry + dx * .004; rotX = Math.max(-.35, Math.min(.35, drag.rx + dy * .003)); }
-  else if (view.contains(e.target)) { const k = pick(e); view.style.cursor = k ? 'pointer' : 'grab'; }
+  else if (e.target instanceof Node && view.contains(e.target)) { const k = pick(e); view.style.cursor = k ? 'pointer' : 'grab'; }
 });
-addEventListener('pointerup', e => { if (drag && drag.m < 6 && view.contains(e.target)) { const k = pick(e); if (k) select(k); } drag = null; });
+addEventListener('pointerup', e => { if (drag && drag.m < 6 && e.target instanceof Node && view.contains(e.target)) { const k = pick(e); if (k) select(k); } drag = null; });
 
 // ---------- 렌더 루프 ----------
-const v = new THREE.Vector3(); let raf = 0, last = 0, time = 0;
+const v = new THREE.Vector3(), CY = COL('#22d3ee'); let raf = 0, last = 0, time = 0, form = 0, fillV = 0, trailOp = 0;
 function place() {
   for (const k in N) { const n = N[k]; v.copy(n.lbPos || n.p); if (!n.lbPos) v.y += n.off; v.applyMatrix4(root.matrixWorld).project(cam);
-    n.lb.style.left = (v.x + 1) / 2 * 100 + '%'; n.lb.style.top = (1 - v.y) / 2 * 100 + '%'; }
+    n.lb.style.left = (v.x + 1) / 2 * 100 + '%'; n.lb.style.top = (1 - v.y) / 2 * 100 + '%'; n.lb.style.opacity = Math.min(1, form * 1.6 - .4); }
 }
 function frame(now) {
   const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; time += dt;
+  form = Math.min(1.6, form + dt * .55); G.uForm.value = form; G.uTime.value = time;
   if (!drag) { rotY += (Math.sin(time * .25) * .12 - rotY) * .01; }
   root.rotation.y = rotY; root.rotation.x = rotX;
-  // 부품 애니메이션
   for (const k in N) { const n = N[k], u = n.g.userData;
-    n.pulse = Math.max(0, n.pulse - dt * 1.4); const s = 1 + n.pulse * .22 + (k === sel ? .06 * Math.sin(time * 4) : 0);
-    if (k !== 'harness') n.g.scale.setScalar(s);
-    if (k !== 'harness') n.g.position.y = n.p.y + Math.sin(time * 1.2 + n.p.x) * .12;
-    u.spin && u.spin.forEach(m => { m.rotation.y += dt * .5; m.rotation.x += dt * .2; });
-    u.rings && u.rings.forEach((r, i) => r.rotation.z += dt * (i ? -.8 : .6));
-    u.orbit && u.orbit.forEach((m, i) => { const a = time * .9 + i * Math.PI / 2; m.position.set(Math.cos(a) * 1.5, Math.sin(a * 1.3) * .3, Math.sin(a) * 1.5); m.rotation.x += dt; m.rotation.y += dt * 1.3; });
-    if (u.shield) u.shield.material.emissiveIntensity = u.hold ? .6 + .5 * Math.sin(time * 8) : .4;
+    n.pulse = Math.max(0, n.pulse - dt * 1.2); const sp = n.pulse + (k === sel ? .35 + .25 * Math.sin(time * 4) : 0);
+    n.mats.forEach(m => m.uniforms.uPulse.value = sp);
+    if (k === 'harness') { u.tube.material.uniforms.uPulse.value = sp; continue; }
+    n.g.scale.setScalar(1 + n.pulse * .15); n.g.position.y = n.p.y + Math.sin(time * 1.2 + n.p.x) * .12;
+    u.spin && u.spin.forEach(m => { m.rotation.y += dt * .35; m.rotation.x += dt * .08; });
+    u.rings && u.rings.forEach((r, i) => r.rotation.z += dt * (i ? -.7 : .5));
+    u.orbit && u.orbit.forEach((m, i) => { const a = time * .9 + i * Math.PI / 2; m.position.set(Math.cos(a) * 1.6, Math.sin(a * 1.3) * .3, Math.sin(a) * 1.6); });
+    if (u.shield) u.shield.material.uniforms.uHold.value = u.hold ? 1 : 0;
   }
-  core.intensity = 60 + N.llm.pulse * 220; hFrame.userData.tube.material.opacity = .4 + .2 * Math.sin(time * 1.5) + N.harness.pulse * .4;
-  for (const id in E) { const m = E[id].mat; if (!moving || moving.e.mat !== m) { m.opacity += (.28 - m.opacity) * .04; m.color.lerp(new THREE.Color(0x8b5cf6), .04); } }
-  // 패킷 이동
+  fillV += (ctxN - fillV) * Math.min(1, dt * 4); N.ctx.g.userData.fill.material.uniforms.uFill.value = fillV;
+  for (const id in E) { const e = E[id], m = e.mat; if (moving && moving.e.mat === m) { m.u.uDir.value = moving.e.dir; continue; } m.opacity += (.85 - m.opacity) * .04; m.color.lerp(base, .04); }
   if (moving) {
     const { e, t0, dur, res, label, tok } = moving; let k = Math.min(1, (now - t0) / dur); if (!alive(tok)) { moving = null; res(); }
     else { const kk = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2, p = e.curve.getPoint(e.dir > 0 ? kk : 1 - kk);
-      packet.visible = true; packet.position.copy(p); trailPos.copyWithin(3, 0, (TRAIL - 1) * 3); trailPos.set([p.x, p.y, p.z], 0); trailGeo.attributes.position.needsUpdate = true;
+      e.mat.opacity = 2.4; packet.visible = true; packet.position.copy(p); packet.rotation.y += dt * 3; trailOp = 1;
       v.copy(p).applyMatrix4(root.matrixWorld).project(cam); pkt.style.left = (v.x + 1) / 2 * 100 + '%'; pkt.style.top = (1 - v.y) / 2 * 100 + '%'; pkt.textContent = label; pkt.classList.add('show');
       if (k >= 1) { moving = null; res(); } }
-  } else { pkt.classList.remove('show'); }
-  renderer.render(scene, cam); root.updateMatrixWorld(); place();
+  } else { pkt.classList.remove('show'); packet.visible = false; trailOp = Math.max(0, trailOp - dt * 2); }
+  if (packet.visible || trailOp > 0) { trailPos.copyWithin(3, 0, (TRAIL - 1) * 3); trailPos.set([packet.position.x, packet.position.y, packet.position.z], 0); trailGeo.attributes.position.needsUpdate = true; }
+  trailMat.uniforms.uOp.value = trailOp;
+  renderer.render(scene, cam); if (window.__hnProbe) { window.__hnProbe(cv); window.__hnProbe = null; } root.updateMatrixWorld(); place();
   raf = requestAnimationFrame(frame);
 }
 HOOKS['s-hn'] = {
-  enter() { reset(); last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); },
+  enter() { reset(); last = 0; form = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); },
   leave() { cancelAnimationFrame(raf); reset(); }
 };
 intro();
