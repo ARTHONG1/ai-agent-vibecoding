@@ -149,27 +149,23 @@
 
 <!-- 05 하네스 해부도 (Three.js 3D 시뮬레이션) -->
 <section class="slide" id="s-hn" data-title="어떻게 가능할까? · 하네스 해부도">
-  <div class="hn-view" id="hnView"><canvas id="hnCv"></canvas><div id="hnLabels"></div><div class="hn-pkt" id="hnPkt"></div></div>
+  <div class="hn-view" id="hnView"><canvas id="hnCv"></canvas><div id="hnLabels"></div><div class="hn-pkt" id="hnPkt"></div><div class="hn-bub" id="hnBub"></div></div>
   <div class="z hn-head">
     <div class="kicker">How it works · Agent Harness</div>
-    <h2>AI는 <span class="grad">글자</span>만 쓴다.<br>손과 눈은 <span class="grad">하네스</span>가 단다.</h2>
+    <h2>AI는 <span class="grad">글자</span>만 쓴다. 손과 눈은 <span class="grad">하네스</span>가 단다.</h2>
+  </div>
+  <div class="z hn-loop" id="hnLoop"><span data-s="think"><b>생각</b>LLM이 주문서를 씀</span><em>→</em><span data-s="act"><b>행동</b>하네스가 도구 실행</span><em>→</em><span data-s="see"><b>관찰</b>결과를 다시 읽힘</span><em class="back">↺</em></div>
+  <div class="z hn-cap" id="hnCap"></div>
+  <div class="z hn-bar">
+    <button class="primary" id="hnRun">▶ 시작</button>
+    <button id="hnStep">↺ 처음부터</button>
+    <button id="hnErr" class="tg">오류 넣기</button>
+    <span class="hn-ctx">서류함(컨텍스트)<span class="hn-gauge"><i id="hnCtx"></i></span><b id="hnCtxN">0%</b></span>
   </div>
   <div class="z hn-era" id="hnEra"></div>
-  <aside class="z hn-panel" id="hnPanel">
-    <div class="hn-tab"><button class="on" data-m="card">용어</button><button data-m="raw">속 보기 · 실제로 오가는 글</button></div>
-    <div class="hn-card" id="hnCard"></div>
-    <div class="hn-raw mono" id="hnRaw"></div>
-  </aside>
-  <div class="z hn-bar">
-    <button class="primary" id="hnRun">▶ 임무 실행</button>
-    <button id="hnStep">⏭ 한 단계</button>
-    <button id="hnErr" class="tg">⚡ 오류 넣기</button>
-    <span class="hn-ctx">컨텍스트 창<span class="hn-gauge"><i id="hnCtx"></i></span><b id="hnCtxN">0%</b></span>
-    <span class="hn-goal mono" id="hnGoal">임무 · 체험학습 안내장 만들어 학부모에게 보내기</span>
-  </div>
   <aside class="notes">
     <b>핵심:</b> LLM은 지금도 '다음 글자'만 출력합니다. 그 글(도구 호출 JSON)을 실제 클릭·검색·저장으로 바꾸고, 결과(스크린샷·로그)를 다시 읽혀 주는 프로그램이 <b>하네스</b>입니다.<br>
-    <b>시연:</b> 부품(3D 오브젝트)을 클릭 → 오른쪽에 용어 설명. 드래그로 회전. ▶ 임무 실행 → 빛 패킷이 목표→컨텍스트→LLM→도구 호출→도구→관찰→컨텍스트로 돌며 진행. '속 보기' 탭에서 실제 오가는 글을 보여주세요. ⚡ 오류 넣기를 켜고 실행하면 검증 실패 후 스스로 수정. 마지막 발송은 가드레일이 멈추고 승인 대기 → 직접 승인.<br>
+    <b>시연:</b> 왼쪽 사람 → 가운데 하네스(유리 상자, 안에 AI 두뇌) → 오른쪽 실제 세상(달력·한글 파일·학부모 휴대폰). ▶ 시작을 누를 때마다 한 단계씩: 종이 카드가 날아가고, 위쪽 생각→행동→관찰 칩이 켜지며, 아래 자막과 말풍선(실제로 오가는 글)이 뜹니다. 오류 넣기를 켜고 시작하면 검증 실패 → 스스로 수정. 발송 단계에서 차단기가 멈추면 "선생님: 승인"을 직접 누르세요. 부품을 클릭하면 옆에 용어 말풍선.<br>
     <b>왜 2024년에?</b> 하단 연표가 실행 중 차례로 켜짐: ReAct(2022.10) · 함수 호출(2023.6) · 화면 보는 눈+픽셀 세기 훈련 · 컴퓨터 사용(2024.10) · MCP(2024.11). 재료가 한꺼번에 맞물린 시점.
   </aside>
 </section>
