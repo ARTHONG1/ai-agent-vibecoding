@@ -27,3 +27,10 @@
 - 3D 오브젝트: Three.js로 직접 생성(외부 이미지·모델 없음).
 - 근거: ReAct arXiv 2210.03629 (2022.10.6) · OpenAI 함수 호출 (2023.6.13) · Anthropic computer use (2024.10.22, 픽셀 세기 훈련: anthropic.com/news/developing-computer-use) · MCP (2024.11.25, anthropic.com/news/model-context-protocol).
 - 시나리오·도구 이름은 개념 예시.
+
+## 06 웹앱 vs 데스크탑 (s-wd)
+- Claude Code 플랫폼 비교(CLI·Desktop·IDE·Web, 웹은 접속을 끊어도 계속): code.claude.com/docs/en/platforms
+- Claude 데스크탑 Chat·Cowork·Code(로컬 폴더·컴퓨터 사용은 데스크탑 앱): academy.claude.com/courses/claude-101/claude-desktop-app-chat-cowork-code
+- ChatGPT Work(데스크탑 앱에서 로컬 파일·앱·브라우저): help.openai.com/en/articles/20001275-chatgpt-work-and-codex
+- Antigravity 2.0 / CLI / IDE / SDK: cloud.google.com/blog (2026.6.10 "Choosing your surface") · blog.google I/O 2026 (2026.5.19)
+- 사례(학부모 안내문)는 개념 예시.
