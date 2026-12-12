@@ -57,3 +57,7 @@
 - 영상(YouTube 임베드): Anthropic 공식「Creating custom Skills with Claude」kS1MJFZWMq4 (48초)
 - 로고: Claude · OpenAI · Cursor · GitHub Copilot — Simple Icons(CC0) 경로, 상표 © 각 회사 / Gemini · Antigravity © Google
 - 가정통신문 매뉴얼은 설명용 개념 예시
+
+## 11 스킬 시뮬레이션 (s-ks)
+- AI 캐릭터·책장·지침서·결과 종이 모두 코드(SVG/CSS)로 직접 그림. 외부 이미지 없음.
+- 가정통신문 내용, 학교 이름·날짜·연락처는 가상의 개념 예시.

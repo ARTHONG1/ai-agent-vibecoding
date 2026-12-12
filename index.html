@@ -396,6 +396,75 @@
     <b>비유:</b> 신규 선생님께 인수인계 파일을 건네는 것. 클릭 4번으로 폴더 → 매뉴얼 → 비유 → 쓰이는 곳. 영상 48초.
   </aside>
 </section>
+<!-- 11 스킬 시뮬레이션 -->
+<section class="slide" id="s-ks" data-title="스킬 시뮬레이션 · AI가 지침서를 보고 일한다">
+  <div class="ks-head">
+    <div class="kicker">11 · Skill in action</div>
+    <h2>AI는 <span class="grad">스킬(지침서)</span>을 보고 그대로 일한다</h2>
+  </div>
+  <div class="ks-stage">
+    <div class="ks-col ks-left">
+      <div class="ks-lab">스킬 책장</div>
+      <div class="ks-shelf" id="ksShelf">
+        <div class="ks-book b1">학부모 상담</div>
+        <div class="ks-book b2 pick">가정통신문</div>
+        <div class="ks-book b3">생활기록부</div>
+        <div class="ks-book b4">체험학습</div>
+      </div>
+      <div class="ks-doc" id="ksDoc">
+        <div class="ks-dh">SKILL.md</div>
+        <div class="ks-fm"><div>name: <b>가정통신문</b></div><div>description: <b>가정통신문을 쓸 때</b></div></div>
+        <ol class="ks-ln">
+          <li data-i="1">학교 양식(머리글)으로 시작</li>
+          <li data-i="2">날짜 · 장소는 표로 정리</li>
+          <li data-i="3">맞춤법 검사</li>
+          <li data-i="4">끝에 담임 연락처</li>
+        </ol>
+      </div>
+    </div>
+    <div class="ks-col ks-mid">
+      <div class="ks-req" id="ksReq">"겨울방학 안내 가정통신문 써 줘"</div>
+      <div class="ks-bot" id="ksBot">
+        <svg viewBox="0 0 260 300" class="ks-robot">
+          <line x1="130" y1="40" x2="130" y2="14" class="rb-ant"/><circle cx="130" cy="12" r="9" class="rb-ball"/>
+          <rect x="40" y="40" width="180" height="140" rx="46" class="rb-head"/>
+          <rect x="60" y="62" width="140" height="94" rx="32" class="rb-face"/>
+          <g class="rb-eyes"><ellipse cx="102" cy="104" rx="10" ry="14" class="rb-eye"/><ellipse cx="158" cy="104" rx="10" ry="14" class="rb-eye"/>
+            <path d="M90 108q12-14 24 0M146 108q12-14 24 0" class="rb-happy"/></g>
+          <circle cx="80" cy="132" r="8" class="rb-cheek"/><circle cx="180" cy="132" r="8" class="rb-cheek"/>
+          <path d="M118 132q12 10 24 0" class="rb-mouth"/>
+          <rect x="70" y="188" width="120" height="84" rx="30" class="rb-body"/>
+          <circle cx="130" cy="228" r="12" class="rb-core"/>
+          <rect x="34" y="198" width="28" height="56" rx="14" class="rb-arm l"/><rect x="198" y="198" width="28" height="56" rx="14" class="rb-arm r"/>
+        </svg>
+        <div class="ks-say" id="ksSay">부탁을 기다리는 중</div>
+      </div>
+    </div>
+    <div class="ks-col ks-right">
+      <div class="ks-lab">결과물</div>
+      <div class="ks-paper" id="ksPaper">
+        <div class="pp-blank">빈 종이</div>
+        <div class="pp-head pp"><small>인천○○초등학교 · 가정통신문</small><b>겨울방학 안내</b></div>
+        <div class="pp-body pp">즐거운 겨울방학을 맞아 <span class="typo" data-ok="안내드립니다">안내드림니다</span>.<br>건강하고 안전하게 <span class="typo" data-ok="보내요">보내여</span>.</div>
+        <table class="pp-tbl pp"><tr><th>방학식</th><td>12월 31일</td></tr><tr><th>개학식</th><td>3월 2일 · 강당</td></tr></table>
+        <div class="pp-foot pp">담임 ○○○ · 연락처 032-000-0000</div>
+        <div class="pp-stamp">완성</div>
+      </div>
+    </div>
+  </div>
+  <div class="ks-ctl">
+    <button class="primary" id="ksRun">▶ 실행</button>
+    <button id="ksReset">↺ 처음부터</button>
+    <div class="ks-end" id="ksEnd">스킬 = AI가 <b>보고 따라 하는 지침서</b></div>
+  </div>
+  <div class="ks-src">개념 예시 · 학교 이름·날짜·연락처는 가상</div>
+  <aside class="notes">
+    <b>핵심:</b> 스킬은 결국 지침서(SKILL.md). AI가 부탁을 받으면 책장에서 맞는 스킬을 찾아 펼치고, 적힌 순서대로 한 줄씩 따라 한다.<br>
+    <b>흐름:</b> 부탁 → 책등(이름·설명)으로 찾기 → 펼치기 → 1줄 읽고 실행 ×4 → 완성.<br>
+    <b>포인트:</b> 지침 한 줄 = 결과물의 한 부분. 지침을 고치면 결과가 바뀐다. 코딩이 아니라 글쓰기.
+  </aside>
+</section>
+
 
 
 
@@ -415,6 +484,7 @@
 <script src="flow-sim.js"></script>
 <script src="pm-sim.js"></script>
 <script src="skill.js"></script>
+<script src="skill-sim.js"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
