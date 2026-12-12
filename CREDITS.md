@@ -61,3 +61,11 @@
 ## 11 스킬 시뮬레이션 (s-ks)
 - AI 캐릭터·책장·지침서·결과 종이 모두 코드(SVG/CSS)로 직접 그림. 외부 이미지 없음.
 - 가정통신문 내용, 학교 이름·날짜·연락처는 가상의 개념 예시.
+
+## 12 MCP · 플러그인 (s-mc)
+- MCP 정의·USB-C 비유: modelcontextprotocol.io/docs/getting-started/intro
+- 기증·채택 현황: anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation (2025.12.9, 공개 MCP 서버 1만 개 이상, ChatGPT·Cursor·Gemini·Microsoft Copilot·VS Code 채택)
+- 플러그인 정의: docs.claude.com/en/docs/claude-code/plugins (스킬·에이전트·훅·MCP 서버를 묶은 폴더)
+- 영상(YouTube 임베드): IBM Technology「What is MCP? Integrate AI Agents with Databases & APIs」eur8dUO9mvE
+- 로고: Google Calendar·Google Drive·Gmail·Notion·Slack·GitHub·Figma·Google Chrome — Simple Icons(CC0) 경로, 상표 © 각 회사
+- 로봇·상자 그림은 코드로 직접 그림. "학교 업무 플러그인"은 개념 예시
