@@ -86,3 +86,4 @@
 - 기법 근거: Anthropic, "Effective context engineering for AI agents" (2025-09-29) — structured note-taking
 - 폰트: Nanum Pen Script, Nanum Myeongjo (Google Fonts, SIL OFL)
 - 로고: YouTube, Canva, GitHub (Simple Icons, © 각 회사)
+- 예고편: "Memento 2000 | Official Trailer | HD", Syncopy Inc. (놀란 감독 제작사 공식 채널), https://www.youtube.com/watch?v=xpmSH3nx6Sw (2분 18초, 임베드 허용 확인)

@@ -66,12 +66,23 @@
     at(28900, () => { $('meWall').classList.remove('scan'); ai('run'); bub('15장부터 이어서.'); sub(''); add('15', '이어서 작업', 1); });
     at(30400, () => $('meEnd').classList.add('on'));
   };
+  const closeTr = () => { $('mmMv').innerHTML = ''; $('mmModal').classList.remove('show'); };
   window.HOOKS = window.HOOKS || {};
   HOOKS['s-mm'] = {
     enter() {
-      if (!wired) { wired = true; $('mePlay').onclick = play; $('meRe').onclick = play; }
+      if (!wired) {
+        wired = true; $('mePlay').onclick = play; $('meRe').onclick = play;
+        const b = $('meTr'), open = () => {
+          $('mmMv').innerHTML = `<iframe src="https://www.youtube.com/embed/${b.dataset.v}?rel=0&modestbranding=1&playsinline=1&autoplay=1&cc_load_policy=1&hl=ko&cc_lang_pref=ko" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`;
+          $('mmCap').textContent = b.dataset.cap; $('mmModal').classList.add('show');
+        };
+        b.onclick = open; $('meTr2').onclick = open;
+        $('mmClose').onclick = closeTr;
+        $('mmModal').onclick = e => { if (e.target.id === 'mmModal') closeTr(); };
+        addEventListener('keydown', e => { if (e.key === 'Escape' && $('mmModal').classList.contains('show')) closeTr(); }, true);
+      }
       reset(); $('meTitle').classList.remove('hide', 'rolling');
     },
-    leave() { reset(); },
+    leave() { reset(); closeTr(); },
   };
 })();
