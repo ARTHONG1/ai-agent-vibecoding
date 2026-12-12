@@ -569,6 +569,101 @@
     <b>사례:</b> 이 발표를 만들 때 브라우저 MCP로 레이아웃·fps를 검사하고, 검색 MCP로 피클·뮤즈를 조사했다. 다음 장에서 실제로 꽂아 본다.
   </aside>
 </section>
+<!-- 13 MCP · 플러그인 시뮬레이션 -->
+<section class="slide" id="s-ag" data-title="MCP 시뮬레이션 · AI 비서가 수업 준비">
+  <div class="ag-head">
+    <div class="kicker">13 · MCP in action</div>
+    <h2>플러그인 하나 꽂으면, <span class="grad">AI 비서가 도구를 직접</span> 쓴다</h2>
+  </div>
+  <div class="ag-stage" id="agStage">
+    <svg class="ag-wires" id="agWires"></svg>
+    <div class="ag-agent">
+      <div class="ag-req" id="agReq">"내일 과학 수업 <b>물의 순환</b> 준비해 줘"</div>
+      <div class="ag-me">
+        <svg viewBox="0 0 260 290" class="ag-robot" id="agBot">
+          <line x1="130" y1="40" x2="130" y2="14" class="rb-ant"/><circle cx="130" cy="12" r="9" class="rb-ball"/>
+          <rect x="40" y="40" width="180" height="140" rx="46" class="rb-head"/><rect x="60" y="62" width="140" height="94" rx="32" class="rb-face"/>
+          <ellipse cx="102" cy="104" rx="10" ry="14" class="rb-eye"/><ellipse cx="158" cy="104" rx="10" ry="14" class="rb-eye"/>
+          <path d="M90 108q12-14 24 0M146 108q12-14 24 0" class="rb-happy"/>
+          <circle cx="80" cy="132" r="8" class="rb-cheek"/><circle cx="180" cy="132" r="8" class="rb-cheek"/>
+          <path d="M118 132q12 10 24 0" class="rb-mouth ok"/><path d="M118 138q12-10 24 0" class="rb-mouth sad"/>
+          <rect x="70" y="188" width="120" height="84" rx="30" class="rb-body"/>
+          <rect x="104" y="214" width="52" height="26" rx="13" class="mc-port" id="agPort"/><rect x="114" y="223" width="32" height="8" rx="4" class="mc-pin"/>
+          <rect x="34" y="198" width="28" height="56" rx="14" class="rb-arm l"/><rect x="198" y="198" width="28" height="56" rx="14" class="rb-arm r"/>
+        </svg>
+        <div class="ag-say" id="agSay">부탁을 기다리는 중</div>
+      </div>
+      <div class="ag-plug" id="agPlug">
+        <div class="ag-plt"><i></i>수업 준비 플러그인</div>
+        <div class="ag-pls"><span>스킬 · 수업 준비법</span><span>MCP × 3</span><span>/수업준비</span></div>
+      </div>
+      <ol class="ag-log" id="agLog">
+        <li>유튜브에서 쉬운 영상 찾기</li>
+        <li>캔바로 활동지 만들기</li>
+        <li>클래스룸에 올리기</li>
+      </ol>
+    </div>
+    <div class="ag-apps">
+      <div class="ag-win" id="agYt" data-k="yt">
+        <div class="ag-wh"><img src="assets/logos/si-youtube.svg" alt=""><b>YouTube</b><span class="ag-st">연결 안 됨</span></div>
+        <div class="ag-wb">
+          <div class="yt-q"><span id="ytQ"></span><i class="cur"></i></div>
+          <div class="yt-list">
+            <div class="yt-it"><div class="yt-th t1"><em>12:40</em></div><div><b>물의 순환 원리 총정리</b><small>조회수 3.1만 · 고등</small></div></div>
+            <div class="yt-it pick"><div class="yt-th t2"><em>4:12</em></div><div><b>물은 어디로 갈까? 물의 순환</b><small>초등 · 자막 있음</small></div></div>
+            <div class="yt-it"><div class="yt-th t3"><em>25:03</em></div><div><b>[강의] 수문학 개론 1강</b><small>대학 강의</small></div></div>
+          </div>
+          <div class="ag-note" id="ytNote"></div>
+        </div>
+      </div>
+      <div class="ag-win" id="agCv" data-k="cv">
+        <div class="ag-wh"><img src="assets/logos/si-canva.svg" alt=""><b>Canva</b><span class="ag-st">연결 안 됨</span></div>
+        <div class="ag-wb cv-b">
+          <div class="cv-page" id="cvPage">
+            <div class="cv-t">물의 순환 활동지</div>
+            <svg viewBox="0 0 300 190" class="cv-d">
+              <circle cx="40" cy="36" r="18" class="cv-sun"/>
+              <path d="M200 46a20 20 0 0 1 38-6a16 16 0 0 1 20 24h-62a14 14 0 0 1 4-18z" class="cv-cloud"/>
+              <path d="M214 76l-5 12M230 76l-5 12M246 76l-5 12" class="cv-rain"/>
+              <path d="M10 160q35-14 70 0t70 0t70 0t70 0V190H10z" class="cv-sea"/>
+              <path d="M90 140C90 90 140 60 190 56" class="cv-ar a1"/><path d="M262 92C276 122 262 148 236 156" class="cv-ar a2"/><path d="M200 168H120" class="cv-ar a3"/>
+              <text x="92" y="104" class="cv-lb">( 증발 )</text><text x="240" y="30" class="cv-lb">( 응결 )</text><text x="236" y="128" class="cv-lb">( 강수 )</text>
+            </svg>
+            <div class="cv-q"><span>1. 물이 수증기가 되는 과정은?</span><span>2. 오늘 본 영상에서 새로 안 점은?</span></div>
+          </div>
+          <div class="ag-note" id="cvNote"></div>
+        </div>
+      </div>
+      <div class="ag-win" id="agCr" data-k="cr">
+        <div class="ag-wh"><img src="assets/logos/si-googleclassroom.svg" alt=""><b>Classroom</b><span class="ag-st">연결 안 됨</span></div>
+        <div class="ag-wb">
+          <div class="cr-cls"><b>6학년 2반 과학</b><small>학생 24명</small></div>
+          <div class="cr-post" id="crPost">
+            <div class="cr-pt">[내일] 물의 순환</div>
+            <div class="cr-pd">영상을 보고 활동지를 풀어 오세요.</div>
+            <div class="cr-at a1"><img src="assets/logos/si-youtube.svg" alt="">물은 어디로 갈까? (4:12)</div>
+            <div class="cr-at a2"><img src="assets/logos/si-canva.svg" alt="">물의 순환 활동지</div>
+            <div class="cr-btn" id="crBtn">게시 예약</div>
+          </div>
+          <div class="cr-ok" id="crOk">게시 예약 완료 · 내일 08:30</div>
+        </div>
+        <div class="ag-ask" id="agAsk"><div>6학년 2반에 게시할까요?</div><span class="ag-yes" id="agYes">승인</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ag-ctl">
+    <button class="primary" id="agRun">▶ 실행</button>
+    <button id="agReset">↺ 처음부터</button>
+    <div class="ag-end" id="agEnd">스킬은 <b class="y">방법</b>, MCP는 <b class="c">손이 닿는 곳</b>, 플러그인은 <b>한 번에 설치</b></div>
+  </div>
+  <div class="ag-src">개념 시뮬레이션 · 영상·학급·시간은 가상 · 로고 © YouTube(Google) · Canva · Google Classroom (Simple Icons)</div>
+  <aside class="notes">
+    <b>흐름:</b> ① 부탁 → 연결이 없어 아무 도구도 못 엶 ② 수업 준비 플러그인 설치 = 스킬 + MCP 3개 + 명령 ③ 유튜브 검색·검토 → 캔바 활동지 → 클래스룸 게시 직전 승인 ④ 완료.<br>
+    <b>포인트:</b> 같은 AI인데 MCP를 꽂자 바깥 도구를 직접 쓴다. 영상 고를 때 길이·수준·자막을 따진 건 스킬(지침) 덕분. 학생에게 나가는 일은 사람 승인(9장 연결).<br>
+    <b>주의:</b> 실제 연결 가능 여부·방식은 제품마다 다름(개념 시뮬레이션).
+  </aside>
+</section>
+
 
 
 
@@ -592,6 +687,7 @@
 <script src="skill.js"></script>
 <script src="skill-sim.js"></script>
 <script src="mcp.js"></script>
+<script src="agent-sim.js"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체

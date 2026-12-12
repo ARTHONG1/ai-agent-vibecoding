@@ -69,3 +69,7 @@
 - 영상(YouTube 임베드): IBM Technology「What is MCP? Integrate AI Agents with Databases & APIs」eur8dUO9mvE
 - 로고: Google Calendar·Google Drive·Gmail·Notion·Slack·GitHub·Figma·Google Chrome — Simple Icons(CC0) 경로, 상표 © 각 회사
 - 로봇·상자 그림은 코드로 직접 그림. "학교 업무 플러그인"은 개념 예시
+
+## 13 MCP 시뮬레이션 (s-ag)
+- 로고: YouTube · Canva · Google Classroom — Simple Icons(CC0) 경로, 상표 © 각 회사
+- 로봇·앱 화면·활동지 그림은 코드로 직접 그림. 영상 제목·학급·시간은 가상의 개념 예시이며, 실제 연결 방식은 제품마다 다름
