@@ -6,6 +6,7 @@
 <title>AI Agent와 바이브코딩</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -751,6 +752,65 @@
   </aside>
 </section>
 
+<section class="slide" id="s-mm" data-title="컨텍스트 시뮬레이션 · AI는 메멘토의 주인공">
+  <div class="me-head">
+    <div class="kicker">15 · Context in action</div>
+    <h2>AI는 <span class="me-q">「메멘토」</span>의 주인공이다</h2>
+  </div>
+  <div class="me-stage" id="meStage">
+    <div class="me-film" id="meFilm"></div>
+    <div class="me-flab"><b>짧은 기억</b> = 컨텍스트<small>5칸이 한계 · 새 기억이 들어오면<br>가장 오래된 기억부터 사라진다</small></div>
+    <svg class="me-ai" id="meAi" viewBox="0 0 460 500">
+      <path d="M70 500C70 384 136 336 230 336S390 384 390 500Z" class="ai-bd"/>
+      <rect x="202" y="276" width="56" height="70" rx="10" class="ai-nk"/>
+      <rect x="120" y="66" width="220" height="220" rx="100" class="ai-hd"/>
+      <g class="ai-reel"><circle cx="300" cy="112" r="28" class="ai-rl"/><circle cx="300" cy="96" r="6" class="ai-rh"/><circle cx="315" cy="117" r="6" class="ai-rh"/><circle cx="285" cy="117" r="6" class="ai-rh"/><circle cx="300" cy="112" r="4" class="ai-rh"/></g>
+      <rect x="148" y="158" width="164" height="48" rx="24" class="ai-vs"/>
+      <rect x="170" y="176" width="120" height="12" rx="6" class="ai-eye"/>
+      <rect x="30" y="404" width="380" height="80" rx="40" class="ai-arm"/>
+      <circle cx="424" cy="444" r="34" class="ai-hand"/>
+      <text x="220" y="438" text-anchor="middle" class="ai-tat t1">결과는 검사 폴더에</text>
+      <text x="220" y="472" text-anchor="middle" class="ai-tat t2">이모지 금지</text>
+    </svg>
+    <svg class="me-cam" id="meCam" viewBox="0 0 120 90"><rect x="4" y="16" width="112" height="70" rx="12" class="cm-b"/><rect x="14" y="6" width="36" height="16" rx="5" class="cm-t"/><circle cx="60" cy="52" r="22" class="cm-l"/><circle cx="60" cy="52" r="11" class="cm-g"/><rect x="88" y="26" width="18" height="10" rx="3" class="cm-f"/></svg>
+    <div class="me-bub" id="meBub"></div>
+    <div class="me-wall" id="meWall">
+      <div class="me-wlab">벽 = 기록 파일 <span>progress.md</span></div>
+      <svg class="me-str" viewBox="0 0 900 560"><path d="M150 84L460 164L746 64" class="me-red" id="meRed"/></svg>
+      <div class="me-pol p1" style="--x:40px;--y:70px;--r:-4deg"><i class="pin"></i>
+        <div class="ph"><div class="th"><b>14</b><span>AI의 책상은<br>한정돼 있다</span><em></em></div></div>
+        <div class="nt">14장 완성!</div></div>
+      <div class="me-pol p2" style="--x:350px;--y:150px;--r:3deg"><i class="pin"></i>
+        <div class="ph"><div class="lg"><img src="assets/logos/si-youtube.svg" alt=""><img src="assets/logos/si-canva.svg" alt=""><img src="assets/logos/si-github.svg" alt=""></div></div>
+        <div class="nt">로고는 공식 것만</div></div>
+      <div class="me-pol p3" style="--x:636px;--y:50px;--r:-2deg"><i class="pin"></i>
+        <div class="ph"><svg class="cl" viewBox="0 0 160 120"><path d="M14 40L146 22L150 44L18 62Z" class="cl-t"/><path d="M34 37l14 21M66 33l14 21M98 29l14 21" class="cl-s"/><rect x="16" y="62" width="134" height="52" rx="4" class="cl-b"/><text x="83" y="96" text-anchor="middle" class="cl-x">SCENE 15</text></svg></div>
+        <div class="nt">다음 할 일: 15장</div></div>
+    </div>
+    <div class="me-sub" id="meSub"></div>
+    <div class="me-flash" id="meFlash"></div>
+    <div class="me-black" id="meBlack"></div>
+    <div class="me-title" id="meTitle">
+      <div class="mt-a">MEMENTO</div>
+      <div class="mt-b">— AI 편 —</div>
+      <button class="me-play" id="mePlay">▶ 상영 시작</button>
+    </div>
+  </div>
+  <div class="me-end" id="meEnd">
+    <div class="me-msg">기억은 짧고, <b>기록은 남는다</b></div>
+    <div class="me-map"><span>짧은 기억 = <b>컨텍스트</b></span><span>폴라로이드 = <b>기록 파일</b></span><span>문신 = <b>규칙 파일</b></span></div>
+    <button class="me-re" id="meRe">↻ 다시 상영</button>
+  </div>
+  <div class="me-src">모티프: 영화 「메멘토」(2000, 크리스토퍼 놀란) · 장면은 코드로 새로 그림 · 기법: Anthropic “structured note-taking” (2025.9.29) · 로고 © 각 회사 (Simple Icons)</div>
+  <aside class="notes">
+    <b>영화:</b> 「메멘토」(2000, 크리스토퍼 놀란). 주인공 레너드는 새 기억을 만들지 못하는 전향성 기억상실 환자라 사진·메모·문신으로 버틴다.<br>
+    <b>대응:</b> 몇 분이면 사라지는 기억 = 컨텍스트(차면 앞부터 밀려남) · 폴라로이드와 메모 = 기록 파일(progress.md) · 문신 = 규칙 파일(GEMINI.md, 매번 자동으로 읽음) · 깨어나면 처음부터 = 새 대화/압축.<br>
+    <b>사실:</b> 폴라로이드 내용은 실제로 이 발표를 만들며 남긴 기록(14장 완성, 공식 로고만, 다음은 15장). 문신 두 줄은 실제 규칙 파일·요청 사항.<br>
+    <b>근거:</b> Anthropic “Effective context engineering for AI agents”(2025.9.29)의 structured note-taking — 컨텍스트 밖 파일에 메모를 남겨 긴 작업을 이어간다.<br>
+    <b>멘트:</b> "사실 이 AI가 저와 이 발표를 같이 만든 AI입니다. 대화가 여러 번 끊겼지만, 벽에 붙인 사진 덕분에 15장까지 왔습니다."
+  </aside>
+</section>
+
 
 
 
@@ -776,6 +836,7 @@
 <script src="mcp.js"></script>
 <script src="agent-sim.js"></script>
 <script src="cx.js"></script>
+<script src="memento.js"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체

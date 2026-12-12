@@ -80,3 +80,9 @@
   - 해결법: compaction, structured note-taking(NOTES.md·할 일 목록), sub-agent(요약 1,000~2,000토큰 반환), just-in-time 컨텍스트
   - 포켓몬 플레이 사례(노트로 수천 단계 진행 유지) — 발표 노트에만 사용
 - 로봇·책상·아이콘 그림: 코드(SVG/CSS)로 직접 제작
+
+## 15 · 컨텍스트 시뮬레이션 — AI는 「메멘토」의 주인공 (s-mm)
+- 모티프: 영화 「메멘토」(Memento, 2000, 감독 크리스토퍼 놀란) — 주인공의 전향성 기억상실, 사진·메모·문신 장치 (Wikipedia 확인). 포스터·스틸컷은 쓰지 않고 장면을 코드(SVG/CSS)로 새로 그림
+- 기법 근거: Anthropic, "Effective context engineering for AI agents" (2025-09-29) — structured note-taking
+- 폰트: Nanum Pen Script, Nanum Myeongjo (Google Fonts, SIL OFL)
+- 로고: YouTube, Canva, GitHub (Simple Icons, © 각 회사)
