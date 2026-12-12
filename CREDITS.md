@@ -73,3 +73,10 @@
 ## 13 MCP 시뮬레이션 (s-ag)
 - 로고: YouTube · Canva · Google Classroom — Simple Icons(CC0) 경로, 상표 © 각 회사
 - 로봇·앱 화면·활동지 그림은 코드로 직접 그림. 영상 제목·학급·시간은 가상의 개념 예시이며, 실제 연결 방식은 제품마다 다름
+
+## 14 · 컨텍스트 — AI의 책상 (s-cx)
+- Anthropic, "Effective context engineering for AI agents" (2025-09-29): https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+  - 컨텍스트 = 한정된 자원(attention budget), context rot 개념
+  - 해결법: compaction, structured note-taking(NOTES.md·할 일 목록), sub-agent(요약 1,000~2,000토큰 반환), just-in-time 컨텍스트
+  - 포켓몬 플레이 사례(노트로 수천 단계 진행 유지) — 발표 노트에만 사용
+- 로봇·책상·아이콘 그림: 코드(SVG/CSS)로 직접 제작

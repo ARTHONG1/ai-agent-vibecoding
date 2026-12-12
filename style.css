@@ -855,3 +855,65 @@ body.overview #ov{display:grid}
 .ag-win.on{opacity:1}.ag-win.on .ag-wh img{filter:none}
 .ag-robot.lit #agPort{filter:none;stroke:#fff;stroke-width:6}
 .ag-win.x{opacity:.8}
+
+/* ===== 14 컨텍스트 · AI의 책상 (s-cx) ===== */
+#s-cx{padding:50px 100px 40px;justify-content:flex-start}
+#s-cx .cx-head{text-align:center}
+#s-cx .kicker{margin-bottom:10px}
+#s-cx h2{font-size:66px;margin:0}
+.cx-row{display:flex;gap:30px;margin-top:22px;align-items:center}
+.cx-scene{flex:1.75;border-radius:28px;padding:10px 18px;background:linear-gradient(180deg,rgba(139,92,246,.07),rgba(255,255,255,.01));border:1px solid rgba(139,92,246,.28)}
+.cx-svg{width:100%;height:auto;display:block}
+.cx-desk{fill:#8b5e3c}.cx-leg{fill:#6b4429}
+.cx-pp{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5}
+.cx-pt{font:700 17px var(--font);fill:#1e293b}
+.cx-sh{opacity:0;transform:translateY(-60px)}
+.run .cx-sh{animation:cxDrop .45s var(--d) cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes cxDrop{to{opacity:1;transform:none}}
+.full .cx-old{animation:none;opacity:.28;transform:none;transition:opacity 1s}
+.full .cx-fall{animation:cxFall 1.1s .2s ease-in forwards;opacity:1;transform:none}
+@keyframes cxFall{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(260px,240px) rotate(50deg)}}
+.cx-gbg{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.2);stroke-width:2}
+.cx-gfill{fill:var(--g);transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:fill .6s}
+.run .cx-gfill{animation:cxGauge 5.6s .3s linear forwards}
+@keyframes cxGauge{to{transform:scaleY(1)}}
+.full .cx-gfill{fill:var(--r);transform:scaleY(1);animation:none}
+.cx-gt{font:700 20px var(--font);fill:var(--mut)}
+.cx-gp{font:800 30px var(--mono);fill:var(--fg)}
+.cx-full{font:800 24px var(--font);fill:var(--r);opacity:0;transition:opacity .4s}
+.full .cx-full{opacity:1;animation:ksBlink 0s}
+.cx-bub{opacity:0;transition:opacity .4s .5s}
+.full .cx-bub{opacity:1}
+.cx-bb{fill:#f8fafc}.cx-bt{font:700 22px var(--font);fill:#1e1b4b}
+.cx-say{flex:1;display:flex;flex-direction:column;gap:14px}
+.cx-eq{font-size:44px;font-weight:800}.cx-eq b{color:var(--v)}
+.cx-say p{font-size:30px;line-height:1.4;margin:0}.cx-say p b{color:var(--c)}
+.cx-say p.cx-bad{color:var(--mut)}.cx-say p.cx-bad b{color:var(--r)}
+.cx-term{font-size:22px;color:var(--mut)}.cx-term b{color:var(--fg);font-family:var(--mono)}
+.cx-re{align-self:flex-start;font-size:20px;padding:10px 22px}
+.cx-cards{display:flex;gap:22px;margin-top:22px}
+.cx-card{flex:1;border-radius:22px;padding:14px 18px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);text-align:center}
+.cx-card svg{width:150px;height:76px;display:block;margin:0 auto 4px}
+.cx-card h3{font-size:32px;font-weight:800;margin:0 0 4px}
+.cx-card h3 span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(139,92,246,.3);font-size:22px;margin-right:10px;vertical-align:3px}
+.cx-card h3 em{font-style:normal;color:var(--y)}
+.cx-card p{font-size:22px;color:var(--mut);margin:0}.cx-card p b{color:var(--fg)}
+.cx-card.star{border-color:rgba(251,191,36,.6);background:rgba(251,191,36,.08)}
+.cx-card.star h3 span{background:rgba(251,191,36,.35)}
+.ic-p{fill:#e2e8f0;stroke:#64748b;stroke-width:1.5}
+.ic-n{fill:#fef3c7;stroke:var(--y);stroke-width:2}
+.ic-l{stroke:#92400e;stroke-width:3;stroke-linecap:round}
+.ic-ar{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ic-bk{fill:#fde68a;stroke:var(--y);stroke-width:2.5}.ic-sp{stroke:#b45309;stroke-width:3}
+.ic-l2{stroke:#78350f;stroke-width:3;stroke-linecap:round}
+.ic-pc{fill:#f472b6;stroke:#9d174d;stroke-width:1.5}
+.ic-rb{fill:#e0e7ff}.ic-rf{fill:#1e1b4b}.ic-re{fill:#67e8f9}
+.ic-sh{fill:rgba(255,255,255,.05);stroke:#a5b4fc;stroke-width:2.5}
+.ic-b1{fill:#a5b4fc}.ic-b2{fill:#67e8f9}.ic-b3{fill:#f9a8d4}
+.ic-b1.hot{fill:var(--y);transform-box:fill-box;transform-origin:50% 100%}
+.cx-card.on .ic-b1.hot{animation:cxPull 1.6s .5s ease-in-out infinite alternate}
+@keyframes cxPull{to{transform:translateY(-10px)}}
+.ic-tag{fill:var(--r)}
+.cx-case{margin:20px auto 0;font-size:27px;font-weight:600;padding:12px 30px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.cx-case b{color:var(--y)}
+.cx-src{position:absolute;left:100px;right:100px;bottom:12px;font-size:15px;color:rgba(139,147,184,.7)}
