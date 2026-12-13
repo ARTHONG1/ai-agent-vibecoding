@@ -891,22 +891,23 @@
           <div><g>✓</g> 회전 애니메이션 추가</div>
           <div><g>✓</g> 브라우저 테스트 통과</div>
           <div class="ok">완료. 결과: index.html</div>
+          <div class="lnk">결과 보기 → <a id="vbLink">http://localhost:5173</a><span>클릭하면 열려요</span></div>
           <div class="vb-spin" id="vbSpinner"></div>
         </div>
         <div class="vb-res">
-          <div class="vb-pvbar">index.html · 결과 열기</div>
+          <div class="vb-pvbar">localhost:5173<b id="vbClose">×</b></div>
           <div class="vb-wheel" id="vbWheelC"></div>
           <div class="vb-win-out" id="vbWinC"></div>
         </div>
       </div>
-      <div class="vb-stat">사람 개입 <b>0번</b> · 끝나면 결과만 확인</div>
+      <div class="vb-stat">사람 개입 <b>0번</b> · 링크를 눌러야 결과가 보인다</div>
     </div>
   </div>
   <div class="vb-end"><b class="ia">IDE</b>는 보면서 다듬는 바이브코딩, <b class="ib">CLI</b>는 맡겨두는 바이브코딩</div>
   <div class="vb-src">시뮬레이션: 실제 IDE·터미널 화면 구성을 단순화해 재현 · 완성된 룰렛은 클릭하면 직접 돌려 볼 수 있음</div>
   <aside class="notes">
     <b>핵심:</b> 같은 부탁도 IDE에서는 만들어지는 과정을 보며 중간에 고치고, CLI에서는 맡겨두고 결과만 받는다. 결과물은 같다.<br>
-    <b>진행:</b> ▶ 시작 → 부탁 입력 → 양쪽 동시 작업 → IDE에서만 사람이 "더 크게, 효과음 넣어" 개입 → 양쪽 룰렛 동시 회전.<br>
+    <b>진행:</b> ▶ 시작 → 부탁 입력 → 양쪽 동시 작업 → IDE에서만 사람이 "더 크게, 효과음 넣어" 개입 → IDE 룰렛은 바로 회전, CLI는 터미널에 localhost 링크만 뜸 → 링크를 클릭하면 결과 창이 열리며 회전(× 로 닫기).<br>
     <b>시연 팁:</b> 끝난 뒤 룰렛을 클릭하면 다시 돌아간다(왼쪽은 효과음). 청중에게 한 번 돌려 보게 해도 좋다.
   </aside>
 </section>

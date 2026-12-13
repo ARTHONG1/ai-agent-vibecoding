@@ -65,6 +65,7 @@
     $('#vbSpinner').textContent = '';
     $('#vbWinI').textContent = ''; $('#vbWinC').textContent = '';
     $('#vbCur').className = 'vb-cur';
+    $('.vb-res').classList.remove('open');
     $('#vbGo').textContent = '▶ 시작';
   };
 
@@ -95,7 +96,7 @@
     const cli = [0, 700, 1700, 2700, 3900, 5100, 6300];
     cli.forEach((d, i) => at(B + d, () => show('.vb-log > div', i)));
     const SP = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
-    for (let i = 0; i < 52; i++) at(B + i * 160, () => { $('#vbSpinner').textContent = SP[i % 10] + ' 작업 중… ' + Math.floor(i * 0.16) + 's'; });
+    for (let i = 0; i < 45; i++) at(B + i * 160, () => { $('#vbSpinner').textContent = SP[i % 10] + ' 작업 중… ' + Math.floor(i * 0.16) + 's'; });
     // 3. 사람의 개입 (IDE만)
     const H = B + 6600;
     at(H, () => { s.classList.add('fix'); $('#vbCur').classList.add('in'); });
@@ -103,12 +104,12 @@
     at(H + 1200, () => $('#vbCur').classList.add('say'));
     at(H + 2400, () => { show('.vb-code > div', 7); show('.vb-code > div', 8); wI.classList.add('big', 'snd'); });
     at(H + 1500, () => { show('.vb-log > div', 7); $('#vbSpinner').textContent = ''; });
+    at(H + 2100, () => show('.vb-log > div', 8));
     // 4. 결과
     const R = H + 3400;
-    at(R, () => { $('#vbCur').className = 'vb-cur'; s.classList.add('done'); wC.classList.add('st0', 'st1', 'st2', 'st3', 'st4'); });
+    at(R, () => { $('#vbCur').className = 'vb-cur'; s.classList.add('done'); });
     at(R + 900, () => {
       spin(wI, true, w => { $('#vbWinI').innerHTML = `오늘의 발표자 <b>${NAMES[w]}</b>`; });
-      spin(wC, false, w => { $('#vbWinC').innerHTML = `오늘의 발표자 <b>${NAMES[w]}</b>`; });
     });
     at(R + 4900, () => { s.classList.add('end'); busy = false; $('#vbGo').textContent = '↻ 다시'; });
   };
@@ -119,6 +120,15 @@
       if (!wired) {
         wired = true;
         $('#vbGo').onclick = play;
+        // CLI: 터미널의 localhost 링크를 눌러야 결과 창이 열린다
+        $('#vbLink').onclick = () => {
+          if (!S().querySelector('.vb-log .lnk').classList.contains('on')) return;
+          const r = $('.vb-res'), w = $('#vbWheelC');
+          r.classList.add('open'); w.classList.add('st0', 'st1', 'st2', 'st3', 'st4');
+          $('#vbWinC').textContent = '';
+          timers.push(setTimeout(() => { if (!w._raf) spin(w, false, k => { $('#vbWinC').innerHTML = `오늘의 발표자 <b>${NAMES[k]}</b>`; }); }, 600));
+        };
+        $('#vbClose').onclick = () => $('.vb-res').classList.remove('open');
         // 완성된 룰렛은 직접 클릭해서 돌려볼 수 있다
         [['#vbWheelI', '#vbWinI', true], ['#vbWheelC', '#vbWinC', false]].forEach(([w, out, snd]) => {
           $(w).onclick = () => {
