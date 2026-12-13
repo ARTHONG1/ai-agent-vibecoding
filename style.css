@@ -1152,3 +1152,51 @@ body.overview #ov{display:grid}
 .vb-end .ia{color:var(--c)}.vb-end .ib{color:var(--y)}
 #s-vb.end .vb-end{opacity:1;transform:none}
 .vb-src{position:absolute;left:100px;right:100px;bottom:12px;font-size:15px;color:rgba(139,147,184,.7)}
+
+/* ===== 18 바이브코딩이란? (s-vc) ===== */
+#s-vc{padding:44px 120px 50px;justify-content:flex-start;align-items:center}
+.vc-head{align-self:stretch}.vc-head .kicker{margin-bottom:10px}.vc-head h2{font-size:70px;margin:0}
+.vc-post{width:1180px;margin-top:40px;padding:26px 36px 22px;border-radius:20px;background:#0f1424;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.45);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vc-ph{display:flex;align-items:center;gap:16px}
+.vc-av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--font);color:#0b0e17;background:linear-gradient(135deg,#cbd5e1,#94a3b8)}
+.vc-who b{display:block;font-size:26px}.vc-who span{font:18px var(--mono);color:var(--mut)}
+.vc-x{width:30px;height:30px;fill:#fff;margin-left:auto}
+.vc-en{margin-top:16px;font-size:30px;line-height:1.45;color:#dfe5ff}
+.vc-en mark{background:none;color:var(--y);font-weight:700}
+.vc-ko{margin-top:12px;font-size:28px;line-height:1.45;color:var(--mut)}.vc-ko b{color:#fff}
+.vc-meta{margin-top:14px;font-size:19px;color:rgba(139,147,184,.85)}
+/* 경로 접힘 */
+.vc-flow{width:1680px;margin-top:56px}
+.vc-lab,.vc-time{position:relative;height:40px;font-size:28px;font-weight:800}
+.vc-lab span,.vc-time span{position:absolute;left:0;top:0}
+.vc-time{margin-top:12px;font-size:24px;font-weight:700;color:var(--mut)}
+.vc-lab .old{color:var(--mut)}.vc-lab .new{color:var(--c);opacity:0}
+.vc-time .new{opacity:0;color:var(--c)}
+.vc-line{display:flex;align-items:center}
+.vc-g{display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+.vc-g i{display:block;width:70px;height:3px;margin:0 12px;background:rgba(255,255,255,.3);position:relative}
+.vc-g i::after{content:"";position:absolute;right:-2px;top:-6px;border-left:12px solid rgba(255,255,255,.4);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.vc-n{flex:none;font-size:30px;font-weight:700;padding:16px 28px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.vc-n.me{background:linear-gradient(135deg,var(--v),var(--c));color:#05060f;border:0}
+.vc-g.o .vc-n{color:#c4cae6}
+.vc-n.say{color:var(--y);border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.08)}
+.vc-n.ai{color:var(--c);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.08)}
+.vc-n.app{color:var(--g);border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.1)}
+.vc-g.n{max-width:0;opacity:0}
+.vc-g.o{max-width:330px}
+.vc-flow.on .vc-g.o{animation:vcFold .9s cubic-bezier(.6,0,.3,1) 1.6s forwards}
+.vc-flow.on .vc-g.n{animation:vcGrow .8s cubic-bezier(.2,.8,.2,1) 2.4s forwards}
+.vc-flow.on .vc-lab .old,.vc-flow.on .vc-time .old{animation:vcOut .4s 1.6s forwards}
+.vc-flow.on .vc-lab .new,.vc-flow.on .vc-time .new{animation:vcIn .5s 2.4s forwards}
+@keyframes vcFold{60%{opacity:0}to{max-width:0;opacity:0}}
+@keyframes vcGrow{0%{max-width:0;opacity:0}60%{opacity:0}to{max-width:420px;opacity:1}}
+@keyframes vcOut{to{opacity:0}}
+@keyframes vcIn{to{opacity:1}}
+.vc-role{margin-top:56px;font-size:40px;font-weight:800}
+.vc-role s{text-decoration:line-through;text-decoration-color:var(--r);text-decoration-thickness:4px;color:var(--mut)}
+.vc-role em{font-style:normal;color:var(--mut);margin:0 14px}.vc-role b{color:var(--c)}
+.vc-badge{position:absolute;right:120px;top:40px;display:flex;flex-direction:column;align-items:center;padding:16px 28px;border-radius:16px;border:2px solid rgba(251,191,36,.6);background:rgba(251,191,36,.07);transform:rotate(4deg) scale(.9)}
+.vc-badge.on{transform:rotate(4deg)}
+.vc-badge span{font:600 16px var(--mono);letter-spacing:.12em;color:var(--y)}
+.vc-badge b{font-size:30px;margin:2px 0}.vc-badge em{font:italic 700 22px var(--font);color:var(--y)}
+.vc-src{position:absolute;left:110px;right:110px;bottom:14px;font-size:15px;color:rgba(139,147,184,.7)}

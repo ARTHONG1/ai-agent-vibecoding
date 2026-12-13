@@ -98,3 +98,8 @@
 ## 17. 바이브코딩 시뮬레이션 (s-vb)
 - 룰렛·IDE·터미널 화면: 코드(SVG/CSS)로 직접 제작한 재현 화면. 외부 이미지·폰트 추가 없음.
 - 효과음: Web Audio API로 생성한 짧은 틱 소리.
+
+## 18. 바이브코딩이란? (s-vc)
+- 인용: Andrej Karpathy, X 게시물 (2025-02-02) — "There's a new kind of coding I call \"vibe coding\"..." (원문 인용: Business Insider 2025-11, threadreaderapp 1886192184808149383)
+- Collins Dictionary Word of the Year 2025: https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2025-ai-meets-authenticity-as-society-shifts/
+- X 로고: 게시물 출처 표시용 단색 아이콘(코드로 그림). 프로필은 이니셜로 대체(사진 미사용).
