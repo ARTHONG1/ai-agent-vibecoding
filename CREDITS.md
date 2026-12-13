@@ -103,3 +103,10 @@
 - 인용: Andrej Karpathy, X 게시물 (2025-02-02) — "There's a new kind of coding I call \"vibe coding\"..." (원문 인용: Business Insider 2025-11, threadreaderapp 1886192184808149383)
 - Collins Dictionary Word of the Year 2025: https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2025-ai-meets-authenticity-as-society-shifts/
 - X 로고: 게시물 출처 표시용 단색 아이콘(코드로 그림). 프로필은 이니셜로 대체(사진 미사용).
+
+## 19. 실제 사례 · 클래스똑딱 (s-cd)
+- 앱 목록·분류(수업 9 · 업무 6 · 기타 3, 제작자 AI찬우쌤 18개): https://classddok.com/apps (2026-12-13 확인)
+- 앱 썸네일 `assets/shots/cd/*.jpg`: classddok.com 앱 대표 이미지 및 제작자 본인 YouTube 영상 썸네일(축소)
+- 똑딱작업실 첫 화면 `assets/shots/tt/tt-home.jpg`: 공개 첫 화면 직접 캡처 (/app 화면은 자동 접속 차단으로 캡처하지 않음)
+- `screen-after.jpg`, `intro.mp4`, `app-icon-256.png`: https://github.com/ARTHONG1/ttokttak-workspace 공식 README 자료
+- QR `qr-classddok.svg`: https://classddok.com 을 qrcode(npm)로 생성
