@@ -60,12 +60,11 @@
     const s = S();
     s.classList.remove('go', 'b1', 'b2', 'fix', 'done', 'end');
     $('#vbTyped').textContent = '';
-    ['#vbWheelI', '#vbWheelC'].forEach(id => { const el = $(id); cancelAnimationFrame(el._raf); mount(el); el.className = 'vb-wheel'; });
+    ['#vbWheelI'].forEach(id => { const el = $(id); cancelAnimationFrame(el._raf); mount(el); el.className = 'vb-wheel'; });
     s.querySelectorAll('.vb-code > div, .vb-tree li, .vb-log > div').forEach(d => d.classList.remove('on'));
     $('#vbSpinner').textContent = '';
-    $('#vbWinI').textContent = ''; $('#vbWinC').textContent = '';
+    $('#vbWinI').textContent = '';
     $('#vbCur').className = 'vb-cur';
-    $('.vb-res').classList.remove('open');
     $('#vbGo').textContent = '▶ 시작';
   };
 
@@ -73,7 +72,7 @@
 
   const play = () => {
     reset(); busy = true;
-    const s = S(), wI = $('#vbWheelI'), wC = $('#vbWheelC');
+    const s = S(), wI = $('#vbWheelI');
     s.classList.add('go');
     // 1. 한 마디 타이핑
     [...PROMPT].forEach((ch, i) => at(150 + i * 55, () => { $('#vbTyped').textContent += ch; }));
@@ -120,17 +119,8 @@
       if (!wired) {
         wired = true;
         $('#vbGo').onclick = play;
-        // CLI: 터미널의 localhost 링크를 눌러야 결과 창이 열린다
-        $('#vbLink').onclick = () => {
-          if (!S().querySelector('.vb-log .lnk').classList.contains('on')) return;
-          const r = $('.vb-res'), w = $('#vbWheelC');
-          r.classList.add('open'); w.classList.add('st0', 'st1', 'st2', 'st3', 'st4');
-          $('#vbWinC').textContent = '';
-          timers.push(setTimeout(() => { if (!w._raf) spin(w, false, k => { $('#vbWinC').innerHTML = `오늘의 발표자 <b>${NAMES[k]}</b>`; }); }, 600));
-        };
-        $('#vbClose').onclick = () => $('.vb-res').classList.remove('open');
         // 완성된 룰렛은 직접 클릭해서 돌려볼 수 있다
-        [['#vbWheelI', '#vbWinI', true], ['#vbWheelC', '#vbWinC', false]].forEach(([w, out, snd]) => {
+        [['#vbWheelI', '#vbWinI', true]].forEach(([w, out, snd]) => {
           $(w).onclick = () => {
             const el = $(w);
             if (busy || !el.classList.contains('st4') || el._raf) return;
