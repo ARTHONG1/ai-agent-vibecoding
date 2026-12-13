@@ -87,3 +87,9 @@
 - 폰트: Nanum Pen Script, Nanum Myeongjo (Google Fonts, SIL OFL)
 - 로고: YouTube, Canva, GitHub (Simple Icons, © 각 회사)
 - 예고편: "Memento 2000 | Official Trailer | HD", Syncopy Inc. (놀란 감독 제작사 공식 채널), https://www.youtube.com/watch?v=xpmSH3nx6Sw (2분 18초, 임베드 허용 확인)
+
+## 16 · IDE vs CLI — 같은 AI, 두 가지 작업 화면 (s-ic)
+- IDE 화면: Google Antigravity 공식 제품 이미지 `assets/image/product/artifacts.jpg` (https://antigravity.google/product/antigravity-ide/) © Google → `assets/shots/agy-ide.jpg` (가로 1400으로 축소)
+- CLI 화면: Google Antigravity 공식 제품 이미지 `assets/image/product/antigravity-cli/hero.png` (https://antigravity.google/product/antigravity-cli/) © Google → `assets/shots/agy-cli.jpg` (가로 1400, JPEG 변환)
+- 기능 설명 근거: 위 두 공식 제품 페이지 문구 (IDE: 편집기·터미널·브라우저를 넘나드는 에이전트, 결과물 검토 / CLI: 터미널 중심, 자연어, 서브에이전트 병렬, 가장 가벼운 방식)
+- "시각 작업은 IDE, 맡기는 일은 CLI"는 발표자 정리(해석)
