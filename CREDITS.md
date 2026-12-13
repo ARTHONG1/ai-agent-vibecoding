@@ -110,3 +110,11 @@
 - 똑딱작업실 첫 화면 `assets/shots/tt/tt-home.jpg`: 공개 첫 화면 직접 캡처 (/app 화면은 자동 접속 차단으로 캡처하지 않음)
 - `screen-after.jpg`, `intro.mp4`, `app-icon-256.png`: https://github.com/ARTHONG1/ttokttak-workspace 공식 README 자료
 - QR `qr-classddok.svg`: https://classddok.com 을 qrcode(npm)로 생성
+
+## 20. 실제 사례 · ACE 플랜 (s-ace)
+- 게임: https://arthong1.github.io/rabbit-heaven/ (ARTHONG1 제작). `assets/shots/ace/heaven·hell·exile·menu.jpg`는 실제 게임 화면 직접 캡처(2026-12-13, 세계 화면은 혼자 모드 `?solo`에서 촬영)
+- 기능·숫자(초등학교 6,286곳, 방당 100명, 대결 5종): github.com/ARTHONG1/rabbit-heaven README
+- 하루 타임라인: 같은 저장소 커밋 기록(2026-12-12 09:52 첫 배포 ~ 12-13)
+- `abyss.webp`: Abyssal Garden © 2026 Maksymilian Dendura (Noniv), MIT License (rabbit-heaven/story 페이지 게시본)
+- 프롬프트 문구: rabbit-heaven/story/prompt.txt
+- QR `qr-ace.svg`: qrcode(npm)로 생성, 화면 캡처에서 판독 확인
