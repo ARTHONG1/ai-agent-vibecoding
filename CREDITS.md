@@ -137,7 +137,7 @@
 ## 25. 앞면과 뒷면 · 프론트엔드와 백엔드 (s-fb)
 - 휴대폰·서버·반 전체 연결은 모두 CSS/SVG로 그린 설명용 시뮬레이션(실제 서버 호출 없음)
 
-## 26. 로컬스토리지와 데이터베이스 (s-st)
-- localStorage 설명: MDN Web Storage API
-- ACE 플랜 실제 예: github.com/ARTHONG1/rabbit-heaven source/src/player.js(localStorage rabbit-heaven-look), source/src/ranking.js(Firebase 랭킹)
-- 아이콘은 직접 그린 SVG
+## 26. 로컬스토리지와 데이터베이스 (s-st) · 2026-12-13 재구성
+- localStorage(출처별 · 문자열 값 · 보통 약 5MB): MDN Web Storage API
+- 유튜브 예시(음량 설정 vs 구독·댓글)는 원리 설명용 일반 예시이며 실제 서비스의 저장 방식 전부를 뜻하지 않음
+- 휴대폰 · 서랍 · 장부 · 서버 · 비교 아이콘은 직접 그린 HTML/CSS/SVG

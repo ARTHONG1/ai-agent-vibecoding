@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=26b">
 </head>
 <body>
 <div id="stage">
@@ -1361,55 +1361,103 @@
   </aside>
 </section>
 
-<section class="slide" id="s-st" data-title="로컬스토리지와 데이터베이스">
-  <div class="st-head">
-    <div class="kicker">26 · ② 로컬스토리지 · ④ 데이터베이스</div>
-    <h2>데이터를 <span class="grad">어디에 저장할까?</span></h2>
-    <p class="st-sub"><b class="p">내 기기</b> vs <b class="g">서버</b></p>
-  </div>
-
-  <div class="st-col st-ls f">
-    <div class="st-top">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="4" width="32" height="40" rx="6"/><path d="M28 38h8"/><rect x="8" y="48" width="48" height="12" rx="3"/><path d="M28 54h8"/></svg>
-      <div><b>로컬스토리지</b><em>내 기기 브라우저에 저장 · <i>서랍</i></em></div>
-    </div>
-    <dl>
-      <dt>누가 보나</dt><dd><strong>나만</strong> · 이 기기, 이 브라우저에서만</dd>
-      <dt>사라질 때</dt><dd>브라우저 데이터 삭제 · 기기 바꾸기</dd>
-      <dt>칭찬 게시판</dt><dd><span class="st-k">{ 화면색: "분홍" }</span></dd>
-      <dt class="w">주의</dt><dd class="w">비밀번호·API 키 금지 (누구나 열어 봄)</dd>
-    </dl>
-  </div>
-
-  <div class="st-col st-db f">
-    <div class="st-top">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="12" rx="22" ry="8"/><path d="M10 12v40c0 4.4 9.8 8 22 8s22-3.6 22-8V12"/><path d="M10 25c0 4.4 9.8 8 22 8s22-3.6 22-8M10 38c0 4.4 9.8 8 22 8s22-3.6 22-8"/></svg>
-      <div><b>데이터베이스</b><em>서버에 저장 · <i>반 전체 장부</i></em></div>
-    </div>
-    <dl>
-      <dt>누가 보나</dt><dd><strong>모두</strong> · 어디서 열어도 같은 기록</dd>
-      <dt>사라질 때</dt><dd>서버가 지우기 전까지 남음</dd>
-      <dt>칭찬 게시판</dt><dd><span class="st-k">지호 → 민준 · 발표 멋졌어 …</span></dd>
-      <dt class="w">주의</dt><dd class="w">백엔드 규칙을 거쳐서만 쓰기</dd>
-    </dl>
-  </div>
-
-  <div class="st-ace f">
-    <em>ACE 플랜에서는</em>
-    <span><b class="p">토끼 털 모양</b> → 로컬스토리지 <code>rabbit-heaven-look</code></span>
-    <i></i>
-    <span><b class="g">전국 랭킹</b> → 데이터베이스 <code>Firebase</code></span>
-  </div>
-  <div class="st-end f"><b class="p">나만 쓰면 서랍</b>, <b class="g">같이 쓰면 장부</b></div>
-  <div class="st-src">출처: MDN Web Storage API (localStorage) · ACE 플랜 소스(player.js, ranking.js)</div>
-
-  <aside class="notes">
-    질문: 데이터를 어디에 저장할까? 내 기기 아니면 서버.
-    로컬스토리지: 브라우저 안의 작은 서랍. 나만, 이 기기·이 브라우저에서만. 데이터 삭제하거나 기기 바꾸면 없음. 비밀은 넣지 않기.
-    데이터베이스: 서버의 장부. 모두가 같은 기록을 본다. 쓰기는 백엔드 규칙을 거쳐서.
-    실제 예: ACE 플랜의 토끼 털 모양은 localStorage('rabbit-heaven-look'), 전국 랭킹은 Firebase 데이터베이스.
-    참고: 브라우저 저장소는 sessionStorage·쿠키·IndexedDB도 있지만 대표로 로컬스토리지를 든다.
-  </aside>
+<section class="slide" id="s-st" data-title="로컬스토리지와 데이터베이스">
+  <div class="st-head">
+    <div class="kicker">26 · ② 로컬스토리지 · ④ 데이터베이스</div>
+    <h2>데이터를 <span class="grad">어디에 저장할까?</span></h2>
+  </div>
+  <i class="f st-step"></i><i class="f st-step"></i><i class="f st-step"></i><i class="f st-step"></i><i class="f st-step"></i>
+
+  <div class="st-zt st-zl"><b>로컬스토리지</b><span>서랍</span><em>내 브라우저 안의 작은 저장 공간</em></div>
+  <div class="st-zt st-zr"><b>데이터베이스</b><span>장부</span><em>서버에 있는 모두의 기록부</em></div>
+
+  <div class="st-phone">
+    <div class="st-vid"><i></i></div>
+    <div class="st-vol"><s>음량</s><u><i></i></u></div>
+    <div class="st-sub2">구독</div>
+  </div>
+  <div class="st-drawer">
+    <div class="st-dh">localStorage <i></i></div>
+    <div class="st-notes">
+      <p><b>음량</b><i>:</i><code>"<span class="a">70</span><span class="b">30</span>"</code></p>
+      <p><b>자막</b><i>:</i><code>"켜짐"</code></p>
+      <p><b>화면</b><i>:</i><code>"어둡게"</code></p>
+    </div>
+    <div class="st-tags"><span>이름표 : 값</span><span>글자만</span><span>약 5MB</span></div>
+  </div>
+
+  <div class="st-ledger">
+    <table>
+      <thead><tr><th>누가</th><th>무엇</th><th>어디에</th></tr></thead>
+      <tbody>
+        <tr><td>민수</td><td>구독</td><td>요리 채널</td></tr>
+        <tr><td>지영</td><td>댓글</td><td>“설명 최고예요”</td></tr>
+        <tr><td>하준</td><td>좋아요</td><td>여행 영상</td></tr>
+        <tr class="nw"><td>나</td><td>구독</td><td>과학 채널</td></tr>
+      </tbody>
+    </table>
+    <div class="st-more">… 수천만 줄</div>
+    <div class="st-tags"><span>행 · 열 표</span><span>검색 · 정렬</span><span>아주 많이</span></div>
+  </div>
+  <div class="st-server"><i></i><i></i><i></i><b>서버</b></div>
+
+  <!-- 아래 띠: 단계마다 바뀜 -->
+  <div class="st-bd st-b0">
+    <p>유튜브의 <b class="p">음량 설정</b>, <b class="g">구독 · 댓글</b>은 어디에 저장될까?</p>
+  </div>
+  <div class="st-bd st-b1">
+    <div class="p"><b>브라우저에 원래 있는 기능</b><span>백엔드 없이 화면 코드가 바로 넣고 꺼냄</span></div>
+    <div class="g"><b>서버 쪽에 있는 저장소</b><span>백엔드가 확인한 뒤 읽고 씀</span></div>
+  </div>
+  <div class="st-bd st-b2">
+    <div class="p"><b>넣기 · 꺼내기 한 줄</b><code>localStorage.setItem("음량", "70")</code></div>
+    <div class="g"><b>물어보면 찾아 줌</b><code>“나”가 구독한 채널 전부 → 3개</code></div>
+  </div>
+  <div class="st-bd st-b3">
+    <div class="st-cmp">
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="8"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13"/></svg>
+      <h4>누가 보나</h4><p class="p">나만</p><p class="g">모두 (내 댓글을 남도 봄)</p>
+    </div>
+    <div class="st-cmp">
+      <svg viewBox="0 0 48 48"><rect x="6" y="10" width="26" height="18" rx="2"/><path d="M2 32h34"/><rect x="34" y="16" width="12" height="22" rx="2"/></svg>
+      <h4>어디서</h4><p class="p">이 기기 · 이 브라우저만</p><p class="g">폰 · 노트북 · TV 어디서나</p>
+    </div>
+    <div class="st-cmp">
+      <svg viewBox="0 0 48 48"><rect x="10" y="22" width="28" height="20" rx="3"/><path d="M16 22v-6a8 8 0 0 1 16 0v6"/><path d="M24 30v5"/></svg>
+      <h4>얼마나</h4><p class="p">방문 기록 지우면 사라짐</p><p class="g">서버가 계속 보관</p>
+    </div>
+    <div class="st-cmp">
+      <svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></svg>
+      <h4>안전</h4><p class="p">누구나 열어 봄 → 비밀 금지</p><p class="g">백엔드가 검사하고 저장</p>
+    </div>
+  </div>
+  <div class="st-bd st-b4">
+    <div class="st-sc p">
+      <h4>폰에서 <b>음량</b>을 30으로</h4>
+      <div class="st-dv"><div class="st-mp"><u><i class="ch"></i></u><em>폰 30</em></div><span class="st-x">✕</span><div class="st-ml"><u><i></i></u><em>노트북 70 그대로</em></div></div>
+      <p>서랍에만 적힘 → 다른 기기는 모름</p>
+    </div>
+    <div class="st-sc g">
+      <h4>폰에서 <b>구독</b> 누르기</h4>
+      <div class="st-dv"><div class="st-mp"><s class="ch">구독중</s><em>폰</em></div><span class="st-ar">→ 장부 →</span><div class="st-ml"><s class="ch">구독중</s><em>노트북도 구독중</em></div></div>
+      <p>장부에 한 줄 → 어디서 열어도 보임</p>
+    </div>
+  </div>
+  <div class="st-bd st-b5">
+    <div class="st-say"><span class="p">“음량 같은 설정은 <b>이 기기에만</b> 저장해줘”</span><span class="g">“댓글은 모두가 보게 <b>서버 데이터베이스</b>에 저장해줘”</span></div>
+    <div class="st-end"><b class="p">나만 쓰면 서랍</b>, <b class="g">같이 쓰면 장부</b></div>
+  </div>
+  <div class="st-src">출처: MDN Web Storage API (localStorage: 출처별 · 문자열 · 보통 약 5MB) · 유튜브 장면은 원리 설명용 예시</div>
+
+  <aside class="notes">
+    질문: 유튜브 음량 설정, 구독·댓글은 어디에 저장될까?
+    ① 정체: 로컬스토리지 = 내 브라우저 안의 작은 서랍(브라우저 기본 기능, 백엔드 없이 바로). 데이터베이스 = 서버의 모두의 장부(백엔드가 확인 후 읽고 씀).
+    ② 생김새: 서랍은 이름표:값 쪽지, 값은 글자만, 보통 약 5MB. 장부는 행·열 표라 검색·정렬, 수천만 줄도 가능.
+    ③ 비교: 누가(나만/모두) · 어디서(이 기기/어디서나) · 얼마나(기록 지우면 사라짐/계속 보관) · 안전(누구나 열어 봄→비밀 금지/백엔드 검사).
+    ④ 유튜브: 폰에서 음량 바꿔도 노트북은 그대로. 폰에서 구독하면 노트북에도 구독중.
+    ⑤ 바이브코딩: 저장 위치를 말로 지정. 나만 쓰면 서랍, 같이 쓰면 장부.
+    참고: 실제 서비스는 설정 일부를 계정에 저장하기도 함. 여기선 원리 설명. 브라우저 저장소는 쿠키·IndexedDB 등도 있음.
+  </aside>
 </section>
 
 
@@ -1447,6 +1495,7 @@
 <script src="frontend.js?v=22b"></script>
 <script src="frontsim.js?v=23"></script>
 <script src="frontback.js?v=25b"></script>
+<script src="storage.js?v=26b"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
