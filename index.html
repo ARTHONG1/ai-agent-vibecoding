@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <div id="stage">
@@ -1181,6 +1181,60 @@
   </aside>
 </section>
 
+<section class="slide" id="s-fs" data-title="프론트엔드 시뮬레이션">
+  <div class="fs-head">
+    <div class="kicker">23 · ① 프론트엔드 시뮬레이션</div>
+    <h2>코드가 <span class="grad">화면이 되는 순간</span></h2>
+  </div>
+
+  <!-- 편집기 -->
+  <div class="fs-ed">
+    <div class="fs-tabs">
+      <b class="h" data-f="html">index.html</b><b class="c" data-f="css">style.css</b><b class="j" data-f="js">app.js</b>
+    </div>
+    <div class="fs-code" id="fsCode"></div>
+    <div class="fs-chat" id="fsChat"><div class="fs-me"></div><div class="fs-ai"></div></div>
+  </div>
+
+  <!-- 브라우저 -->
+  <div class="fs-br" id="fsBr">
+    <div class="fs-bar"><i></i><i></i><i></i><em>우리 반 칭찬 게시판</em></div>
+    <div class="fs-scene">
+      <div class="fs-stack" id="fsStack">
+        <div class="fs-ly lh" id="fsLh"><span class="fs-lb">HTML · 뼈대</span></div>
+        <div class="fs-ly lc">
+          <div class="fs-app" id="fsApp">
+            <h1 class="fs-e" data-e="0">우리 반 칭찬 게시판</h1>
+            <div class="fs-cards" id="fsCards">
+              <div class="fs-card fs-e" data-e="1">서연 → 하준 : 그림 최고<span class="fs-ht">♥ <b>0</b></span></div>
+              <div class="fs-card fs-e" data-e="2">도윤 → 예린 : 우유 고마워<span class="fs-ht">♥ <b>0</b></span></div>
+            </div>
+            <input class="fs-in fs-e" data-e="3" id="fsIn" placeholder="칭찬 쓰기" tabindex="-1" readonly>
+            <button class="fs-btn fs-e" data-e="4" id="fsBtn" tabindex="-1">붙이기</button>
+            <div class="fs-no" id="fsNo">반응 없음</div>
+          </div>
+          <span class="fs-lb">CSS · 꾸밈</span>
+        </div>
+        <div class="fs-ly lj" id="fsLj"><span class="fs-lb">JS · 동작</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fs-cur" id="fsCur"></div>
+
+  <div class="fs-ctl">
+    <button class="primary" id="fsRun">▶ 시작</button>
+    <div class="fs-steps" id="fsSteps"><b class="h">HTML</b><b class="c">CSS</b><b class="j">JS</b><b class="x">세 겹</b><b class="v">말로 고치기</b></div>
+    <div class="fs-cap" id="fsCap"></div>
+  </div>
+  <aside class="notes">
+    ▶ 시작 한 번으로 끝까지 자동 진행(약 35초).
+    HTML 한 줄마다 요소가 날것으로 생김 → CSS 한 줄마다 같은 화면이 변신 → JS 쓰기 전엔 눌러도 반응 없음, 쓴 뒤엔 카드가 붙음 →
+    화면이 세 겹(HTML 뼈대 · CSS 꾸밈 · JS 동작)으로 분해 → 말로 요청 3개("버튼 더 크게", "하트 누르기 추가", "어두운 화면으로")에 AI가 알맞은 파일을 고침.
+    마무리: 말은 내가, 어느 파일을 고칠지는 AI가.
+  </aside>
+</section>
+
 
 
 
@@ -1214,6 +1268,7 @@
 <script src="ace.js?v=20"></script>
 <script src="anatomy.js?v=21"></script>
 <script src="frontend.js?v=22b"></script>
+<script src="frontsim.js?v=23"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체

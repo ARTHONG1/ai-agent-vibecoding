@@ -126,3 +126,6 @@
 ## 22. 프론트엔드 · HTML CSS JS (s-fe)
 - 로고: HTML5 · CSS3 · JavaScript · Google Chrome — Simple Icons(CC0) 경로(색은 각 언어 대표색 적용), 상표 © 각 소유자(HTML5 로고 W3C CC BY 3.0)
 - 코드·미리보기는 설명용 예시(칭찬 게시판, 21번과 동일 예시)
+
+## 23. 프론트엔드 시뮬레이션 (s-fs)
+- 코드·화면·AI 요청은 모두 설명용 시뮬레이션(실제 AI 호출 없음). 미리보기는 슬라이드 안 실제 DOM·CSS로 그림

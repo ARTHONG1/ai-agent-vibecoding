@@ -1495,3 +1495,95 @@ body.overview #ov{display:grid}
 .fe-pl,.fe-ar{color:var(--mut);font-weight:600}
 .fe-br{display:flex;align-items:center;gap:12px;font-size:34px}.fe-br img{width:44px;height:44px;filter:invert(1)}
 #s-fe.s4 .fe-col{transform:scale(.96)}
+
+/* ===== 23 프론트엔드 시뮬레이션 (s-fs) ===== */
+#s-fs{padding:44px 130px;justify-content:flex-start;--h:#E34F26;--cs:#2D7FF9;--j:#F7DF1E}
+.fs-head h2{font-size:66px;margin:0}.fs-head .kicker{margin-bottom:10px}
+/* 편집기 */
+.fs-ed{position:absolute;left:130px;top:200px;width:700px;height:700px;border-radius:18px;background:#0a0e1d;border:2px solid rgba(255,255,255,.14);overflow:hidden;display:flex;flex-direction:column}
+.fs-tabs{display:flex;background:#060915;border-bottom:1px solid rgba(255,255,255,.1)}
+.fs-tabs b{font:700 20px var(--mono);padding:14px 22px;color:var(--mut);border-bottom:3px solid transparent;transition:color .3s,border-color .3s,background .3s}
+.fs-tabs b.on{color:#fff;background:#0a0e1d}.fs-tabs b.h.on{border-color:var(--h)}.fs-tabs b.c.on{border-color:var(--cs)}.fs-tabs b.j.on{border-color:var(--j)}
+.fs-code{flex:1;padding:18px 22px;font:600 21px/1.6 var(--mono);color:#cfd6f5;white-space:pre;overflow:hidden}
+.fs-code i{display:block;font-style:normal;border-left:4px solid transparent;padding-left:10px;margin-left:-14px;transition:background .4s,border-color .4s}
+.fs-code i.add{background:rgba(52,211,153,.14);border-color:var(--g)}
+.fs-code i.cur::after{content:"";display:inline-block;width:2px;height:22px;background:#fff;margin-left:2px;vertical-align:-3px;animation:anBlink 1s steps(1) infinite}
+.fs-code .t{color:#ff8a65}.fs-code .a{color:#82b1ff}.fs-code .s{color:#a5e88a}.fs-code .k{color:#ffe66d}.fs-code .m{color:#6b7394}
+/* 대화 */
+.fs-chat{height:0;overflow:hidden;background:#060915;border-top:1px solid rgba(255,255,255,.1);transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.fs-chat.on{height:150px}
+.fs-me,.fs-ai{margin:14px 20px 0;font-size:22px;font-weight:700;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.fs-me{margin-left:auto;width:fit-content;padding:10px 18px;border-radius:16px 16px 4px 16px;background:#2f6bff;color:#fff}
+.fs-ai{color:var(--mut);font-size:19px;font-weight:600}.fs-ai b{color:var(--g);font-family:var(--mono)}
+.fs-me.on,.fs-ai.on{opacity:1;transform:none}
+/* 브라우저 */
+.fs-br{position:absolute;left:870px;top:200px;width:920px;height:700px;border-radius:18px;background:#161a26;border:2px solid rgba(255,255,255,.14)}
+.fs-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:16px 16px 0 0}
+.fs-bar i{width:13px;height:13px;border-radius:50%;background:#ff5f57}.fs-bar i:nth-child(2){background:#febc2e}.fs-bar i:nth-child(3){background:#28c840}
+.fs-bar em{font:600 18px var(--font);font-style:normal;color:#aab3d6;margin-left:10px}
+.fs-scene{position:absolute;left:0;right:0;top:46px;bottom:0;perspective:2200px}
+.fs-stack{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
+.fs-ly{position:absolute;inset:0;border-radius:0 0 16px 16px;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.4,0,.2,1),opacity .6s}
+.fs-ly.lc{background:#fff;overflow:hidden}
+.fs-ly.lh,.fs-ly.lj{opacity:0;pointer-events:none}
+.fs-lb{position:absolute;left:-250px;top:40%;font:800 30px var(--font);white-space:nowrap;opacity:0;transition:opacity .5s}
+.lh .fs-lb{color:var(--h)}.lc .fs-lb{color:var(--cs);position:absolute}.lj .fs-lb{color:var(--j)}
+.fs-wf{position:absolute;border:3px solid var(--h);border-radius:4px;background:rgba(227,79,38,.08)}
+.fs-wf span{position:absolute;left:6px;top:-2px;font:700 15px var(--mono);color:var(--h)}
+.fs-tap{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid var(--j);background:rgba(247,223,30,.2)}
+.fs-tap span{position:absolute;left:62px;top:10px;font:700 20px var(--mono);color:var(--j);white-space:nowrap}
+/* 3D 분해 */
+.fs-stack.x3{transform:translateY(40px) rotateX(58deg) rotateZ(-28deg) scale(.66)}
+.fs-stack.x3 .lh{opacity:1;transform:translateZ(-230px)}
+.fs-stack.x3 .lj{opacity:1;transform:translateZ(230px)}
+.fs-stack.x3 .lc{overflow:visible;box-shadow:0 0 0 3px var(--cs)}
+.fs-stack.x3 .fs-lb{opacity:1}
+.fs-stack.x3.only-h .lc,.fs-stack.x3.only-h .lj,.fs-stack.x3.only-c .lh,.fs-stack.x3.only-c .lj,.fs-stack.x3.only-j .lh,.fs-stack.x3.only-j .lc{opacity:.15}
+/* 커서 */
+.fs-cur{position:absolute;left:0;top:0;width:28px;height:36px;opacity:0;z-index:9;pointer-events:none;will-change:transform;transition:transform .8s cubic-bezier(.45,0,.2,1),opacity .3s;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 34'%3E%3Cpath d='M2 2v26l7-6 5 10 5-2-5-10h9z' fill='white' stroke='black' stroke-width='2'/%3E%3C/svg%3E")}
+/* 조작부 */
+.fs-ctl{position:absolute;left:130px;right:130px;top:935px;display:flex;align-items:center;gap:24px}
+.fs-ctl button{font-size:22px;padding:12px 26px}
+.fs-steps{display:flex;gap:8px}
+.fs-steps b{font:700 19px var(--font);padding:9px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.15);color:var(--mut);transition:all .3s}
+.fs-steps b.on{color:#05060f}.fs-steps b.h.on{background:var(--h);border-color:var(--h)}.fs-steps b.c.on{background:var(--cs);border-color:var(--cs)}.fs-steps b.j.on{background:var(--j);border-color:var(--j)}.fs-steps b.x.on{background:#fff;border-color:#fff}.fs-steps b.v.on{background:var(--g);border-color:var(--g)}
+.fs-steps b.done{color:#fff;border-color:rgba(255,255,255,.4)}
+.fs-cap{margin-left:auto;font-size:30px;font-weight:900;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.fs-cap.on{opacity:1;transform:none}
+/* 미리보기 앱: 날것 → CSS 규칙마다 변신 */
+.fs-app{position:absolute;inset:0;padding:26px 30px;background:#fff;color:#000;font-family:"Times New Roman",Times,serif;font-size:22px;transition:background .9s,color .9s}
+.fs-app .fs-e{display:none}.fs-app .fs-e.show{display:block;animation:fsIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes fsIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.fs-app h1{font-size:34px;margin:0 0 14px;transition:color .9s,font-size .9s}
+.fs-cards{display:grid;grid-template-columns:1fr;gap:4px;transition:gap .9s}
+.fs-card{padding:0;border-radius:0;background:transparent;transition:background .9s,border-radius .9s,padding .9s,box-shadow .9s,color .9s}
+.fs-card.new{animation:fsIn .5s cubic-bezier(.2,.8,.2,1)}
+.fs-in{margin-top:14px;width:60%;font:400 18px system-ui;padding:3px 6px;border:1px solid #767676;border-radius:2px;background:#fff;color:#000;transition:all .9s}
+.fs-in.show{display:inline-block!important}
+.fs-btn{display:none;margin-top:10px;font:400 18px system-ui;color:#000;background:#e9e9ed;border:1px solid #8f8f9d;border-radius:3px;padding:3px 10px;transition:background .9s,color .9s,border-radius .9s,padding .9s,font-size .6s,transform .15s}
+.fs-btn.press{transform:scale(.9)}
+.fs-no{position:absolute;right:30px;bottom:30px;font:800 22px var(--font);color:var(--r);opacity:0;transition:opacity .3s}
+.fs-no.on{opacity:1}
+.fs-ht{display:none;float:right;font:800 20px var(--font);color:#e2559a;padding:2px 12px;border-radius:999px;border:2px solid #f3a6c8;background:#fff}
+.fs-ht.pop{animation:fsPop .4s}
+@keyframes fsPop{50%{transform:scale(1.35)}}
+.fs-app.heart .fs-ht{display:inline-block}
+/* r1 바탕·글꼴 */
+.fs-app.r1{background:#fff4f8;font-family:var(--font);color:#4a1832}
+.fs-app.r1 h1{font-weight:900;color:#e2559a}
+/* r2 카드 둥글게 */
+.fs-app.r2 .fs-card{background:#ffd6e7;border-radius:18px;padding:18px 20px;font-weight:700}
+/* r3 그림자 */
+.fs-app.r3 .fs-card{box-shadow:0 10px 24px rgba(226,85,154,.25)}
+/* r4 버튼 */
+.fs-app.r4 .fs-btn{background:#e2559a;color:#fff;border:0;border-radius:999px;padding:12px 30px;font:800 22px var(--font)}
+.fs-app.r4 .fs-in{border:2px solid #f3a6c8;border-radius:12px;padding:12px 16px;font:600 20px var(--font)}
+/* r5 두 줄 배치 */
+.fs-app.r5 .fs-cards{grid-template-columns:1fr 1fr;gap:16px}
+/* 요청: 버튼 크게 / 어두운 화면 */
+.fs-app.big .fs-btn{font-size:34px;padding:20px 60px}
+.fs-app.dark{background:#141a33;color:#eef2ff}
+.fs-app.dark h1{color:#ff9ccc}
+.fs-app.dark .fs-card{background:#2a3157;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.fs-app.dark .fs-in{background:#1f2647;color:#fff;border-color:#3a4270}
+.fs-app.dark .fs-ht{background:#1f2647;border-color:#5a4370}
