@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=27d">
+<link rel="stylesheet" href="style.css?v=27e">
 </head>
 <body>
 <div id="stage">
@@ -1460,89 +1460,200 @@
   </aside>
 </section>
 
-<section class="slide" id="s-sx" data-title="한눈에 · 네 부분이 함께">
-  <div class="sx-head">
-    <div class="kicker">27 · ① 프론트엔드 ② 로컬스토리지 ③ 백엔드 ④ 데이터베이스</div>
-    <h2>앱 하나가 <span class="grad">돌아가는 모습</span></h2>
-  </div>
-  <button class="primary sx-run" id="sxRun">▶ 시작</button>
-  <div class="sx-chips" id="sxChips"><b>화면</b><b>음량</b><b>댓글</b><b>다른 기기</b><b>기록 삭제</b><b>정리</b></div>
-
-  <div class="sx-view"><div class="sx-w" id="sxW">
-    <svg class="sx-lines" viewBox="0 0 1920 1080" aria-hidden="true">
-      <path d="M1450 672 L1390 712"/><path d="M1680 672 L1680 696"/>
-    </svg>
-    <div class="sx-wire sx-w1"><em>인터넷</em><span class="sx-off" id="sxOff">✕ 서버까지 안 감</span></div>
-    <div class="sx-wire sx-w2"></div>
-    <i class="sx-pk" id="sxPk"></i>
-
-    <!-- ① 폰 -->
-    <div class="sx-lb c" style="left:140px;top:244px">① 프론트엔드<span>보이고 누르는 화면</span></div>
-    <div class="sx-ph" id="sxPh">
-      <div class="sx-bar"><i></i><s></s></div>
-      <div class="sx-vid"><i></i><u><b></b></u></div>
-      <div class="sx-vol"><em>음량</em><u><i id="sxVolB"></i></u><span id="sxVolN">70</span></div>
-      <div class="sx-cmh">댓글</div>
-      <div class="sx-cm" id="sxCm"><p><b>민수</b>잘 봤어요</p></div>
-      <div class="sx-in"><span id="sxTxt"></span><i class="sx-caret"></i><s class="sx-go" id="sxGo">등록</s></div>
-      <div class="sx-flash"></div>
-    </div>
-    <div class="sx-lay" id="sxLay"><b>HTML</b><b>CSS</b><b>JS</b></div>
-
-    <!-- ② 서랍 -->
-    <div class="sx-lb p" style="left:470px;top:604px">② 로컬스토리지<span>이 기기에 기억</span></div>
-    <div class="sx-dr" id="sxDr">
-      <div class="sx-drh">localStorage</div>
-      <div class="sx-notes" id="sxNotes"><em>비어 있음</em></div>
-      <i class="sx-er" id="sxEr"></i>
-    </div>
-
-    <!-- ③ 백엔드 -->
-    <div class="sx-lb y" style="left:900px;top:288px">③ 백엔드<span>확인하고 전달</span></div>
-    <div class="sx-gt" id="sxGt">
-      <div class="sx-gth"><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="sx-ck">로그인했나<b>✓</b></p>
-      <p class="sx-ck">글자 수 괜찮나<b>✓</b></p>
-      <p class="sx-ck">금지어 없나<b>✓</b></p>
-    </div>
-
-    <!-- ④ 장부 -->
-    <div class="sx-lb g" style="left:1340px;top:244px">④ 데이터베이스<span>모두의 기록</span></div>
-    <div class="sx-lg" id="sxLg">
-      <table><thead><tr><th>누가</th><th>무엇</th><th>내용</th></tr></thead>
-      <tbody id="sxRows"><tr><td>민수</td><td>댓글</td><td>“잘 봤어요”</td></tr><tr><td>하준</td><td>좋아요</td><td>여행 영상</td></tr><tr><td>지영</td><td>구독</td><td>요리 채널</td></tr></tbody></table>
-      <svg class="sx-lock" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="22" width="28" height="20" rx="3"/><path d="M16 22v-6a8 8 0 0 1 16 0v6"/></svg>
-    </div>
-
-    <!-- 다른 기기 -->
-    <div class="sx-lap" id="sxLap">
-      <div class="sx-ls">
-        <div class="sx-vol"><em>음량</em><u><i style="transform:scaleX(1)"></i></u><span>100</span></div>
-        <div class="sx-cm"><p><b>민수</b>잘 봤어요</p><p class="mine"><b>나</b>설명 최고예요</p></div>
-      </div>
-      <div class="sx-lbase"></div>
-      <div class="sx-tag">내 노트북 <b class="g">댓글 ✓</b> <b class="r">음량 기본값 ✗</b></div>
-    </div>
-    <div class="sx-fr" id="sxFr">
-      <div class="sx-cm"><p><b>민수</b>잘 봤어요</p><p class="mine"><b>나</b>설명 최고예요</p></div>
-      <div class="sx-tag">친구 폰 <b class="g">✓</b></div>
-    </div>
-    <i class="sx-rp"></i><i class="sx-rp"></i>
-    <div class="sx-note" id="sxNote">음량 : "30"</div>
-    <div class="sx-cur" id="sxCur"></div>
-  </div></div>
-
-  <div class="sx-cap" id="sxCap">▶ 를 누르면 네 부분이 함께 움직입니다</div>
-
-  <aside class="notes">
-    ▶ 한 번이면 끝까지(약 40초). 예시는 유튜브(원리 설명용).
-    화면: HTML 뼈대 → CSS 꾸밈 → JS 동작 = ① 프론트엔드.
-    음량: 70→30. 쪽지가 서랍(② 로컬스토리지)으로만. 서버까지 안 감. 새로고침해도 서랍에서 꺼내 30.
-    댓글: 등록 → 인터넷 → ③ 백엔드가 로그인·글자 수·금지어 확인 → ④ 데이터베이스 장부에 한 줄 → 답장 → 화면에 댓글.
-    다른 기기: 노트북·친구 폰에도 댓글이 뜸. 노트북 음량은 기본값(서랍은 기기마다).
-    기록 삭제: 서랍은 비워짐, 장부는 그대로.
-    정리: 앞에서 보여 주고, 서랍엔 나만, 뒤에서 확인해 장부에 모두.
-  </aside>
+<section class="slide" id="s-sx" data-title="음량은 내 폰에만, 댓글은 친구 폰에도?">
+  <header>
+    <div class="kicker">27　/　웹앱의 작동 원리 <span>영상 서비스 예시</span></div>
+    <h2 id="sxTitle"><span class="p">음량</span>은 내 폰에만, <span class="g">댓글</span>은 친구 폰에도?</h2>
+    <div class="sx-controls">
+      <button id="sxReset" aria-label="처음부터 다시 재생" title="처음부터 다시 재생" hidden><svg viewBox="0 0 32 32"><path d="M5 13a11 11 0 1 1 2 10M5 4v9h9"/></svg></button>
+      <button id="sxRun">▶ 시작</button>
+    </div>
+  </header>
+  <svg class="sx-film" viewBox="0 0 1920 1080" role="img" aria-label="내 폰의 음량은 브라우저에만 저장되고 공개 댓글은 백엔드를 거쳐 서버 데이터베이스에 저장되는 과정">
+    <defs>
+      <linearGradient id="sxSky" x2="0" y2="1"><stop stop-color="#5263be"/><stop offset=".4" stop-color="#fd8881"/><stop offset=".65" stop-color="#ffcf83"/><stop offset="1" stop-color="#fdf3c6"/></linearGradient>
+      <linearGradient id="sxSea" x2="0" y2="1"><stop stop-color="#39aec0"/><stop offset="1" stop-color="#09264b"/></linearGradient>
+      <linearGradient id="sxGlass" x2=".8" y2="1"><stop stop-color="#293952"/><stop offset=".48" stop-color="#101b32"/><stop offset="1" stop-color="#11192c"/></linearGradient>
+      <linearGradient id="sxMetal" x2=".65" y2="1"><stop stop-color="#eff8ff"/><stop offset=".23" stop-color="#8194ae"/><stop offset=".52" stop-color="#3f5271"/><stop offset=".86" stop-color="#a6bed8"/><stop offset="1" stop-color="#627a96"/></linearGradient>
+      <linearGradient id="sxPink" x2="1" y2=".24"><stop stop-color="#773663"/><stop offset=".55" stop-color="#ea67a7"/><stop offset="1" stop-color="#ffa8ca"/></linearGradient>
+      <linearGradient id="sxMint"><stop stop-color="#126255"/><stop offset=".24" stop-color="#3cd3a6"/><stop offset=".6" stop-color="#1ca384"/><stop offset=".87" stop-color="#115c55"/><stop offset="1" stop-color="#0e453e"/></linearGradient>
+      <linearGradient id="sxGold" x2="1" y2=".6"><stop stop-color="#64411d"/><stop offset=".52" stop-color="#d49337"/><stop offset="1" stop-color="#ffdb87"/></linearGradient>
+      <pattern id="sxGrid" width="38" height="38" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#99afcb" opacity=".19"/></pattern>
+      <clipPath id="sxCut"><rect width="1920" height="714" y="170"/></clipPath>
+      <clipPath id="sxMovie"><rect width="360" height="200" rx="15"/></clipPath>
+      <!-- 같은 영상을 세 기기에서 재생한다. -->
+      <g id="sxOcean" clip-path="url(#sxMovie)">
+        <rect width="360" height="200" fill="url(#sxSky)"/>
+        <circle cx="250" cy="94" r="52" fill="#fff2bd"/>
+        <path fill="#ffdad0" opacity=".72" d="M0 47h150l-63-6-7-6-24-2-9 6H0zM360 65H226l24-3 15-7 26-1 9 4 60-5z"/>
+        <path fill="#736497" d="M0 68l30 12 17 15 18-4 43 25 57 12H0zm360 7-47 26-10-3-48 29h105z"/>
+        <path fill="#333f70" d="M0 82l84 34 58 13H0zm360 8-73 33-38 4h111z"/>
+        <rect y="125" width="360" height="80" fill="url(#sxSea)"/>
+        <path stroke="#ffdda0" stroke-width="3" d="M200 128h88m-71 6h48m-42 7h57m-38 7h15m-21 10h27"/>
+        <g stroke="#332854" fill="none" stroke-width="2"><path d="M47 61q7-2 11 3 4-7 12-6m8-34q6-1 9 3 4-6 10-5m192 12q8-1 10 4 4-6 12-5"/></g>
+        <g id="sxWhale">
+          <path fill="#102849" stroke="#142349" stroke-width="2" d="M78 139C126 136 110 90 168 68C180 64 222 48 233 63C243 82 196 126 155 131C126 133 118 144 84 145L58 153Q61 142 73 140Q57 136 57 124Q71 125 78 139Z"/>
+          <path fill="#aecdd6" d="M232 68Q195 100 167 104L128 132Q200 120 232 68"/>
+          <path fill="#1d4161" d="M166 106Q140 111 128 84Q144 76 176 99M182 100Q159 126 131 137Q166 140 196 105"/>
+          <path fill="none" stroke="#587491" stroke-width="2" d="M225 79Q197 103 187 102M215 93l-22 13"/>
+          <circle cx="192" cy="86" r="3" fill="#f8efd0"/>
+        </g>
+        <path fill="#e1ffff" d="M20 152l43-6-22-12 42 8-11-25 26 20 14-24 1 28 29-13-10 13 25-1-29 15Z"/>
+        <path fill="#0f6381" d="M0 146q50-11 99 4t140-1q82 17 121-5v56H0Z"/>
+        <path fill="#092542" d="M0 168q33 7 82-3t112 4 166-8v39H0Z"/>
+        <path d="M7 154h73m-24 7h49m-10-8h39m120 7h28m15-8h25M30 130h20" stroke="#a5edef" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M15 186H345" stroke="#c9d9e5" opacity=".6" stroke-width="4"/>
+        <path id="sxScrub" d="M15 186H345" stroke="#ff525d" stroke-width="5"/>
+      </g>
+      <g id="sxSpeaker" fill="currentColor"><path d="M0 11h8L19 2v30L8 23H0z"/><path d="M24 11q7 6 0 12M29 6q12 11 0 22" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>
+      <g id="sxCheck"><circle r="16" fill="#50e6b1"/><path d="M-8 0l6 6L9-6" fill="none" stroke="#052721" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g id="sxComment"><rect width="354" height="76" rx="18" fill="#143f3d" stroke="#49deb1" stroke-width="2"/><circle cx="38" cy="38" r="22" fill="#54deba"/><text x="38" y="47" text-anchor="middle" font-size="24" fill="#0d3d35">다</text><text x="76" y="48" font-size="27" fill="#8df4d3">다온</text><text x="143" y="49" font-size="31">와, 고래다!</text></g>
+      <g id="sxShell">
+        <rect width="400" height="584" rx="53" fill="#080f20" stroke="url(#sxMetal)" stroke-width="8"/>
+        <rect x="9" y="9" width="382" height="566" rx="43" fill="url(#sxGlass)"/>
+        <rect x="149" y="18" width="102" height="21" rx="11" fill="#060a14"/><circle cx="233" cy="28" r="5" fill="#263251"/>
+        <path d="M53 33h31M311 33h6m6 0h6m6 0h8" stroke="#a3afc9" stroke-width="5" stroke-linecap="round"/>
+        <path d="M140 560h120" stroke="#7586aa" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g id="sxDisk">
+        <path d="M-126 0v51a126 38 0 0 0 252 0V0" fill="url(#sxMint)" stroke="#77eac6" stroke-width="2"/>
+        <ellipse rx="126" ry="38" fill="#176055" stroke="#82f2cf" stroke-width="2"/>
+        <path d="M-103 39q23 12 50 14" stroke="#99fbd7" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="88" cy="49" r="5" fill="#96ffd5"/>
+      </g>
+      <g id="sxRack">
+        <path d="M0 0l44-27h241L243 0v59H0Z" fill="url(#sxGold)" stroke="#ffde97" stroke-width="2"/>
+        <path d="M243 0l42-27v57l-42 29Z" fill="#795129" stroke="#e0a656" stroke-width="2"/>
+        <rect width="244" height="59" rx="8" fill="#322719" stroke="#f9bf61" stroke-width="3"/>
+        <path d="M15 16v27m8-27v27m8-27v27m8-27v27" stroke="#b98841" stroke-width="3"/>
+      </g>
+    </defs>
+    <g clip-path="url(#sxCut)">
+      <rect y="170" width="1920" height="714" fill="url(#sxGrid)"/>
+      <g id="sxWorld">
+        <g id="sxRemote">
+          <g class="sx-wires"><path id="sxReq" d="M508 723H605Q635 723 635 693V664Q635 634 665 634H811"/><path id="sxWrite" d="M1085 634H1425"/><path id="sxBack" d="M1425 721H1085Q1070 721 1070 746V751Q1070 764 1056 764H850Q828 764 828 743Q828 721 811 721H764Q734 721 734 747V755Q734 779 704 779H508"/></g>
+          <g id="sxGate" transform="translate(812,542)">
+            <ellipse cx="140" cy="210" rx="181" ry="24" fill="#030914" opacity=".75"/>
+            <use href="#sxRack" y="136"/><use href="#sxRack" y="68"/><use href="#sxRack"/>
+            <g font-size="24" fill="#ffe1a0"><text x="58" y="38">로그인</text><text x="58" y="106">글자 수</text><text x="58" y="174">게시 권한</text></g>
+            <g fill="#5e4827"><circle cx="210" cy="30" r="12"/><circle cx="210" cy="98" r="12"/><circle cx="210" cy="166" r="12"/></g>
+            <g id="sxChecks"><use href="#sxCheck" x="210" y="30"/><use href="#sxCheck" x="210" y="98"/><use href="#sxCheck" x="210" y="166"/></g>
+            <text class="sx-label" text-anchor="middle" x="143" y="284" fill="#ffca65">③ 백엔드</text>
+          </g>
+          <g id="sxStore" transform="translate(1550,553)">
+            <ellipse cy="189" rx="164" ry="20" fill="#020917"/>
+            <use href="#sxDisk" y="96"/><use href="#sxDisk" y="48"/><use href="#sxDisk"/>
+            <ellipse rx="112" ry="29" fill="#59dbae"/><path d="M-80-4q71-29 157 0" fill="none" stroke="#96f8d8" stroke-width="3"/>
+            <text class="sx-label" y="258" text-anchor="middle" fill="#5de7b7">④ 데이터베이스</text>
+          </g>
+          <g id="sxStored"><use href="#sxComment" x="1373" y="584"/></g>
+          <g class="sx-route" id="sxRoute"><text x="659" y="595">댓글 등록</text><text x="1258" y="604">저장</text><text x="1258" y="703">저장 완료</text></g>
+        </g>
+        <g id="sxLocal">
+          <path id="sxSave" class="sx-wires" d="M508 546H579Q616 546 616 509V370Q616 333 653 333H841"/>
+          <g id="sxBox" transform="translate(803,233)">
+            <ellipse cx="146" cy="210" rx="176" ry="24" fill="#030914"/>
+            <path d="M12 46L87 0H304L230 46Z" fill="#ffa1ce"/><path d="M230 46l74-46v125l-74 47Z" fill="#93446c" stroke="#f98ab9" stroke-width="2"/>
+            <rect x="12" y="46" width="218" height="126" rx="8" fill="#32162b" stroke="#fe91bd" stroke-width="4"/>
+            <g id="sxTray"><path d="M-34 88l72-48h173v75l-59 49H-34Z" fill="#763557"/>
+              <g id="sxPaper"><rect x="-6" y="10" width="194" height="128" rx="10" fill="#ffd4e7"/><rect x="-15" y="21" width="194" height="128" rx="10" fill="#fff0f6"/><text id="sxValue" x="82" y="66" text-anchor="middle" font-size="32" fill="#88234e">음량 70</text></g>
+              <path d="M-35 89h218l30-21v109l-30 21H-35Z" fill="#a34b79" stroke="#fe9aca" stroke-width="2"/>
+              <rect x="-35" y="89" width="218" height="109" rx="8" fill="url(#sxPink)" stroke="#ffb0d4" stroke-width="2"/>
+              <rect x="28" y="123" width="92" height="21" rx="10" fill="#6e274b"/><path d="M40 128h67" stroke="#ffc7e4" stroke-width="9" stroke-linecap="round"/>
+            </g>
+          </g>
+          <text x="1165" y="305" class="sx-label" fill="#ff90c3">② 로컬스토리지</text>
+          <text id="sxLocalText" x="1168" y="362" font-size="34">이 브라우저에 저장</text>
+          <text id="sxAction" x="1168" y="413" font-size="26" fill="#c6cfe4">음량 설정</text>
+        </g>
+        <g id="sxInspect" transform="translate(765,233)">
+          <g id="sxTicket"><use href="#sxComment" transform="scale(1.45)"/><path d="M84 109v28l36-28" fill="#49deb1"/></g>
+          <text x="574" y="43" fill="#aebed7" font-size="26">공개 댓글</text>
+          <text id="sxStatus" x="574" y="99" font-size="43" fill="#ffca65">등록 요청</text>
+        </g>
+        <g id="sxLearn" transform="translate(765,292)">
+          <text y="-34" font-size="33" fill="#6ce5ff">① 프론트엔드</text>
+          <g font-size="50"><text y="62"><tspan fill="#ff966d">HTML</tspan><tspan x="225">화면의 뼈대를 만들고</tspan></text>
+          <text y="174"><tspan fill="#7ab6ff">CSS</tspan><tspan x="225">색과 모양을 입히고</tspan></text>
+          <text y="286"><tspan fill="#f8df60">JS</tspan><tspan x="225">손짓에 반응해요</tspan></text></g>
+        </g>
+        <g id="sxPhone" transform="translate(108,256)">
+          <text class="sx-label" id="sxMine" x="200" y="-28" fill="#64e2ff" text-anchor="middle">① 프론트엔드</text>
+          <use href="#sxShell"/>
+          <g id="sxSkeleton" fill="none" stroke="#92b0d7" stroke-width="3" stroke-dasharray="10 6">
+            <rect x="20" y="54" width="360" height="200" rx="15"/><path d="M20 54l360 200M20 254L380 54"/>
+            <rect x="26" y="274" width="348" height="39" rx="8"/><rect x="26" y="345" width="348" height="75" rx="14"/><rect x="26" y="453" width="348" height="72" rx="15"/>
+          </g>
+          <g id="sxContent">
+            <use href="#sxOcean" x="20" y="54"/>
+            <use href="#sxSpeaker" x="28" y="273" color="#ff92c0"/>
+            <path d="M87 290h199" stroke="#455270" stroke-width="12" stroke-linecap="round"/>
+            <path id="sxFill" d="M0 0H199" stroke="#ff84bc" stroke-width="12" stroke-linecap="round"/>
+            <circle id="sxThumb" r="13" fill="#fff" stroke="#ff86be" stroke-width="4"/>
+            <text id="sxVol" x="370" y="303" text-anchor="end" fill="#ff9ec7" font-size="37">70</text>
+            <path d="M26 331H374" stroke="#39415b" stroke-width="2"/>
+            <text x="28" y="372" font-size="27" fill="#bac7e1">공개 댓글</text>
+            <g id="sxBefore"><text x="28" y="425" font-size="26"><tspan fill="#8fb8ef">민수</tspan>　바다 색깔 좀 봐!</text></g>
+            <use id="sxPosted" href="#sxComment" x="23" y="389"/>
+            <g id="sxInput">
+              <rect x="22" y="462" width="356" height="68" rx="34" fill="#080d1c" stroke="#415573" stroke-width="2"/>
+              <text x="46" y="505" font-size="26" id="sxTyped">댓글 추가…</text>
+              <g id="sxSend"><rect x="275" y="469" width="96" height="54" rx="27" fill="#68defe"/><text x="323" y="505" font-size="26" text-anchor="middle" fill="#092232">등록</text></g>
+            </g>
+            <g id="sxDone"><use href="#sxCheck" x="51" y="510"/><text x="83" y="519" fill="#86e7c4" font-size="26">댓글이 등록됐어요</text></g>
+            <text id="sxDeviceNote" x="200" y="519" font-size="27" fill="#ffc2dc" text-anchor="middle">내가 설정한 음량</text>
+          </g>
+          <g id="sxRefresh"><rect x="10" y="10" width="380" height="562" rx="44" fill="#0b1429"/><path d="M236 280a39 39 0 1 0-7 42M238 251v32h-32" stroke="#f2f7ff" stroke-width="8" stroke-linecap="round" fill="none"/><text x="200" y="383" text-anchor="middle" font-size="30">새로고침</text></g>
+        </g>
+        <path id="sxTrail" fill="none" stroke-linecap="round" stroke-width="7"/>
+        <g id="sxPulse" fill="none" stroke-width="5"><circle r="24"/><circle r="45" opacity=".4"/></g>
+        <g id="sxParcel"><circle cx="-54" r="5"/><circle cx="-32" r="9"/><circle r="16" stroke="#fff" stroke-width="4"/></g>
+        <g id="sxPointer"><path d="M0 0L6 53L20 41L31 62L43 55L31 34L50 31Z" fill="#fff" stroke="#142039" stroke-width="3.5" stroke-linejoin="round"/></g>
+        <g id="sxOther">
+          <g transform="translate(610,278)">
+            <text x="350" y="-49" class="sx-label" text-anchor="middle">내 노트북</text>
+            <rect width="700" height="486" rx="32" fill="#060c18" stroke="url(#sxMetal)" stroke-width="9"/>
+            <rect x="14" y="14" width="672" height="458" rx="18" fill="url(#sxGlass)"/>
+            <circle cx="350" cy="23" r="5" fill="#657b98"/>
+            <use href="#sxOcean" transform="translate(123 39) scale(1.26)"/>
+            <use href="#sxSpeaker" x="128" y="311" color="#ffc1dd"/>
+            <path d="M192 329h293" stroke="#50607f" stroke-width="12" stroke-linecap="round"/>
+            <path d="M192 329h205" stroke="#ff88bd" stroke-width="12" stroke-linecap="round"/><circle cx="397" cy="329" r="13" fill="#fff"/>
+            <text x="524" y="341" fill="#ff9ec7" font-size="37">70</text>
+            <use id="sxLaptopPost" href="#sxComment" transform="translate(155 365) scale(1.1)"/>
+            <path d="M-63 485H763q0 31-52 31H-11q-52 0-52-31Z" fill="url(#sxMetal)"/><path d="M264 485h172q0 14-28 14H292q-28 0-28-14Z" fill="#54657c"/>
+            <text x="350" y="561" text-anchor="middle" font-size="27" fill="#ffc2dc">이 브라우저의 기본 음량</text>
+          </g>
+          <g transform="translate(1412,256)">
+            <text x="200" y="-28" class="sx-label" text-anchor="middle">친구 폰</text>
+            <use href="#sxShell"/><use href="#sxOcean" x="20" y="54"/>
+            <use href="#sxSpeaker" x="28" y="273" color="#ffc1dd"/>
+            <path d="M87 290h199" stroke="#455270" stroke-width="12" stroke-linecap="round"/>
+            <path d="M87 290h99" stroke="#ff88bd" stroke-width="12" stroke-linecap="round"/><circle cx="186" cy="290" r="13" fill="#fff"/>
+            <text x="370" y="303" text-anchor="end" fill="#ff9ec7" font-size="37">50</text>
+            <path d="M26 331H374" stroke="#39415b" stroke-width="2"/>
+            <text x="28" y="372" font-size="27" fill="#bac7e1">공개 댓글</text>
+            <use id="sxFriendPost" href="#sxComment" x="23" y="389"/>
+            <text x="200" y="519" font-size="27" fill="#ffc2dc" text-anchor="middle">친구가 설정한 음량</text>
+          </g>
+        </g>
+        <g id="sxDelete" transform="translate(1170,263)">
+          <path d="M6 29h84m-74 0 6 80h51l6-80M32 27V11h32v16M39 48v41m18-41v41" fill="none" stroke="#ff9fc9" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+          <text x="138" y="53" font-size="44">이 사이트의 데이터 삭제</text>
+          <text x="140" y="105" fill="#ffb4d6" font-size="32" id="sxClearNote">저장한 음량 30</text>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <div class="sx-caption" aria-live="polite" id="sxCaption"></div>
+  <nav class="sx-rail" aria-label="시뮬레이션 장면 선택"></nav>
+  <small class="sx-source">원리 설명용 모의 화면 · MDN Web Storage / Server-side</small>
+  <aside class="notes">
+    ▶ 한 번으로 약 40초. 아래 장면 이름을 누르면 그 장면부터 볼 수 있습니다.<br>
+    내 폰의 소리를 줄이면 친구 폰도 조용해질까요? 반대로 공개 댓글은 왜 친구도 볼 수 있을까요?<br>
+    이 예시에서는 프론트엔드가 음량을 이 브라우저의 로컬스토리지에 저장합니다. 댓글은 백엔드가 게시 권한을 확인하고 서버 데이터베이스에 저장합니다. 다른 기기는 백엔드에 공개 댓글을 요청해 받아 옵니다.<br>
+    사이트 데이터를 지워도 서버에 저장된 댓글은 남습니다. 단순 방문 기록 삭제와는 다릅니다. 실제 서비스는 설정을 계정에 동기화할 수도 있으며 DB의 모든 정보가 공개되지는 않습니다.
+  </aside>
 </section>
 
 
@@ -1581,7 +1692,7 @@
 <script src="frontsim.js?v=23"></script>
 <script src="frontback.js?v=25b"></script>
 <script src="storage.js?v=26b"></script>
-<script src="sx.js?v=27d"></script>
+<script src="sx.js?v=27e"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체

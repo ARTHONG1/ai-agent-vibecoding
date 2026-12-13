@@ -142,7 +142,7 @@
 - 유튜브 예시(음량 설정 vs 구독·댓글)는 원리 설명용 일반 예시이며 실제 서비스의 저장 방식 전부를 뜻하지 않음
 - 휴대폰 · 서랍 · 장부 · 서버 · 비교 아이콘은 직접 그린 HTML/CSS/SVG
 
-## 27. 한눈에 · 네 부분이 함께 (s-sx)
-- 프론트엔드 · 로컬스토리지 · 백엔드 · 데이터베이스 흐름은 22~26쪽 내용(MDN 서버 측 소개 · Web Storage API)을 한 장면으로 묶은 것
-- 유튜브 장면은 원리 설명용 예시이며, 백엔드 검사 항목(로그인 · 글자 수 · 금지어)은 일반적인 예
-- 모든 그림은 직접 만든 HTML/CSS/SVG 애니메이션 (sx.js)
+## 27. 음량은 내 폰에만, 댓글은 친구 폰에도? (s-sx)
+- 영상 서비스의 동작을 단순화한 예시. 브라우저별 음량과 공개 댓글을 가상으로 처리하며 네트워크나 실제 사이트 데이터는 변경하지 않음.
+- [MDN localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) · [MDN 서버 측 웹 프로그래밍](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction)
+- 고래 일러스트, 기기, 서랍, 서버, DB, 화면 전환은 이 발표용으로 직접 제작한 SVG 및 JavaScript.
