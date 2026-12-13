@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=20c">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <div id="stage">
@@ -1049,6 +1049,92 @@
   </aside>
 </section>
 
+<section class="slide" id="s-an" data-title="앱 해부도 · 다섯 가지 개념">
+  <div class="an-head">
+    <div class="kicker">21 · 앱 해부도</div>
+    <h2>앱 하나, <span class="grad">속을 열어 보면</span></h2>
+  </div>
+  <svg class="an-lines" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path id="anL1" class="an-ln k3" d="M570 400 H930"/>
+    <path id="anL2" class="an-ln k5" d="M1360 450 H1500"/>
+    <path id="anL3" class="an-ln k4" d="M930 745 H850"/>
+    <text x="750" y="384" class="an-lt">인터넷</text>
+    <text x="1430" y="434" class="an-lt">API</text>
+  </svg>
+
+  <!-- 내 화면 -->
+  <div class="an-br an-mine k1" id="anMine" data-k="1">
+    <div class="an-bar"><i></i><i></i><i></i><em>우리 반 칭찬 게시판</em></div>
+    <div class="an-body">
+      <div class="an-colors"><span>화면 색</span><b class="c0 on" data-c="0"></b><b class="c1" data-c="1"></b><b class="c2" data-c="2"></b></div>
+      <div class="an-cards">
+        <div class="an-card">서연 → 하준<p>그림 진짜 잘 그린다</p></div>
+        <div class="an-card">도윤 → 예린<p>우유 나눠 줘서 고마워</p></div>
+      </div>
+      <div class="an-in"><span class="an-txt" id="anTxt"></span><i class="an-caret"></i></div>
+      <button class="an-post" id="anPost">붙이기</button>
+    </div>
+    <div class="an-ls k2" data-k="2"><b>localStorage</b><code id="anLs">{ }</code><em>이 기기에만</em></div>
+  </div>
+
+  <!-- 친구 화면 -->
+  <div class="an-br an-friend" id="anFriend">
+    <div class="an-bar"><i></i><i></i><i></i><em>친구 화면</em></div>
+    <div class="an-cards" id="anFc">
+      <div class="an-card">서연 → 하준<p>그림 진짜 잘 그린다</p></div>
+    </div>
+  </div>
+
+  <!-- 서버 -->
+  <div class="an-sv" id="anSv">
+    <div class="an-svh">서버 <em>인터넷 너머</em></div>
+    <div class="an-code k3" data-k="3">
+      <div class="an-ch">백엔드 · 서버에서 돌아가는 코드</div>
+      <div class="an-cl" data-l="0"><code>로그인_확인()</code><span></span></div>
+      <div class="an-cl" data-l="1"><code>내용_검사()</code><span></span></div>
+      <div class="an-cl" data-l="2"><code>데이터_정리()</code><span></span></div>
+      <div class="an-cl" data-l="3"><code>AI에게_다듬기_요청()</code><span></span></div>
+      <div class="an-cl" data-l="4"><code>장부에_저장()</code><span></span></div>
+    </div>
+    <div class="an-db k4" data-k="4">
+      <div class="an-ch">데이터베이스 · 반 전체 장부</div>
+      <table><thead><tr><th>보낸 사람</th><th>받는 사람</th><th>칭찬</th><th>시간</th></tr></thead>
+        <tbody id="anRows"><tr><td>서연</td><td>하준</td><td>그림 진짜 잘…</td><td>09:12</td></tr><tr><td>도윤</td><td>예린</td><td>우유 나눠…</td><td>11:40</td></tr></tbody></table>
+    </div>
+  </div>
+
+  <!-- Gemini -->
+  <div class="an-gm k5" id="anGm" data-k="5">
+    <img src="assets/logos/gemini-sparkle.svg" alt="Gemini">
+    <b>Gemini</b>
+    <div class="an-key">API 키 <code>●●●●●●</code></div>
+    <div class="an-gout" id="anGout"></div>
+  </div>
+
+  <!-- 이름표 -->
+  <div class="an-tag k1" data-k="1" style="left:130px;top:182px">① 프론트엔드</div>
+  <div class="an-tag k2" data-k="2" style="left:130px;top:842px">② 로컬스토리지</div>
+  <div class="an-tag k3" data-k="3" style="left:1150px;top:182px">③ 백엔드</div>
+  <div class="an-tag k4" data-k="4" style="left:1100px;top:842px">④ 데이터베이스</div>
+  <div class="an-tag k5" data-k="5" style="left:1500px;top:262px">⑤ API</div>
+
+  <div class="an-dot" id="anDot"></div>
+  <div class="an-cur" id="anCur"></div>
+
+  <div class="an-ctl">
+    <button class="primary" id="anRun">▶ 전체 구동</button>
+    <div class="an-ks">
+      <button data-k="1" class="k1">① 프론트엔드</button><button data-k="2" class="k2">② 로컬스토리지</button><button data-k="3" class="k3">③ 백엔드</button><button data-k="4" class="k4">④ 데이터베이스</button><button data-k="5" class="k5">⑤ API</button>
+    </div>
+  </div>
+  <div class="an-info" id="anInfo"><b></b><p></p><code></code></div>
+  <aside class="notes">
+    ▶ 전체 구동: 칭찬 입력(①) → 화면 색 분홍(②, 내 화면만) → 붙이기 → 서버 코드 실행(③) → Gemini가 다듬기(⑤) → 장부 저장(④) → 친구 화면에도 표시.
+    끝난 뒤 ①~⑤ 버튼을 누르면 그 부분만 다시 보여 준다. ③은 전화번호를 넣어 보내면 내용 검사에서 막히는 장면까지.
+  </aside>
+</section>
+
+
 
 
 
@@ -1079,6 +1165,7 @@
 <script src="vibe-sim.js?v=17c"></script>
 <script src="classddok.js?v=19b"></script>
 <script src="ace.js?v=20"></script>
+<script src="anatomy.js?v=21"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체

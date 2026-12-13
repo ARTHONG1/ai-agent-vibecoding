@@ -118,3 +118,7 @@
 - `abyss.webp`: Abyssal Garden © 2026 Maksymilian Dendura (Noniv), MIT License (rabbit-heaven/story 페이지 게시본)
 - 프롬프트 문구: rabbit-heaven/story/prompt.txt
 - QR `qr-ace.svg`: qrcode(npm)로 생성, 화면 캡처에서 판독 확인
+
+## 21. 앱 해부도 · 다섯 가지 개념
+- Gemini 로고: 기존 assets/logos/gemini-sparkle.svg 재사용
+- 칭찬 게시판·서버 코드·DB·API 응답은 모두 개념 설명용 시뮬레이션(실제 서버/Gemini 호출 없음). 화면 색만 localStorage(ace-deck-an-color)에 실제 저장, 슬라이드를 떠나면 삭제
