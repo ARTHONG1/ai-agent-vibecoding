@@ -1713,3 +1713,31 @@ body.overview #ov{display:grid}
 .fb-end b{font-weight:900;margin-right:14px}
 .fb-end .c{border-color:var(--fc)}.fb-end .c b{color:var(--fc)}
 .fb-end .y{border-color:var(--fy)}.fb-end .y b{color:var(--fy)}
+
+/* ===== 26 로컬스토리지 · 데이터베이스 (s-st) ===== */
+#s-st{padding:44px 130px;justify-content:flex-start;--sp:#f472b6;--sg:#34d399}
+.st-head h2{font-size:66px;margin:0}.st-head .kicker{margin-bottom:10px}
+.st-sub{margin-top:8px;font-size:32px;font-weight:700;color:var(--mut)}
+.st-sub b{font-weight:900}
+.st-col{position:absolute;top:270px;width:810px;height:470px;border-radius:22px;background:#0c1124;padding:28px 34px}
+.st-ls{left:130px;border:3px solid var(--sp)}.st-db{left:980px;border:3px solid var(--sg)}
+.st-top{display:flex;align-items:center;gap:24px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.st-top svg{width:86px;height:86px;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.st-ls svg{stroke:var(--sp)}.st-db svg{stroke:var(--sg)}
+.st-top b{display:block;font-size:54px;font-weight:900;line-height:1.1}
+.st-ls .st-top b{color:var(--sp)}.st-db .st-top b{color:var(--sg)}
+.st-top em{display:block;margin-top:6px;font-style:normal;font-size:24px;color:#dfe5ff;font-weight:600}
+.st-top em i{font-style:normal;font-weight:900;color:#fff}
+.st-col dl{display:grid;grid-template-columns:170px 1fr;row-gap:18px;margin-top:22px;align-items:baseline}
+.st-col dt{font:700 20px var(--font);color:var(--mut)}
+.st-col dd{margin:0;font-size:25px;font-weight:600;color:#eef2ff}
+.st-col dd strong{font-weight:900}.st-ls dd strong{color:var(--sp)}.st-db dd strong{color:var(--sg)}
+.st-k{font:600 22px var(--mono);padding:4px 12px;border-radius:8px;background:#060915;border:1px solid rgba(255,255,255,.12)}
+.st-col dt.w{color:var(--r)}.st-col dd.w{color:#fca5a5;font-size:22px}
+.st-ace{position:absolute;left:130px;right:130px;top:770px;height:80px;display:flex;align-items:center;gap:26px;padding:0 30px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);font-size:24px;font-weight:600;color:#dfe5ff;white-space:nowrap}
+.st-ace em{font-style:normal;font-weight:800;color:var(--mut);font-size:21px}
+.st-ace i{width:2px;height:40px;background:rgba(255,255,255,.15)}
+.st-ace b{font-weight:900}.st-ace code{font:600 19px var(--mono);color:var(--mut);margin-left:6px}
+.st-end{position:absolute;left:130px;right:130px;top:875px;text-align:center;font-size:44px;font-weight:900;color:#fff}
+#s-st .p{color:var(--sp)}#s-st .g{color:var(--sg)}
+.st-src{position:absolute;right:130px;top:955px;font-size:16px;color:var(--mut)}

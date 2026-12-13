@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=25b">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <div id="stage">
@@ -1358,6 +1358,57 @@
     다시 앞으로: 카드가 붙음.
     멀리 보기: 우리 반 24대가 서버 하나에 연결 → 지호의 카드가 모두의 화면에 뜸.
     프론트엔드는 사람마다 하나씩, 백엔드는 모두가 함께 쓰는 하나.
+  </aside>
+</section>
+
+<section class="slide" id="s-st" data-title="로컬스토리지와 데이터베이스">
+  <div class="st-head">
+    <div class="kicker">26 · ② 로컬스토리지 · ④ 데이터베이스</div>
+    <h2>데이터를 <span class="grad">어디에 저장할까?</span></h2>
+    <p class="st-sub"><b class="p">내 기기</b> vs <b class="g">서버</b></p>
+  </div>
+
+  <div class="st-col st-ls f">
+    <div class="st-top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="4" width="32" height="40" rx="6"/><path d="M28 38h8"/><rect x="8" y="48" width="48" height="12" rx="3"/><path d="M28 54h8"/></svg>
+      <div><b>로컬스토리지</b><em>내 기기 브라우저에 저장 · <i>서랍</i></em></div>
+    </div>
+    <dl>
+      <dt>누가 보나</dt><dd><strong>나만</strong> · 이 기기, 이 브라우저에서만</dd>
+      <dt>사라질 때</dt><dd>브라우저 데이터 삭제 · 기기 바꾸기</dd>
+      <dt>칭찬 게시판</dt><dd><span class="st-k">{ 화면색: "분홍" }</span></dd>
+      <dt class="w">주의</dt><dd class="w">비밀번호·API 키 금지 (누구나 열어 봄)</dd>
+    </dl>
+  </div>
+
+  <div class="st-col st-db f">
+    <div class="st-top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="12" rx="22" ry="8"/><path d="M10 12v40c0 4.4 9.8 8 22 8s22-3.6 22-8V12"/><path d="M10 25c0 4.4 9.8 8 22 8s22-3.6 22-8M10 38c0 4.4 9.8 8 22 8s22-3.6 22-8"/></svg>
+      <div><b>데이터베이스</b><em>서버에 저장 · <i>반 전체 장부</i></em></div>
+    </div>
+    <dl>
+      <dt>누가 보나</dt><dd><strong>모두</strong> · 어디서 열어도 같은 기록</dd>
+      <dt>사라질 때</dt><dd>서버가 지우기 전까지 남음</dd>
+      <dt>칭찬 게시판</dt><dd><span class="st-k">지호 → 민준 · 발표 멋졌어 …</span></dd>
+      <dt class="w">주의</dt><dd class="w">백엔드 규칙을 거쳐서만 쓰기</dd>
+    </dl>
+  </div>
+
+  <div class="st-ace f">
+    <em>ACE 플랜에서는</em>
+    <span><b class="p">토끼 털 모양</b> → 로컬스토리지 <code>rabbit-heaven-look</code></span>
+    <i></i>
+    <span><b class="g">전국 랭킹</b> → 데이터베이스 <code>Firebase</code></span>
+  </div>
+  <div class="st-end f"><b class="p">나만 쓰면 서랍</b>, <b class="g">같이 쓰면 장부</b></div>
+  <div class="st-src">출처: MDN Web Storage API (localStorage) · ACE 플랜 소스(player.js, ranking.js)</div>
+
+  <aside class="notes">
+    질문: 데이터를 어디에 저장할까? 내 기기 아니면 서버.
+    로컬스토리지: 브라우저 안의 작은 서랍. 나만, 이 기기·이 브라우저에서만. 데이터 삭제하거나 기기 바꾸면 없음. 비밀은 넣지 않기.
+    데이터베이스: 서버의 장부. 모두가 같은 기록을 본다. 쓰기는 백엔드 규칙을 거쳐서.
+    실제 예: ACE 플랜의 토끼 털 모양은 localStorage('rabbit-heaven-look'), 전국 랭킹은 Firebase 데이터베이스.
+    참고: 브라우저 저장소는 sessionStorage·쿠키·IndexedDB도 있지만 대표로 로컬스토리지를 든다.
   </aside>
 </section>
 
