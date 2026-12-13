@@ -146,3 +146,8 @@
 - 영상 서비스의 동작을 단순화한 예시. 브라우저별 음량과 공개 댓글을 가상으로 처리하며 네트워크나 실제 사이트 데이터는 변경하지 않음.
 - [MDN localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) · [MDN 서버 측 웹 프로그래밍](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction)
 - 고래 일러스트, 기기, 서랍, 서버, DB, 화면 전환은 이 발표용으로 직접 제작한 SVG 및 JavaScript.
+
+## 28. API란? (s-api) · 29. 같은 고래 장면, 두 가지 AI 기능 (s-ais)
+- [MDN API](https://developer.mozilla.org/en-US/docs/Glossary/API) · [Gemini API 키](https://ai.google.dev/gemini-api/docs/api-key) · [요금](https://ai.google.dev/gemini-api/docs/pricing) · [이미지 이해](https://ai.google.dev/gemini-api/docs/image-understanding) · [구조화된 출력](https://ai.google.dev/gemini-api/docs/structured-output)
+- Google Maps와 카카오 로그인 예시의 로고: [Simple Icons v13](https://github.com/simple-icons/simple-icons/tree/13.0.0/icons) Google Maps · KakaoTalk (색상 적용). OpenAI, Gemini, Claude는 기존 로고 사용. 상표는 각 권리자 소유.
+- 날씨와 퀴즈 내용은 예시. 27쪽의 고래 등 직접 제작한 그림을 재사용하고, 입체 구체와 전송 효과는 SVG·Canvas·JS로 표현함. 실제 모델 내부 구조를 재현한 것이 아니며 API 호출·인증·과금·데이터 저장 없음.

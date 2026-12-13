@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="style.css?v=27e">
+<link rel="stylesheet" href="api.css?v=29a">
 </head>
 <body>
 <div id="stage">
@@ -1656,6 +1657,161 @@
   </aside>
 </section>
 
+<section class="slide" id="s-api" data-title="API란? 프로그램끼리 주고받는 약속">
+  <header class="ap-header">
+    <div class="kicker">28　/　⑤ API</div><h2>API란 무엇일까요?</h2>
+    <div class="ap-count"><span></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+  <i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i>
+  <svg width="0" height="0" aria-hidden="true"><defs>
+    <g id="apRack"><use href="#sxRack" y="136"/><use href="#sxRack" y="68"/><use href="#sxRack"/>
+      <path d="M68 29h102m-102 68h102m-102 68h102" stroke="#936f3b" stroke-width="8" stroke-linecap="round"/>
+      <g fill="#ffd37b"><circle cx="214" cy="29" r="6"/><circle cx="214" cy="97" r="6"/><circle cx="214" cy="165" r="6"/></g>
+    </g>
+    <g id="apDB"><use href="#sxDisk" y="96"/><use href="#sxDisk" y="48"/><use href="#sxDisk"/><ellipse rx="110" ry="29" fill="#5bdfbc"/></g>
+    <g id="apApp"><rect width="360" height="372" rx="28" fill="url(#sxGlass)" stroke="#68cee7" stroke-width="4"/>
+      <path d="M26 28h8m14 0h8m14 0h8" stroke="#93abc9" stroke-width="9" stroke-linecap="round"/>
+      <use href="#sxOcean" transform="translate(18 54) scale(.9)"/>
+      <rect x="20" y="259" width="320" height="86" rx="18" fill="#2c3556"/><text x="180" y="315" font-size="37" fill="#8fe9ff" font-weight="820" text-anchor="middle">내가 만든 앱</text>
+    </g>
+    <g id="apKey" fill="none" stroke="#ffd56f" stroke-width="20" stroke-linecap="round"><circle cx="50" cy="50" r="36"/><path d="M87 50h99m-10 0v30m-32-30v20"/></g>
+    <g id="apPlug"><path d="M-10 99h80m140 0h82" stroke="#8b70df" stroke-width="21" fill="none"/><path d="M28 62h70v76H28q-17-38 0-76" fill="#bfa4ff"/><path d="M103 77h50m-50 43h50" stroke="#d7ceff" stroke-width="15"/><path d="M176 48h45q49 49 0 100h-45z" fill="#8c6ed0"/><ellipse cx="176" cy="98" rx="20" ry="50" fill="#342862" stroke="#b189ff" stroke-width="4"/></g>
+  </defs></svg>
+  <div class="ap-scene" data-heading="API란 무엇일까요?" data-tag="뜻">
+    <div class="ap-hero"><b>API</b><small>Application Programming Interface</small>
+      <p>프로그램이 다른 프로그램의<br>기능이나 데이터를 이용할 때<br><span class="ap-lav">따르기로 한 약속</span>입니다.</p></div>
+    <div class="ap-board"><svg class="ap-drawing" viewBox="0 0 900 675" aria-label="앱이 위치를 보내면 기상 서비스가 예보를 돌려주는 예시">
+      <g transform="translate(20 133)"><rect width="316" height="404" rx="34" fill="url(#sxGlass)" stroke="#7fdff3" stroke-width="4"/>
+        <text x="158" y="69" text-anchor="middle" font-size="35">내일의 인천</text><circle cx="158" cy="178" r="72" fill="#ffcd68"/>
+        <path d="M79 246a34 34 0 0 1 10-67 53 53 0 0 1 101-8 39 39 0 1 1 16 75z" fill="#e0f3ff"/>
+        <text x="158" y="329" font-size="50" text-anchor="middle" fill="#95eaff">구름 많음</text><text x="158" y="373" fill="#acbed9" font-size="23" text-anchor="middle">날씨 앱 · 예시</text>
+      </g>
+      <use href="#apRack" transform="translate(610 241) scale(.94)"/><text x="744" y="495" text-anchor="middle" font-size="36">기상 서비스</text>
+      <path d="M352 265h228m-18-17 18 17-18 17m25 119H359l19-17m-19 17 19 17" class="ap-path"/>
+      <path d="M352 265h228M587 401H359" class="ap-signal"/>
+      <g text-anchor="middle" font-size="28"><text x="468" y="231">지역과 날짜</text><text x="468" y="351" fill="#d3beff" font-size="48">API</text><text x="468" y="456">날씨 예보</text></g>
+    </svg></div>
+    <div class="ap-claim">날씨 앱을 만든다고 <strong>기온을 직접 잴 필요는 없어요.</strong></div>
+  </div>
+  <div class="ap-scene" hidden data-heading="내 앱에 어떤 기능을 연결할 수 있을까요?" data-tag="활용">
+    <svg class="ap-drawing" viewBox="0 0 1700 785"><defs><path d="M492 162H550Q586 162 586 198V251Q586 280 624 280H679M1208 162H1150Q1114 162 1114 198V251Q1114 280 1076 280H1021M492 507H550Q586 507 586 471V418Q586 389 624 389H679M1208 507H1150Q1114 507 1114 471V418Q1114 389 1076 389H1021" id="apBranches"/></defs><use href="#apBranches" class="ap-path"/>
+      <use href="#apBranches" class="ap-signal"/><use href="#apApp" x="670" y="148"/>
+      <g fill="#cdb7ff" font-size="27" text-anchor="middle"><text x="601" y="135">API</text><text x="1099" y="135">API</text><text x="601" y="548">API</text><text x="1099" y="548">API</text></g>
+    </svg>
+    <div class="ap-link"><img src="assets/logos/si-googlemaps.svg" alt=""><div><b>Google Maps</b><p>지도 표시 · 장소 검색</p></div></div>
+    <div class="ap-link"><svg viewBox="0 0 100 100"><circle cx="65" cy="36" r="29" fill="#ffc253"/><path fill="#bcddff" d="M21 86a19 19 0 0 1 0-38 26 26 0 0 1 50 4 17 17 0 1 1 5 34z"/></svg><div><b>기상청</b><p>기온 · 강수량 조회</p></div></div>
+    <div class="ap-link"><img src="assets/logos/si-kakaotalk.svg" alt=""><div><b>카카오 로그인</b><p>카카오 계정으로 로그인</p></div></div>
+    <div class="ap-link"><img src="assets/logos/gemini-sparkle.svg" alt=""><div><b>Gemini</b><p>사진 설명 · 문제 출제</p></div></div>
+    <div class="ap-claim">모든 기능을 직접 만들지 않아도 <strong>다른 서비스의 기능을 쓸 수 있어요.</strong></div>
+  </div>
+  <div class="ap-scene" hidden data-heading="API로 무엇을 주고받을까요?" data-tag="요청과 응답">
+    <div class="ap-endpoint" style="left:0"><svg viewBox="-12 -47 312 264"><use href="#apRack"/></svg><b class="y">내 앱의 백엔드</b>자료와 질문을 보내요</div>
+    <div class="ap-transfer"><small>요청　REQUEST</small>사진 + “어떤 동물이 보이니?”<div class="ap-arrow"></div>
+      <div class="ap-form">API는 요청과 응답의 형식을 정해요.</div>
+      <div class="ap-arrow back"></div><small>응답　RESPONSE</small>“고래가 물 밖으로 뛰어오르고 있어요.”</div>
+    <div class="ap-endpoint" style="right:0"><img src="assets/logos/gemini-sparkle.svg" alt="Gemini"><b class="ap-lav">AI 모델</b>답변을 만들어요</div>
+    <div class="ap-claim"><strong>API는 주고받는 방식</strong>이고, 답을 만드는 건 <strong>AI 모델</strong>이에요.</div>
+  </div>
+  <div class="ap-scene" hidden data-heading="AI API를 연결하면 무엇을 할 수 있을까요?" data-tag="AI API">
+    <div class="ap-vendors"><b><img src="assets/logos/si-openai.svg" alt="">OpenAI API</b><b><img src="assets/logos/gemini-sparkle.svg" alt="">Gemini API</b><b><img src="assets/logos/si-claude.svg" alt="">Claude API</b></div>
+    <div class="ap-features">
+      <div><svg viewBox="0 0 300 190"><rect x="56" y="8" width="191" height="173" rx="16" fill="#d6eaff"/><path stroke="#3976aa" stroke-width="10" stroke-linecap="round" d="M88 85h120M88 111h120M88 137h78"/><path d="M87 50h75" stroke="#205085" stroke-width="17"/></svg><b>글 생성</b><p>요약 · 번역 · 문제 출제</p></div>
+      <div><svg viewBox="0 0 360 200"><use href="#sxOcean"/><rect x="48" y="46" width="199" height="116" rx="10" fill="none" stroke="#ffed8a" stroke-width="5" stroke-dasharray="16 6"/></svg><b>이미지 이해</b><p>사진 속 상황 설명</p></div>
+      <div><svg viewBox="0 0 300 190"><path d="M20 87v16m20-54v91m20-66v42m20-96v146m20-124v104m20-73v44m20-80v116m20-85v54m20-41v28m20-68v108m20-130v152m20-107v62m20-53v44m20-32v20" fill="none" stroke="#57dec0" stroke-width="12" stroke-linecap="round"/></svg><b>음성 처리</b><p>말을 글로 · 글을 소리로</p></div>
+      <div><svg viewBox="0 0 300 190"><rect x="24" y="14" width="250" height="163" rx="19" fill="#b8a4f4"/><circle cx="198" cy="66" r="32" fill="#ffda87"/><path d="M24 138l72-68 86 107H42q-18 0-18-19" fill="#4363b5"/><path d="M80 177l106-71 34 18 54-35v69q0 19-19 19" fill="#293672"/></svg><b>이미지 생성</b><p>동화 삽화 · 포스터 제작</p></div>
+    </div>
+    <div class="ap-claim">서비스와 모델마다 <strong>받을 수 있는 자료와 만들 수 있는 결과</strong>가 달라요.</div>
+  </div>
+  <div class="ap-scene" hidden data-heading="AI API를 쓸 때는 세 가지를 확인해요." data-tag="사용 준비">
+    <div class="ap-basics">
+      <div><svg viewBox="0 0 360 230"><use href="#apRack" transform="translate(44 35) scale(.87)"/><rect x="123" y="110" width="226" height="112" rx="27" fill="#302717" stroke="#eeb457" stroke-width="3"/><use href="#apKey" x="136" y="115"/></svg>
+        <b>API 키<small>API Key</small></b><p>요청한 프로젝트를 확인하는 비밀키예요. 공개된 앱 코드 대신 백엔드에 보관해요.</p></div>
+      <div><svg viewBox="0 0 360 230"><use href="#sxOcean" transform="translate(2 9) scale(.79)"/><path fill="#d3c5ff" d="M120 110h214q22 0 22 22v40q0 22-22 22H165l-37 30v-30h-8q-22 0-22-22v-40q0-22 22-22"/><text x="226" y="162" text-anchor="middle" font-size="29" font-weight="850" fill="#271858">두 문장으로 설명해 줘</text></svg>
+        <b>프롬프트<small>Prompt</small></b><p>AI에게 건네는 요청이에요. 누구를 위해 어떤 답을 원하는지 구체적으로 적어요.</p></div>
+      <div><svg viewBox="0 0 360 230"><path d="M42 175a138 138 0 0 1 276 0" stroke="#25385c" stroke-width="33" fill="none"/><path d="M42 175a138 138 0 0 1 276 0" stroke="url(#sxMint)" stroke-width="33" stroke-dasharray="9 5" fill="none"/><path d="M278 77a138 138 0 0 1 40 98" fill="none" stroke="#ffbe69" stroke-width="34" stroke-dasharray="9 5"/><path class="ap-sweep" d="M164 175l16-107 16 107a16 16 0 0 1-32 0" fill="#e4efff"/></svg>
+        <b>사용 비용<small>Cost</small></b><p>모델과 사용량에 따라 요금이 달라져요. 무료로 쓸 수 있는 한도도 확인해요.</p></div>
+    </div>
+    <div class="ap-claim">AI 채팅을 구독해도 <strong>API 요금은 별도일 수 있어요.</strong></div>
+  </div>
+  <div class="ap-scene" hidden data-heading="이제 앱에 다섯 가지 역할이 모였어요." data-tag="정리">
+    <div class="ap-summary">
+      <div><svg viewBox="-10 -10 380 392"><use href="#apApp"/></svg><b class="c">프론트엔드</b><p>사용자에게<br>화면을 보여 줘요.</p></div>
+      <div><svg viewBox="0 0 300 250"><g id="apLocal"><path fill="#6b315a" stroke="#df89bf" stroke-width="4" d="M28 85l42-51h203v127l-44 49H28z"/><path fill="#ffd0eb" d="M58 139V51h138v88"/><rect x="27" y="100" width="204" height="117" rx="13" fill="#a8417f" stroke="#ffa6d9" stroke-width="4"/><use href="#sxSpeaker" x="69" y="141" style="color:#fff"/><text x="157" y="178" font-size="55" font-weight="850" text-anchor="middle" fill="#fff">30</text></g></svg><b class="p">로컬스토리지</b><p>이 브라우저에<br>설정을 기억해요.</p></div>
+      <div><svg viewBox="-12 -47 312 264"><use href="#apRack"/></svg><b class="y">백엔드</b><p>요청을 받아<br>처리해요.</p></div>
+      <div><svg viewBox="-132 -47 264 254"><use href="#apDB"/></svg><b class="g">데이터베이스</b><p>데이터를 저장하고<br>관리해요.</p></div>
+      <div><svg viewBox="-16 -12 316 224"><use href="#apPlug"/></svg><b class="ap-lav">API</b><p>약속한 방식으로<br>기능을 연결해요.</p></div>
+    </div>
+    <div class="ap-claim">그럼 아까 본 고래 영상에 <strong>AI 설명과 퀴즈</strong>를 붙여 볼까요?</div>
+  </div>
+  <small class="ap-tiny">MDN · API　/　Google AI for Developers · Gemini API</small>
+  <aside class="notes">오른쪽 화살표로 다섯 번 진행합니다. 날씨 앱은 지역과 날짜를 정해진 형식으로 보내고 기상 서비스에서 예보를 받습니다. API는 외부 서비스뿐 아니라 브라우저나 라이브러리의 기능을 쓸 때도 만납니다.<br>
+    AI 모델이 답을 만들고 API는 그 모델을 호출하는 방법을 정합니다. 모든 모델이 모든 기능을 지원하지는 않습니다.<br>
+    여기서는 Gemini API의 비밀키를 백엔드에 둡니다. 모델에 따라 입력과 출력의 양(토큰 수 등)이 비용에 반영됩니다. 무료 한도와 결제 조건을 확인하고 학생 개인정보가 담긴 자료는 외부에 보내지 않습니다.</aside>
+</section>
+
+<section class="slide" id="s-ais" data-title="같은 고래 장면, 두 가지 AI 기능">
+  <header class="ap-header">
+    <div class="kicker">29　/　AI API 시뮬레이션　<span>모의 요청·응답 · 실제 API 호출 없음</span></div>
+    <h2>버튼 하나를 눌렀는데, AI는 어떻게 답했을까요?</h2>
+    <div class="sx-controls"><button id="aiRun">▶ 재생</button><button id="aiReset" aria-label="처음으로">↺</button></div>
+  </header>
+  <div class="ai-stage">
+    <div id="aiNetwork">
+      <svg class="ai-map" viewBox="0 0 1920 700" aria-hidden="true">
+        <path d="M468 305H725" stroke="#4eb7db"/><path d="M1010 305H1390" stroke="#ad86fa"/>
+        <path d="M695 285l23 20-23 20m-134 0-23-20 23-20" stroke="#76cce8"/>
+        <path d="M1340 285l23 20-23 20m-294 0-23-20 23-20" stroke="#c7a5ff"/>
+        <g id="aiSavePath"><path d="M735 331h-66q-32 0-32 32v157q0 32 32 32h102" stroke="#58dfb7"/><path d="M320 514v41" stroke="#ee82bd"/></g>
+      </svg>
+      <div class="ai-server"><svg viewBox="-10 -37 304 244"><use href="#apRack"/></svg><b class="y">백엔드</b></div>
+      <strong class="ai-apiLabel ap-lav">Gemini API</strong><span id="aiDirection"></span>
+      <div id="aiVault"><svg viewBox="0 0 200 105"><use href="#apKey"/></svg><div><b class="y">서버의 비밀키로 인증</b><small>API KEY　••••••••</small></div></div>
+      <div id="aiStorage">
+        <svg viewBox="0 0 1920 700"><use href="#apLocal" transform="translate(244 526) scale(.52)"/><use href="#apDB" transform="translate(849 513) scale(.62)"/></svg>
+        <b class="p">로컬스토리지 · 음량 30</b><b class="g" id="aiDbLabel"></b>
+        <div><b class="ap-lav">AI 모델</b>설명과 퀴즈 내용을 만들어요.</div>
+      </div>
+    </div>
+    <div id="aiPhone">
+      <svg viewBox="0 0 400 584"><use href="#sxShell"/><use href="#sxOcean" x="20" y="62"/></svg>
+      <div class="ai-player"><b>바다 탐험</b><span><svg viewBox="0 0 38 34"><use href="#sxSpeaker"/></svg>30</span></div>
+      <button id="aiDescribe">✦　AI 설명 보기</button><button id="aiMake">✦　AI 퀴즈 만들기</button>
+      <div id="aiPreview"><b></b><p></p></div>
+      <strong class="c">프론트엔드</strong>
+    </div>
+    <div id="aiExtract"><svg viewBox="0 0 360 178"><use href="#sxOcean"/></svg><b class="c">영상에서 꺼낸 한 장면</b></div>
+    <div id="aiPrompt"><b class="ap-lav">앱에 미리 적어 둔 프롬프트</b>
+      <p>사진 속 동물이 무엇을 하는지<br><em>초등학교 3학년</em>이 이해할 수 있게<br><em>두 문장</em>으로 설명해 줘.</p>
+    </div>
+    <div id="aiInput"><svg viewBox="0 0 360 178"><use href="#sxOcean"/></svg><div id="aiTiles"></div><div id="aiWords"><b>어떤 행동?</b><b>초등 3학년</b><b>두 문장</b></div></div>
+    <div id="aiModel">
+      <div class="ai-orb"><canvas width="720" height="720" aria-hidden="true"></canvas><img src="assets/logos/gemini-sparkle.svg" alt="Gemini"></div>
+      <b class="ap-lav">AI 모델</b><small>개념 시각화</small>
+    </div>
+    <div id="aiOutput"><b class="ap-lav">AI가 만든 두 문장</b><p></p></div>
+    <div id="aiPacket"><svg viewBox="0 0 360 178"><use href="#sxOcean"/></svg><b></b></div>
+    <div id="aiCard" class="ai-paper"><b>✦　AI 설명</b><p></p></div>
+    <div id="aiAgain"><b class="ap-lav">이번에는 퀴즈를 부탁해요.</b>
+      <p>이 사진으로 <em>보기 3개짜리 퀴즈</em>를 만들어 줘.<br>문제, 보기, 정답, 해설을 구분해 줘.</p>
+      <div class="ai-short"><span class="y">백엔드</span><div><b>Gemini API</b><i></i></div><img src="assets/logos/gemini-sparkle.svg" alt="Gemini"><span>AI 모델</span></div>
+    </div>
+    <div id="aiQuiz" class="ai-paper">
+      <b>✦　AI 퀴즈</b><button id="aiSave">퀴즈 저장</button>
+      <p>사진 속 동물은 무엇일까요?</p>
+      <div class="ai-answers"><button>① 상어</button><button>② 고래</button><button>③ 문어</button></div>
+      <div id="aiFeedback" aria-live="polite"></div>
+    </div>
+    <svg id="aiPointer" viewBox="0 0 62 78" aria-hidden="true"><path d="M5 4l52 39-24 2 14 24-11 6-14-25L5 66z" fill="white" stroke="#171a34" stroke-width="4" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="sx-caption"></div>
+  <nav class="sx-rail" aria-label="재생 장면 선택">
+    <button>버튼<i></i></button><button>사진과 질문<i></i></button><button>API 요청<i></i></button><button>AI 모델<i></i></button><button>설명 카드<i></i></button><button>퀴즈 만들기<i></i></button><button>저장과 정리<i></i></button>
+  </nav>
+  <aside class="notes">▶ 한 번이면 43초 동안 재생됩니다. 아래 장면 이름으로 이동하거나, 앱에서 설명 또는 퀴즈를 바로 눌러 보세요. 답을 직접 고르면 해설에서 멈춥니다. 계속 또는 퀴즈 저장을 누르세요.<br>
+    같은 사진에 프롬프트만 바꾸었습니다. 백엔드는 서버에서 비밀키로 인증하고 Gemini API에 요청합니다. 구체는 모델의 실제 내부 구조가 아니라 입력과 출력의 관계를 표현한 그림입니다.<br>
+    두 번째 요청은 문제·보기·정답·해설 데이터를 받습니다. 앱에서 내용을 검증한 뒤 프론트엔드가 버튼을 그립니다. AI 답변은 틀릴 수 있어 수업 전 검토가 필요합니다. 이 예에서는 저장을 누른 퀴즈만 DB에 보관합니다. 실제 전송·결제·저장은 없습니다.</aside>
+</section>
+
 
 
 
@@ -1693,6 +1849,8 @@
 <script src="frontback.js?v=25b"></script>
 <script src="storage.js?v=26b"></script>
 <script src="sx.js?v=27e"></script>
+<script src="api.js?v=29a"></script>
+<script src="ai-demo.js?v=29a"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
