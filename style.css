@@ -1060,3 +1060,11 @@ body.overview #ov{display:grid}
 .ic-src{position:absolute;left:100px;right:100px;bottom:12px;font-size:15px;color:rgba(139,147,184,.7)}
 .ic-shot img.ide-img{object-position:center 28%}
 .ic-shot img.cli-img{object-position:center 58%;background:#000}
+.ic-shot{cursor:zoom-in;position:relative;transition:transform .25s}
+.ic-shot:hover{transform:translateY(-3px)}
+.ic-shot::after{content:"클릭하면 전체 화면";position:absolute;right:12px;bottom:12px;font:700 17px var(--font);color:#fff;background:rgba(0,0,0,.65);padding:6px 14px;border-radius:999px;pointer-events:none}
+.ic-zoom{position:absolute;inset:0;z-index:50;background:rgba(3,5,12,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;cursor:zoom-out}
+.ic-zoom.show{opacity:1;visibility:visible}
+.ic-zoom img{max-width:1760px;max-height:960px;object-fit:contain;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ic-zoom.show img{transform:none}
+.ic-zcap{font-size:18px;color:#8b93b8}
