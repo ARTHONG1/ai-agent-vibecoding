@@ -1058,3 +1058,5 @@ body.overview #ov{display:grid}
 .ic-end{margin:14px auto 0;font-size:30px;font-weight:700;padding:10px 32px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
 .ic-end .ia{color:var(--c)}.ic-end .ib{color:var(--y)}
 .ic-src{position:absolute;left:100px;right:100px;bottom:12px;font-size:15px;color:rgba(139,147,184,.7)}
+.ic-shot img.ide-img{object-position:center 28%}
+.ic-shot img.cli-img{object-position:center 58%;background:#000}

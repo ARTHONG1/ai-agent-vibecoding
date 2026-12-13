@@ -93,3 +93,4 @@
 - CLI 화면: Google Antigravity 공식 제품 이미지 `assets/image/product/antigravity-cli/hero.png` (https://antigravity.google/product/antigravity-cli/) © Google → `assets/shots/agy-cli.jpg` (가로 1400, JPEG 변환)
 - 기능 설명 근거: 위 두 공식 제품 페이지 문구 (IDE: 편집기·터미널·브라우저를 넘나드는 에이전트, 결과물 검토 / CLI: 터미널 중심, 자연어, 서브에이전트 병렬, 가장 가벼운 방식)
 - "시각 작업은 IDE, 맡기는 일은 CLI"는 발표자 정리(해석)
+- (수정 2026-12-13) 16장 화면을 발표자 본인의 실제 작업 캡처로 교체: `assets/shots/my-ide.jpg`(영상 카드 제작 대화 화면), `assets/shots/my-cli.jpg`(터미널 CLI 서비스 점검 보고). 공식 이미지는 `_backup-…/agy-*.official.jpg`로 보관
