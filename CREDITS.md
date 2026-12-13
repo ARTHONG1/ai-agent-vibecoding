@@ -133,3 +133,6 @@
 ## 24. 백엔드란? (s-be)
 - 정의·역할 근거: MDN “Introduction to the server side” (server-side programming = back-end scripting; 요청→처리→응답, DB·세션·권한)
 - 확인·저장·보관은 설명용 묶음(공식 분류 아님). 아이콘은 직접 그린 SVG
+
+## 25. 앞면과 뒷면 · 프론트엔드와 백엔드 (s-fb)
+- 휴대폰·서버·반 전체 연결은 모두 CSS/SVG로 그린 설명용 시뮬레이션(실제 서버 호출 없음)

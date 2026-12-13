@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25b">
 </head>
 <body>
 <div id="stage">
@@ -1300,6 +1300,67 @@
   </aside>
 </section>
 
+<section class="slide" id="s-fb" data-title="앞면과 뒷면 · 프론트엔드와 백엔드">
+  <div class="fb-head">
+    <div class="kicker">25 · 프론트엔드 + 백엔드</div>
+    <h2>앱에는 <span class="fb-c">앞면</span>과 <span class="fb-y">뒷면</span>이 있다</h2>
+  </div>
+  <button class="primary fb-run" id="fbRun">▶ 시작</button>
+
+  <!-- 가까이: 휴대폰 한 대와 서버 -->
+  <div class="fb-close" id="fbClose">
+    <div class="fb-wire" id="fbWire"><i class="fb-pk" id="fbPk"></i></div>
+    <div class="fb-scene">
+      <div class="fb-phone" id="fbPhone">
+        <div class="fb-face fb-front">
+          <div class="fb-bar">우리 반 칭찬 게시판</div>
+          <div class="fb-cards" id="fbCards">
+            <div class="fb-card">서연 → 하준<p>그림 진짜 잘 그린다</p></div>
+            <div class="fb-card">도윤 → 예린<p>우유 나눠 줘서 고마워</p></div>
+          </div>
+          <div class="fb-in"><span id="fbTxt"></span><i></i></div>
+          <div class="fb-btn" id="fbBtn">붙이기</div>
+        </div>
+        <div class="fb-face fb-back">
+          <svg viewBox="0 0 360 640" aria-hidden="true"><path d="M180 320H40V120M180 320H320V520M180 320V60M180 320V580M180 320H90V560M180 320H270V90"/><circle cx="180" cy="320" r="16"/></svg>
+          <b>화면 뒤</b>
+        </div>
+      </div>
+    </div>
+    <div class="fb-sv" id="fbSv">
+      <div class="fb-svh">서버 <em>인터넷 너머</em></div>
+      <div class="fb-st" data-s="0"><b>확인</b><p>우리 반 지호 맞나? 괜찮은 글인가?</p><span>✓</span></div>
+      <div class="fb-st" data-s="1"><b>저장</b><p>반 전체 장부에 한 줄</p><span>✓</span></div>
+      <div class="fb-db"><table><tbody id="fbRows"><tr><td>서연</td><td>하준</td><td>그림 진짜 잘…</td></tr><tr><td>도윤</td><td>예린</td><td>우유 나눠…</td></tr></tbody></table></div>
+      <div class="fb-st" data-s="2"><b>답장</b><p>“저장됐어”</p><span>✓</span></div>
+    </div>
+    <div class="fb-tag fb-tf">프론트엔드 · <b>보이는 앞면</b></div>
+    <div class="fb-tag fb-tb">백엔드 · <b>안 보이는 뒷면</b></div>
+    <div class="fb-cur" id="fbCur"></div>
+  </div>
+
+  <!-- 멀리: 반 전체 -->
+  <div class="fb-class" id="fbClass">
+    <svg class="fb-links" id="fbLinks" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <div class="fb-hub"><b>서버</b><em>하나</em></div>
+    <div id="fbPhones"></div>
+  </div>
+
+  <div class="fb-end">
+    <div class="c"><b>프론트엔드</b>사람마다 하나씩, 보이는 앞면</div>
+    <div class="y"><b>백엔드</b>모두가 함께 쓰는, 안 보이는 뒷면</div>
+  </div>
+
+  <aside class="notes">
+    ▶ 한 번이면 끝까지(약 25초).
+    앞면: 지호가 칭찬을 쓰고 붙이기 → 이게 프론트엔드(보이는 앞면).
+    뒤집기: 화면 뒤로 선이 이어져 서버가 켜짐 → 확인 · 저장(장부 한 줄) · 답장 = 백엔드(안 보이는 뒷면).
+    다시 앞으로: 카드가 붙음.
+    멀리 보기: 우리 반 24대가 서버 하나에 연결 → 지호의 카드가 모두의 화면에 뜸.
+    프론트엔드는 사람마다 하나씩, 백엔드는 모두가 함께 쓰는 하나.
+  </aside>
+</section>
+
 
 
 
@@ -1334,6 +1395,7 @@
 <script src="anatomy.js?v=21"></script>
 <script src="frontend.js?v=22b"></script>
 <script src="frontsim.js?v=23"></script>
+<script src="frontback.js?v=25b"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
