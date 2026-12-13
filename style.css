@@ -1587,3 +1587,48 @@ body.overview #ov{display:grid}
 .fs-app.dark .fs-card{background:#2a3157;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.4)}
 .fs-app.dark .fs-in{background:#1f2647;color:#fff;border-color:#3a4270}
 .fs-app.dark .fs-ht{background:#1f2647;border-color:#5a4370}
+
+/* ===== 24 백엔드란? (s-be) ===== */
+#s-be{padding:44px 130px;justify-content:flex-start;--fe:#22d3ee;--bk:#fbbf24}
+.be-head h2{font-size:60px;margin:0;line-height:1.2}.be-head .kicker{margin-bottom:10px;color:var(--bk)}
+.be-y{color:var(--bk)}
+.be-sub{margin-top:12px;font-size:30px;color:var(--mut);font-weight:600}
+.be-sub b{color:#fff}.be-sub i{font-style:normal;color:var(--bk);margin:0 6px}
+/* 위치 띠 */
+.be-band{position:absolute;left:130px;right:130px;top:285px;height:170px;display:flex;align-items:stretch;gap:0}
+.be-side{width:560px;border-radius:18px;padding:18px 26px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:22px;align-content:center}
+.be-side em{grid-column:1/3;font:700 19px var(--font);font-style:normal;color:var(--mut)}
+.be-side b{grid-row:2/4;align-self:center;font-size:46px;font-weight:900}
+.be-side p{font-size:22px;color:#dfe5ff;margin-top:6px}.be-side p span{font-weight:900}
+.be-side code{font:600 19px var(--mono);color:var(--mut);margin-top:4px}
+.be-side.fe{background:rgba(34,211,238,.06);border:2px solid rgba(34,211,238,.45)}
+.be-side.fe b,.be-side.fe p span{color:var(--fe)}
+.be-side.bk{background:#0c1124;border:3px solid var(--bk)}
+.be-side.bk b,.be-side.bk p span{color:var(--bk)}
+.be-net{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.be-nl{font:600 20px var(--mono);color:var(--mut);margin-bottom:10px}
+.be-wire{position:relative;width:100%;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 10px,transparent 10px 20px)}
+.be-wire i{position:absolute;top:-17px;font:800 16px var(--font);font-style:normal;padding:5px 12px;border-radius:999px;white-space:nowrap;will-change:transform}
+.be-go{left:0;background:var(--fe);color:#05060f;animation:beGo 3.2s cubic-bezier(.45,0,.2,1) infinite}
+.be-back{right:0;background:var(--bk);color:#05060f;animation:beBack 3.2s cubic-bezier(.45,0,.2,1) infinite;opacity:0}
+@keyframes beGo{0%{transform:translateX(0);opacity:0}10%{opacity:1}45%{transform:translateX(220px);opacity:1}50%,100%{transform:translateX(220px);opacity:0}}
+@keyframes beBack{0%,50%{transform:translateX(0);opacity:0}60%{opacity:1}95%{transform:translateX(-210px);opacity:1}100%{transform:translateX(-210px);opacity:0}}
+.be-band:not(.on) .be-wire i{animation-play-state:paused}
+/* 세 칸 */
+.be-cols{position:absolute;left:130px;right:130px;top:490px;display:flex;gap:30px}
+.be-col{flex:1;height:320px;border-radius:20px;background:#0c1124;border:2px solid rgba(251,191,36,.35);padding:22px 28px;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-content:start}
+.be-col svg{width:56px;height:56px;fill:none;stroke:var(--bk);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;grid-row:1/3}
+.be-ko{font-size:54px;font-weight:900;color:var(--bk);line-height:1}
+.be-d{font-size:24px;font-weight:700;color:#fff;margin-top:6px}
+.be-ex,.be-no{grid-column:1/3;margin-top:18px;font-size:22px;font-weight:600;color:#dfe5ff;line-height:1.4}
+.be-ex em,.be-no em{display:block;font:700 16px var(--font);font-style:normal;color:var(--mut);margin-bottom:2px}
+.be-no{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.15);color:#fca5a5}
+.be-no em{color:var(--r)}
+/* 언제 필요한가 */
+.be-when{position:absolute;left:130px;right:130px;top:840px;height:96px;display:flex;align-items:center;gap:30px;padding:0 30px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
+.be-when>div{flex:1;display:flex;align-items:baseline;gap:16px;white-space:nowrap}
+.be-when>i{width:2px;height:54px;background:rgba(255,255,255,.15)}
+.be-when em{font:700 20px var(--font);font-style:normal;color:var(--mut)}
+.be-when b{font-size:30px;font-weight:900;color:var(--fe)}.be-when .y b{color:var(--bk)}
+.be-when span{font-size:19px;color:#aab3d6}
+.be-src{position:absolute;right:130px;top:952px;font-size:16px;color:var(--mut)}

@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <div id="stage">
@@ -1228,10 +1228,75 @@
     <div class="fs-cap" id="fsCap"></div>
   </div>
   <aside class="notes">
-    ▶ 시작 한 번으로 끝까지 자동 진행(약 35초).
+    ▶ 시작 한 번으로 끝까지 자동 진행(약 45초).
     HTML 한 줄마다 요소가 날것으로 생김 → CSS 한 줄마다 같은 화면이 변신 → JS 쓰기 전엔 눌러도 반응 없음, 쓴 뒤엔 카드가 붙음 →
     화면이 세 겹(HTML 뼈대 · CSS 꾸밈 · JS 동작)으로 분해 → 말로 요청 3개("버튼 더 크게", "하트 누르기 추가", "어두운 화면으로")에 AI가 알맞은 파일을 고침.
     마무리: 말은 내가, 어느 파일을 고칠지는 AI가.
+  </aside>
+</section>
+
+<section class="slide" id="s-be" data-title="백엔드란?">
+  <div class="be-head">
+    <div class="kicker">24 · ③ 백엔드</div>
+    <h2>백엔드 = 서버에서 돌아가는 <span class="be-y">눈에 안 보이는 프로그램</span></h2>
+    <p class="be-sub">화면이 부탁하면 <i>→</i> <b>확인하고</b> <i>→</i> <b>저장하고</b> <i>→</i> <b>답한다</b></p>
+  </div>
+
+  <div class="be-band f">
+    <div class="be-side fe">
+      <em>내 기기 · 브라우저</em>
+      <b>프론트엔드</b>
+      <p><span>보인다</span> · 코드를 누구나 열어 봄</p>
+      <code>HTML · CSS · JS</code>
+    </div>
+    <div class="be-net">
+      <span class="be-nl">인터넷</span>
+      <div class="be-wire"><i class="be-go">부탁</i><i class="be-back">답</i></div>
+    </div>
+    <div class="be-side bk">
+      <em>서버 · 인터넷 너머</em>
+      <b>백엔드</b>
+      <p><span>안 보인다</span> · 주인만 접근</p>
+      <code>서버 코드 + 데이터베이스</code>
+    </div>
+  </div>
+
+  <div class="be-cols">
+    <div class="be-col f">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 11 7 19 16 22 9-3 16-11 16-22V10z"/><path d="m16 24 6 6 11-12"/></svg>
+      <b class="be-ko">확인</b>
+      <p class="be-d">누가, 무엇을 보냈나 검사</p>
+      <div class="be-ex"><em>칭찬 게시판</em>우리 반 학생인가? 개인정보는 없나?</div>
+      <div class="be-no"><em>없으면</em>아무나, 아무 글이나 올라감</div>
+    </div>
+    <div class="be-col f">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="10" rx="16" ry="6"/><path d="M8 10v28c0 3.3 7.2 6 16 6s16-2.7 16-6V10"/><path d="M8 24c0 3.3 7.2 6 16 6s16-2.7 16-6"/></svg>
+      <b class="be-ko">저장</b>
+      <p class="be-d">모두의 기록을 한곳에</p>
+      <div class="be-ex"><em>칭찬 게시판</em>반 전체 칭찬 장부(데이터베이스)</div>
+      <div class="be-no"><em>없으면</em>내 기기에만 남아 친구는 못 봄</div>
+    </div>
+    <div class="be-col f">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="21" width="30" height="22" rx="4"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><path d="M24 30v5"/></svg>
+      <b class="be-ko">보관</b>
+      <p class="be-d">비밀은 서버에만</p>
+      <div class="be-ex"><em>칭찬 게시판</em>Gemini API 키 · 비밀번호</div>
+      <div class="be-no"><em>없으면</em>키가 화면 코드에 그대로 노출</div>
+    </div>
+  </div>
+
+  <div class="be-when f">
+    <div><em>혼자 쓰는 도구</em><b>프론트엔드만으로 충분</b><span>타이머 · 자리 바꾸기</span></div>
+    <i></i>
+    <div class="y"><em>같이 쓰는 앱</em><b>백엔드가 필요</b><span>반 게시판 · 랭킹 · 로그인 → Firebase처럼 빌려 쓰기도</span></div>
+  </div>
+  <div class="be-src">출처: MDN “server-side programming (back-end scripting)”</div>
+
+  <aside class="notes">
+    정의: 백엔드는 서버에서 돌아가는 프로그램. 화면(프론트엔드)이 부탁하면 확인·저장하고 답한다 (MDN: 요청 → 처리 → 응답).
+    위치: 프론트엔드는 내 기기에서 실행되고 누구나 코드를 열어 볼 수 있다. 백엔드는 서버에 있어 안 보인다.
+    확인·저장·보관은 설명을 위해 묶은 표현(공식 분류 아님). 내용은 MDN(DB·세션·권한)과 일반 보안 원칙(최종 검증과 비밀키는 서버)에 근거.
+    마지막: 혼자 쓰는 도구는 프론트엔드만, 같이 쓰는 앱은 백엔드 필요. ACE 플랜 랭킹이 Firebase를 빌려 쓴 예.
   </aside>
 </section>
 

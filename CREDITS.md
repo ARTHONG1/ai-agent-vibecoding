@@ -129,3 +129,7 @@
 
 ## 23. 프론트엔드 시뮬레이션 (s-fs)
 - 코드·화면·AI 요청은 모두 설명용 시뮬레이션(실제 AI 호출 없음). 미리보기는 슬라이드 안 실제 DOM·CSS로 그림
+
+## 24. 백엔드란? (s-be)
+- 정의·역할 근거: MDN “Introduction to the server side” (server-side programming = back-end scripting; 요청→처리→응답, DB·세션·권한)
+- 확인·저장·보관은 설명용 묶음(공식 분류 아님). 아이콘은 직접 그린 SVG
