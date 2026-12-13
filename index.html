@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="style.css?v=27e">
-<link rel="stylesheet" href="api.css?v=29a">
+<link rel="stylesheet" href="api.css?v=29b">
 </head>
 <body>
 <div id="stage">
@@ -1749,67 +1749,94 @@
     여기서는 Gemini API의 비밀키를 백엔드에 둡니다. 모델에 따라 입력과 출력의 양(토큰 수 등)이 비용에 반영됩니다. 무료 한도와 결제 조건을 확인하고 학생 개인정보가 담긴 자료는 외부에 보내지 않습니다.</aside>
 </section>
 
-<section class="slide" id="s-ais" data-title="같은 고래 장면, 두 가지 AI 기능">
+<section class="slide" id="s-ais" data-title="고래 퀴즈로 보는 웹앱의 다섯 역할">
   <header class="ap-header">
-    <div class="kicker">29　/　AI API 시뮬레이션　<span>모의 요청·응답 · 실제 API 호출 없음</span></div>
-    <h2>버튼 하나를 눌렀는데, AI는 어떻게 답했을까요?</h2>
-    <div class="sx-controls"><button id="aiRun">▶ 재생</button><button id="aiReset" aria-label="처음으로">↺</button></div>
+    <div class="kicker">29　/　웹앱의 다섯 역할　<span>모의 시연 · 실제 전송이나 저장 없음</span></div>
+    <h2></h2>
+    <div class="sx-controls"><button id="wfReset" aria-label="처음으로">↺</button><button id="wfRun">▶ 재생</button></div>
   </header>
-  <div class="ai-stage">
-    <div id="aiNetwork">
-      <svg class="ai-map" viewBox="0 0 1920 700" aria-hidden="true">
-        <path d="M468 305H725" stroke="#4eb7db"/><path d="M1010 305H1390" stroke="#ad86fa"/>
-        <path d="M695 285l23 20-23 20m-134 0-23-20 23-20" stroke="#76cce8"/>
-        <path d="M1340 285l23 20-23 20m-294 0-23-20 23-20" stroke="#c7a5ff"/>
-        <g id="aiSavePath"><path d="M735 331h-66q-32 0-32 32v157q0 32 32 32h102" stroke="#58dfb7"/><path d="M320 514v41" stroke="#ee82bd"/></g>
-      </svg>
-      <div class="ai-server"><svg viewBox="-10 -37 304 244"><use href="#apRack"/></svg><b class="y">백엔드</b></div>
-      <strong class="ai-apiLabel ap-lav">Gemini API</strong><span id="aiDirection"></span>
-      <div id="aiVault"><svg viewBox="0 0 200 105"><use href="#apKey"/></svg><div><b class="y">서버의 비밀키로 인증</b><small>API KEY　••••••••</small></div></div>
-      <div id="aiStorage">
-        <svg viewBox="0 0 1920 700"><use href="#apLocal" transform="translate(244 526) scale(.52)"/><use href="#apDB" transform="translate(849 513) scale(.62)"/></svg>
-        <b class="p">로컬스토리지 · 음량 30</b><b class="g" id="aiDbLabel"></b>
-        <div><b class="ap-lav">AI 모델</b>설명과 퀴즈 내용을 만들어요.</div>
+  <div class="wf-stage">
+    <svg class="wf-mesh" viewBox="0 0 1920 700" aria-hidden="true">
+      <defs>
+        <pattern id="wfGrid" width="96" height="48" patternUnits="userSpaceOnUse"><path d="M0 24L48 0 96 24 48 48Z" fill="none" stroke="#7aa7f5" stroke-opacity=".16"/><circle cx="48" r="2" fill="#b7d9ff" opacity=".45"/></pattern>
+        <linearGradient id="wfSteel" x2=".16" y2="1"><stop stop-color="#94704d"/><stop offset=".17" stop-color="#473722"/><stop offset=".3" stop-color="#231e21"/><stop offset="1" stop-color="#17121a"/></linearGradient>
+        <linearGradient id="wfCopper"><stop stop-color="#8b4919"/><stop offset=".36" stop-color="#ffb444"/><stop offset=".7" stop-color="#fff4cd"/><stop offset="1" stop-color="#c47128"/></linearGradient>
+        <linearGradient id="wfRose" x2="0" y2="1"><stop stop-color="#ff95dc"/><stop offset=".22" stop-color="#7d295a"/><stop offset="1" stop-color="#221429"/></linearGradient>
+        <linearGradient id="wfGlass"><stop stop-color="#1d9a92"/><stop offset=".08" stop-color="#124d52"/><stop offset=".25" stop-color="#32aa91"/><stop offset=".5" stop-color="#0b4c4c"/><stop offset=".85" stop-color="#0e2635"/><stop offset="1" stop-color="#2bad90"/></linearGradient>
+        <g id="wfBlade">
+          <path d="M-130 0l39-24h218l-39 24z" fill="url(#wfCopper)" stroke="#ffdf9e" stroke-width="2"/>
+          <path d="M88 0l39-24v43L88 44Z" fill="#81481e" stroke="#cf8643" stroke-width="2"/>
+          <path d="M98 1l20-12M98 9l20-12m-20 20 20-12m-20 20 20-12" stroke="#ffbd53" stroke-width="3"/>
+          <rect x="-130" width="218" height="44" rx="7" fill="url(#wfSteel)" stroke="#dba15a" stroke-width="2"/>
+          <path d="M-114 12v20m7-20v20m7-20v20m7-20v20m7-20v20m7-20v20" stroke="#a57545" stroke-width="3"/>
+          <rect x="-61" y="16" width="84" height="11" rx="5" fill="#100d1b"/><path d="M-56 21h46" stroke="#ffa233" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="48" cy="22" r="5" fill="#ffbd54"/><circle cx="68" cy="22" r="5" fill="#fff2ad"/>
+        </g>
+        <g id="wfDisk">
+          <path d="M-104 0v31a104 28 0 0 0 208 0V0" fill="url(#wfGlass)" stroke="#65edca" stroke-width="2"/>
+          <ellipse rx="104" ry="28" fill="#134843" stroke="#95ffdf" stroke-width="2"/>
+          <ellipse rx="83" ry="20" fill="#071d2e" stroke="#1fd5aa" stroke-width="3"/>
+          <path d="M-90 27q28 15 78 16" stroke="#8efbe5" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="69" cy="34" r="4" fill="#7cffe1"/><circle cx="81" cy="30" r="4" fill="#e7fff6"/>
+        </g>
+        <g id="wfDock" fill="none" stroke="currentColor"><ellipse rx="158" ry="41" opacity=".2"/><ellipse rx="140" ry="34" stroke-width="3" stroke-dasharray="27 6 4 5" opacity=".55"/><ellipse rx="121" ry="27" stroke-width="2" fill="currentColor" fill-opacity=".09"/></g>
+      </defs>
+      <rect width="1920" height="700" fill="url(#wfGrid)" opacity=".46"/>
+      <g class="wf-tracks" fill="none">
+        <path id="wfSend" d="M503 201H900"/><path id="wfReturn" d="M900 256H503"/>
+        <path id="wfWrite" d="M503 473H625"/><path id="wfRead" d="M625 523H503"/>
+        <path id="wfAsk" d="M1125 201H1480"/><path id="wfReply" d="M1480 256H1125"/>
+        <path id="wfStore" d="M1062 291V361Q1062 387 1088 387H1190Q1216 387 1216 413V459"/>
+        <path id="wfLoad" d="M1172 499H1040Q1009 499 1009 468V291"/>
+      </g>
+      <g transform="translate(1005 307)" color="#ffb750"><use href="#wfDock"/></g>
+      <g transform="translate(724 550) scale(.89 .73)" color="#ff71bb"><use href="#wfDock"/></g>
+      <g transform="translate(1266 550) scale(.92 .73)" color="#4cf3bd"><use href="#wfDock"/></g>
+      <g id="wfTower" transform="translate(1005 141)">
+        <use href="#wfBlade" y="108"/><use href="#wfBlade" y="54"/><use href="#wfBlade"/>
+        <path d="M-51 -13h98m-83-6h98" stroke="#ffe4a3" stroke-width="3" stroke-linecap="round"/>
+        <g id="wfLights" fill="#fff1aa"><rect x="-54" y="18" width="70" height="6" rx="3"/><rect x="-54" y="72" width="67" height="6" rx="3"/><rect x="-54" y="126" width="74" height="6" rx="3"/></g>
+      </g>
+      <g id="wfChip" transform="translate(724 482)">
+        <path d="M-97 -43h177l23-20H-74Z" fill="#ffc4e6"/><path d="M80 -43l23-20v100L80 60Z" fill="#a34380" stroke="#f092cd" stroke-width="2"/>
+        <rect x="-97" y="-43" width="178" height="104" rx="13" fill="url(#wfRose)" stroke="#ffb4db" stroke-width="2"/>
+        <rect x="-85" y="-31" width="154" height="77" rx="9" fill="#210e23" stroke="#f38ec6" stroke-width="2"/>
+        <use href="#sxSpeaker" x="-69" y="-9" color="#fe9ccf"/><text id="wfMemory" x="15" y="27" font-size="58" font-weight="850" text-anchor="middle" fill="#ffe4f3">70</text>
+      </g>
+      <g id="wfDatabase" transform="translate(1266 427)">
+        <use href="#wfDisk" y="70"/><use href="#wfDisk" y="35"/><use href="#wfDisk"/>
+        <g id="wfRecord"><path d="M-54 -5v-63h108v63Q0 16-54-5Z" fill="#b1ffe7" stroke="#66ffd0" stroke-width="3"/><path d="M-33-48h53m-53 14h64m-64 14h35" stroke="#125b55" stroke-width="6" stroke-linecap="round"/></g>
+      </g>
+    </svg>
+    <canvas id="wfFlow" width="1920" height="700" aria-hidden="true"></canvas>
+    <div id="wfFront" class="wf-name"><b>프론트엔드</b><span></span></div>
+    <div id="wfBack" class="wf-name"><b>백엔드</b><span></span></div>
+    <div id="wfLocal" class="wf-name"><b>로컬스토리지</b><span></span></div>
+    <div id="wfDb" class="wf-name"><b>데이터베이스</b><span></span></div>
+    <div id="wfApi" class="wf-name"><b>AI API</b><span></span></div>
+    <div id="wfOrb"><canvas width="640" height="640"></canvas><svg viewBox="-50 -50 100 100"><path d="M0-49Q5-5 49 0Q5 5 0 49Q-5 5-49 0Q-5-5 0-49" fill="#fff"/></svg></div>
+    <div id="wfModel">AI 모델</div>
+    <div id="wfProof"><b></b><p></p></div>
+    <div id="wfDevice">
+      <div class="wf-glass">
+        <div class="wf-bar"><b id="wfDeviceName"></b><span>바다 탐험</span></div>
+        <svg class="wf-movie" viewBox="0 0 360 180" aria-label="바다 위로 뛰어오르는 고래"><use href="#sxOcean"/></svg>
+        <div class="wf-volume"><svg viewBox="0 0 38 35"><use href="#sxSpeaker"/></svg><input id="wfRange" type="range" min="0" max="100" step="5" value="70" aria-label="영상 음량"><b id="wfVolume">70</b></div>
+        <div id="wfIntro"><b>이 장면으로 문제를 만들어 볼까요?</b><button id="wfMake">✦　AI 퀴즈 만들기</button></div>
+        <div id="wfBusy"><div><i></i></div><b></b></div>
+        <div id="wfQuiz"><b>물 밖으로 뛰어오른 동물은?</b><div><button>상어</button><button>고래</button><button>문어</button></div><p></p><button id="wfSave">내 계정에 저장</button></div>
+        <div id="wfReload">↻　다시 여는 중</div>
       </div>
     </div>
-    <div id="aiPhone">
-      <svg viewBox="0 0 400 584"><use href="#sxShell"/><use href="#sxOcean" x="20" y="62"/></svg>
-      <div class="ai-player"><b>바다 탐험</b><span><svg viewBox="0 0 38 34"><use href="#sxSpeaker"/></svg>30</span></div>
-      <button id="aiDescribe">✦　AI 설명 보기</button><button id="aiMake">✦　AI 퀴즈 만들기</button>
-      <div id="aiPreview"><b></b><p></p></div>
-      <strong class="c">프론트엔드</strong>
-    </div>
-    <div id="aiExtract"><svg viewBox="0 0 360 178"><use href="#sxOcean"/></svg><b class="c">영상에서 꺼낸 한 장면</b></div>
-    <div id="aiPrompt"><b class="ap-lav">앱에 미리 적어 둔 프롬프트</b>
-      <p>사진 속 동물이 무엇을 하는지<br><em>초등학교 3학년</em>이 이해할 수 있게<br><em>두 문장</em>으로 설명해 줘.</p>
-    </div>
-    <div id="aiInput"><svg viewBox="0 0 360 178"><use href="#sxOcean"/></svg><div id="aiTiles"></div><div id="aiWords"><b>어떤 행동?</b><b>초등 3학년</b><b>두 문장</b></div></div>
-    <div id="aiModel">
-      <div class="ai-orb"><canvas width="720" height="720" aria-hidden="true"></canvas><img src="assets/logos/gemini-sparkle.svg" alt="Gemini"></div>
-      <b class="ap-lav">AI 모델</b><small>개념 시각화</small>
-    </div>
-    <div id="aiOutput"><b class="ap-lav">AI가 만든 두 문장</b><p></p></div>
-    <div id="aiPacket"><svg viewBox="0 0 360 178"><use href="#sxOcean"/></svg><b></b></div>
-    <div id="aiCard" class="ai-paper"><b>✦　AI 설명</b><p></p></div>
-    <div id="aiAgain"><b class="ap-lav">이번에는 퀴즈를 부탁해요.</b>
-      <p>이 사진으로 <em>보기 3개짜리 퀴즈</em>를 만들어 줘.<br>문제, 보기, 정답, 해설을 구분해 줘.</p>
-      <div class="ai-short"><span class="y">백엔드</span><div><b>Gemini API</b><i></i></div><img src="assets/logos/gemini-sparkle.svg" alt="Gemini"><span>AI 모델</span></div>
-    </div>
-    <div id="aiQuiz" class="ai-paper">
-      <b>✦　AI 퀴즈</b><button id="aiSave">퀴즈 저장</button>
-      <p>사진 속 동물은 무엇일까요?</p>
-      <div class="ai-answers"><button>① 상어</button><button>② 고래</button><button>③ 문어</button></div>
-      <div id="aiFeedback" aria-live="polite"></div>
-    </div>
-    <svg id="aiPointer" viewBox="0 0 62 78" aria-hidden="true"><path d="M5 4l52 39-24 2 14 24-11 6-14-25L5 66z" fill="white" stroke="#171a34" stroke-width="4" stroke-linejoin="round"/></svg>
+    <div id="wfPacket"><svg viewBox="0 0 360 178"><use href="#sxOcean"/></svg><span></span></div>
+    <svg id="wfCursor" viewBox="0 0 62 78" aria-hidden="true"><path d="M5 4l52 39-24 2 14 24-11 6-14-25L5 66z" fill="white" stroke="#171a34" stroke-width="4" stroke-linejoin="round"/></svg>
   </div>
   <div class="sx-caption"></div>
-  <nav class="sx-rail" aria-label="재생 장면 선택">
-    <button>버튼<i></i></button><button>사진과 질문<i></i></button><button>API 요청<i></i></button><button>AI 모델<i></i></button><button>설명 카드<i></i></button><button>퀴즈 만들기<i></i></button><button>저장과 정리<i></i></button>
-  </nav>
-  <aside class="notes">▶ 한 번이면 43초 동안 재생됩니다. 아래 장면 이름으로 이동하거나, 앱에서 설명 또는 퀴즈를 바로 눌러 보세요. 답을 직접 고르면 해설에서 멈춥니다. 계속 또는 퀴즈 저장을 누르세요.<br>
-    같은 사진에 프롬프트만 바꾸었습니다. 백엔드는 서버에서 비밀키로 인증하고 Gemini API에 요청합니다. 구체는 모델의 실제 내부 구조가 아니라 입력과 출력의 관계를 표현한 그림입니다.<br>
-    두 번째 요청은 문제·보기·정답·해설 데이터를 받습니다. 앱에서 내용을 검증한 뒤 프론트엔드가 버튼을 그립니다. AI 답변은 틀릴 수 있어 수업 전 검토가 필요합니다. 이 예에서는 저장을 누른 퀴즈만 DB에 보관합니다. 실제 전송·결제·저장은 없습니다.</aside>
+  <nav class="sx-rail" aria-label="시연 장면 선택"></nav>
+  <aside class="notes">한 번 재생하면 48초입니다. 각 장면으로 건너뛸 수 있습니다. 직접 보기를 누르면 멈추므로 계속 또는 내 계정에 저장을 누르세요.<br>
+    이 예시에서 음량은 브라우저별로 저장합니다. 내 폰의 음량을 낮춘 뒤 새로 열면 로컬스토리지가 값을 돌려줍니다. 다른 기기에는 그 기기만의 기본 음량이 있습니다.<br>
+    퀴즈 만들기 → 백엔드가 서버의 비밀키로 인증 → AI API를 통해 사진과 지시문 전달 → 모델은 문제·보기·정답 데이터를 생성 → 백엔드는 응답 형식을 검사 → 프론트엔드가 버튼을 그립니다. 형식 검사만으로 내용의 정확성을 보장하지는 않습니다.<br>
+    저장한 퀴즈를 같은 계정의 다른 기기에서 열면 백엔드가 접근 권한을 확인하고 DB에서 가져옵니다. AI는 다시 호출하지 않습니다. 실제 기기·저장소·서비스에 접근하지 않는 모의 시연입니다.</aside>
 </section>
 
 
@@ -1850,7 +1877,7 @@
 <script src="storage.js?v=26b"></script>
 <script src="sx.js?v=27e"></script>
 <script src="api.js?v=29a"></script>
-<script src="ai-demo.js?v=29a"></script>
+<script src="ai-demo.js?v=29b"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
