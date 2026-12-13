@@ -122,3 +122,7 @@
 ## 21. 앱 해부도 · 다섯 가지 개념
 - Gemini 로고: 기존 assets/logos/gemini-sparkle.svg 재사용
 - 칭찬 게시판·서버 코드·DB·API 응답은 모두 개념 설명용 시뮬레이션(실제 서버/Gemini 호출 없음). 화면 색만 localStorage(ace-deck-an-color)에 실제 저장, 슬라이드를 떠나면 삭제
+
+## 22. 프론트엔드 · HTML CSS JS (s-fe)
+- 로고: HTML5 · CSS3 · JavaScript · Google Chrome — Simple Icons(CC0) 경로(색은 각 언어 대표색 적용), 상표 © 각 소유자(HTML5 로고 W3C CC BY 3.0)
+- 코드·미리보기는 설명용 예시(칭찬 게시판, 21번과 동일 예시)
