@@ -1,0 +1,130 @@
+/* 33 · 로컬 AI의 장점 (s-local-pros) — 깔끔·직관 3기둥 + 살아 있는 코드 비주얼 */
+#s-local-pros{
+  display:block;padding:0;isolation:isolate;
+  --jade:#64efbf;--aqua:#76e6ff;--mint:#9ef9d8;--dim:#a6b9d8;
+  letter-spacing:-.035em;
+  background:
+    radial-gradient(ellipse 920px 560px at 22% 38%, rgba(100,239,191,.14), transparent 68%),
+    radial-gradient(ellipse 840px 520px at 78% 66%, rgba(118,230,255,.11), transparent 68%),
+    linear-gradient(135deg, #071422 0%, #050a16 55%, #091424 100%);
+}
+#s-local-pros::before{background:none}
+#s-local-pros .ap-header{top:44px;left:106px;right:106px;z-index:4}
+#s-local-pros .kicker{color:var(--jade);margin-bottom:10px;font-size:24px}
+#s-local-pros h2{font-size:62px;line-height:1.12;color:#f5f9ff;margin:0;white-space:nowrap}
+.lp-head-pill{
+  position:absolute;right:0;top:24px;padding:11px 24px;border-radius:999px;
+  background:rgba(100,239,191,.13);border:1.5px solid rgba(100,239,191,.48);
+  font:800 22px var(--font);color:#dcfff3;
+}
+
+/* 3대 기둥 카드 그리드 */
+.lp-grid{
+  position:absolute;left:106px;right:106px;top:206px;height:652px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:36px;z-index:3;
+}
+.lp-card{
+  position:relative;border-radius:32px;padding:28px 30px 32px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(162deg,rgba(15,30,48,.92),rgba(8,14,28,.96) 64%);
+  border:2px solid rgba(100,239,191,.34);
+  box-shadow:0 28px 66px rgba(0,0,0,.52),inset 0 0 40px rgba(100,239,191,.06);
+  cursor:pointer;
+  transition:transform .42s cubic-bezier(.2,.85,.22,1),border-color .3s,box-shadow .35s,opacity .35s;
+}
+.lp-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--tone,var(--jade));
+  box-shadow:0 34px 76px rgba(0,0,0,.62),0 0 42px color-mix(in srgb,var(--tone,var(--jade)) 26%, transparent);
+}
+.lp-card.focus{
+  transform:translateY(-10px) scale(1.03);
+  border-color:var(--tone,var(--jade));
+  box-shadow:0 36px 86px rgba(0,0,0,.68),0 0 0 2px color-mix(in srgb,var(--tone,var(--jade)) 45%, transparent),0 0 58px color-mix(in srgb,var(--tone,var(--jade)) 34%, transparent);
+  z-index:5;
+}
+.lp-card.dim{opacity:.36;transform:scale(.97)}
+
+/* 상단 비주얼 스테이지 */
+.lp-viz{
+  position:relative;height:278px;border-radius:24px;overflow:hidden;
+  background:radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--tone,var(--jade)) 16%, #091326),#060d1c 74%);
+  border:1.5px solid color-mix(in srgb,var(--tone,var(--jade)) 32%, rgba(255,255,255,.1));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.lp-viz svg{display:block;margin-bottom:34px;transform:scale(.9)}
+.lp-viz-tag{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  padding:6px 16px;border-radius:999px;white-space:nowrap;
+  background:rgba(6,16,28,.88);border:1.5px solid color-mix(in srgb,var(--tone,var(--jade)) 55%, transparent);
+  font:800 18px var(--mono);color:var(--tone,var(--jade));
+}
+
+/* ① 보안 카드 SVG 애니메이션 */
+.lp-orbit{
+  stroke-dasharray:16 14;
+  animation:lpDash 4.5s linear infinite;
+}
+@keyframes lpDash{to{stroke-dashoffset:-120}}
+#s-local-pros:not(.active) .lp-orbit{animation-play-state:paused}
+
+/* ② 비용 ₩0 카드 실시간 카운터 */
+.lp-cost-sim{
+  width:84%;display:flex;flex-direction:column;gap:11px;align-items:center;
+  margin-bottom:40px;
+}
+.lp-calls-row{
+  width:100%;padding:10px 18px;border-radius:15px;
+  background:rgba(7,15,30,.85);border:1px solid rgba(118,230,255,.32);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.lp-calls-row span{font-size:19px;font-weight:750;color:#b8d4ee}
+.lp-calls-row b{font:850 28px var(--mono);color:var(--aqua)}
+.lp-zero-panel{
+  width:100%;padding:13px 18px;border-radius:18px;text-align:center;
+  background:linear-gradient(135deg,rgba(100,239,191,.16),rgba(118,230,255,.1));
+  border:2px solid rgba(100,239,191,.6);
+  box-shadow:0 0 32px rgba(100,239,191,.18);
+}
+.lp-zero-panel small{display:block;font-size:16px;font-weight:780;color:#b8eedc;margin-bottom:4px}
+.lp-zero-panel b{display:block;font:900 54px/1 var(--mono);color:#64efbf;text-shadow:0 0 28px rgba(100,239,191,.5)}
+
+/* ③ 오프라인 카드 Canvas 파형 */
+.lp-wifi-off{
+  position:absolute;top:16px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;padding:7px 18px;border-radius:999px;
+  background:rgba(36,16,32,.86);border:1.5px solid rgba(255,148,203,.55);
+  font:800 18px var(--mono);color:#ffd4ea;white-space:nowrap;z-index:2;
+}
+#lpWaveCv{width:100%;height:170px;display:block;margin-top:16px}
+
+/* 하단 텍스트 영역 */
+.lp-body{display:flex;flex-direction:column;gap:14px;padding-top:24px;flex:1}
+.lp-num-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lp-num{
+  font:900 20px var(--mono);padding:5px 14px;border-radius:10px;
+  background:color-mix(in srgb,var(--tone,var(--jade)) 18%, #071222);
+  border:1.5px solid color-mix(in srgb,var(--tone,var(--jade)) 55%, transparent);
+  color:var(--tone,var(--jade));
+}
+.lp-subtag{font-size:19px;font-weight:760;color:#9dc4be}
+.lp-body h3{font-size:38px;font-weight:900;color:#fff;line-height:1.18;margin:4px 0 2px}
+.lp-body p{
+  font-size:25px;line-height:1.52;color:#cfe0f6;font-weight:630;word-break:keep-all;
+}
+.lp-body p strong{color:#fff;font-weight:880}
+
+/* 하단 결론 한 문장 */
+.lp-claim{
+  position:absolute;left:106px;right:106px;top:908px;text-align:center;
+  font-size:42px;line-height:1.34;font-weight:800;color:#eef5ff;word-break:keep-all;
+}
+.lp-claim strong{color:var(--jade);font-weight:900}
+.lp-hint{
+  position:absolute;left:50%;bottom:24px;transform:translateX(-50%);
+  font:650 18px var(--font);color:#8aa5c4;opacity:.82;
+}
+
+@media(prefers-reduced-motion:reduce){
+  #s-local-pros .lp-orbit{animation:none}
+}
