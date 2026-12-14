@@ -1,0 +1,420 @@
+/* 30 · 인공지능, 껍데기를 벗겨 보면 (s-aicore) */
+#s-aicore{
+  display:block;padding:0;isolation:isolate;
+  --aqua:#76e6ff;--amber:#ffd076;--iris:#c7abff;--jade:#64efbf;--rose:#ff94cb;
+  --dim:#a9bddb;--line:#324569;--panel:#101a32;--sx-muted:#a8bddc;
+  letter-spacing:-.035em;
+  background:
+    radial-gradient(ellipse 680px 440px at 34% 48%, rgba(118,230,255,.11), transparent 70%),
+    radial-gradient(ellipse 640px 460px at 66% 42%, rgba(167,139,250,.15), transparent 68%),
+    linear-gradient(132deg, #0b1329 0%, #060a18 55%, #0e1229 100%);
+}
+#s-aicore::before{background:none}
+#s-aicore .ap-header{top:36px;z-index:4}
+#s-aicore .kicker{color:var(--aqua);margin-bottom:10px}
+#s-aicore .kicker span{margin-left:18px;color:#9eb3d2;letter-spacing:0;font-size:21px;font-weight:600}
+#s-aicore h2{font-size:56px;line-height:1.14;white-space:nowrap;width:max-content;color:#f5f8ff}
+#s-aicore button{letter-spacing:-.035em;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+#s-aicore button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#acRun{min-width:186px;background:#edf7ff;color:#081427;border:0}
+#acReset{width:76px;padding:0;font-size:40px;border:2px solid #53698d;background:rgba(16,26,50,.8)}
+
+/* 메인 스테이지 */
+.ac-stage{
+  position:absolute;left:0;top:160px;width:1920px;height:704px;
+  isolation:isolate;
+}
+.ac-grid-bg{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);
+}
+#acCanvas{
+  position:absolute;inset:0;width:1920px;height:704px;pointer-events:none;z-index:2;
+}
+
+/* 좌측~중앙 비주얼 영역 (width: 1220px) */
+.ac-arena{
+  position:absolute;left:74px;top:10px;width:1232px;height:680px;
+  perspective:1900px;z-index:3;
+}
+
+/* 물리적 경계 영역 (장면 5: 내 컴퓨터 vs AI 회사 서버실) */
+.ac-zones{
+  position:absolute;inset:8px 6px 14px;display:flex;gap:76px;align-items:stretch;
+  opacity:0;pointer-events:none;transform:scale(.97);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1);
+}
+#s-aicore.mode-deploy .ac-zones{opacity:1;transform:none}
+.ac-zone{
+  flex:1;border-radius:30px;padding:24px 28px;position:relative;
+  background:rgba(11,19,40,.66);border:2px dashed rgba(118,230,255,.32);
+  box-shadow:inset 0 0 60px rgba(7,12,26,.7);
+  transition:border-color .4s,box-shadow .4s,opacity .4s,background .4s;
+}
+.ac-zone-local{border-color:rgba(100,239,191,.42)}
+.ac-zone-cloud{border-color:rgba(199,171,255,.42)}
+.ac-zone.active-zone{
+  background:rgba(16,28,58,.78);
+  box-shadow:inset 0 0 54px rgba(100,239,191,.09),0 0 38px rgba(118,230,255,.12);
+}
+.ac-zone-cloud.active-zone{
+  box-shadow:inset 0 0 54px rgba(199,171,255,.11),0 0 38px rgba(199,171,255,.14);
+}
+.ac-zone.dim-zone{opacity:.42;border-style:dotted}
+.ac-cloud-idle{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:82%;padding:26px 22px;border-radius:22px;text-align:center;
+  background:rgba(10,16,34,.78);border:1.5px dashed rgba(100,239,191,.42);
+  opacity:0;pointer-events:none;transition:opacity .45s;
+}
+#s-aicore.deploy-local .ac-cloud-idle{opacity:1}
+.ac-cloud-idle b{display:block;font-size:26px;font-weight:850;color:var(--jade);margin-bottom:8px}
+.ac-cloud-idle span{font-size:20px;line-height:1.45;color:#c7d8f0;font-weight:650}
+.ac-zone-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ac-zone-title{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:850}
+.ac-zone-local .ac-zone-title{color:var(--jade)}
+.ac-zone-cloud .ac-zone-title{color:var(--iris)}
+.ac-zone-badge{
+  font:700 18px var(--mono);padding:6px 14px;border-radius:999px;
+  background:rgba(255,255,255,.07);color:#d7e4fb;border:1px solid rgba(255,255,255,.15);
+}
+.ac-zone-foot{
+  position:absolute;left:28px;right:28px;bottom:20px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:21px;font-weight:700;color:#b8cbe8;
+  padding-top:14px;border-top:1px solid rgba(255,255,255,.1);
+}
+.ac-zone-foot strong{font-weight:850}
+/* 인터넷 경계선 (두 존 사이) */
+.ac-net-gate{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:76px;height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  z-index:4;
+}
+.ac-net-line{
+  width:3px;flex:1;
+  background:repeating-linear-gradient(to bottom,rgba(199,171,255,.55) 0 10px,transparent 10px 20px);
+  transition:background .35s,opacity .35s;
+}
+.ac-net-pill{
+  padding:10px 12px;border-radius:16px;text-align:center;
+  background:#151e3d;border:2px solid var(--iris);color:#efe6ff;
+  font:800 18px var(--font);white-space:nowrap;
+  box-shadow:0 8px 26px rgba(0,0,0,.6);
+  transition:all .35s;
+}
+.ac-net-pill.offline{
+  background:#0c2b24;border-color:var(--jade);color:var(--jade);
+}
+.ac-net-pill.sub-mode{
+  background:#2d152d;border-color:var(--rose);color:#ffd6ec;
+}
+.ac-net-gate.offline .ac-net-line{opacity:.25}
+
+/* 웹 구독일 때 내 컴퓨터에 뜨는 브라우저 미니 표시 */
+.ac-user-browser{
+  position:absolute;left:58px;top:210px;width:454px;padding:28px 30px;border-radius:24px;
+  background:rgba(18,28,54,.88);border:2px solid rgba(255,148,203,.5);
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
+  opacity:0;transform:scale(.94);pointer-events:none;
+  transition:opacity .45s,transform .45s;
+  z-index:4;
+}
+#s-aicore.deploy-sub .ac-user-browser{opacity:1;transform:none}
+.ac-ub-bar{display:flex;align-items:center;gap:10px;margin-bottom:18px;font:700 18px var(--mono);color:#ffb6dc}
+.ac-ub-bar i{width:11px;height:11px;border-radius:50%;background:var(--rose);display:inline-block}
+.ac-ub-title{font-size:30px;font-weight:850;color:#fff;margin-bottom:10px}
+.ac-ub-desc{font-size:22px;line-height:1.45;color:#cbd9f1;word-break:keep-all}
+.ac-ub-tag{
+  display:inline-block;margin-top:16px;padding:7px 16px;border-radius:999px;
+  background:rgba(255,148,203,.16);border:1px solid rgba(255,148,203,.5);
+  color:#ffb6dc;font-size:20px;font-weight:800;
+}
+
+/* 3개 입체 레이어 카드 (껍데기 UI / 실행 엔진 / AI 모델) */
+.ac-layer{
+  position:absolute;left:0;top:0;width:356px;height:518px;
+  border-radius:28px;padding:20px 22px 18px;
+  display:flex;flex-direction:column;
+  background:linear-gradient(162deg,rgba(23,36,68,.95),rgba(10,16,34,.96) 62%);
+  border:2px solid color-mix(in srgb,var(--tone) 55%, #304163);
+  box-shadow:
+    0 24px 56px rgba(0,0,0,.58),
+    0 0 0 1px rgba(255,255,255,.06) inset,
+    0 0 36px color-mix(in srgb,var(--tone) 16%, transparent);
+  transform-style:preserve-3d;transform-origin:0 0;
+  transition:transform .72s cubic-bezier(.22,.85,.25,1),opacity .45s ease,box-shadow .4s ease,border-color .4s ease;
+  cursor:pointer;user-select:none;
+}
+.ac-layer:hover{
+  border-color:var(--tone);
+  box-shadow:0 28px 64px rgba(0,0,0,.65),0 0 42px color-mix(in srgb,var(--tone) 32%, transparent);
+}
+.ac-layer.lit{
+  border-color:var(--tone);
+  box-shadow:0 28px 66px rgba(0,0,0,.68),0 0 0 2px color-mix(in srgb,var(--tone) 45%, transparent),0 0 54px color-mix(in srgb,var(--tone) 34%, transparent);
+}
+.ac-layer.dim{opacity:.42}
+#acLayerUI{--tone:var(--aqua);z-index:13}
+#acLayerEng{--tone:var(--amber);z-index:12}
+#acLayerMod{--tone:var(--iris);z-index:11}
+
+/* 합체 상태 배지 (처음 1장처럼 보일 때 상단에 살짝 보이는 층 라벨 숨김) */
+.ac-layer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:13px;margin-bottom:14px;
+  border-bottom:1px solid rgba(255,255,255,.11);
+}
+.ac-layer-num{
+  display:flex;align-items:center;gap:10px;white-space:nowrap;
+  font-size:23px;font-weight:860;color:var(--tone);
+}
+.ac-layer-num i{
+  width:30px;height:30px;border-radius:10px;font-style:normal;flex:none;
+  display:grid;place-items:center;font:850 17px var(--mono);
+  background:color-mix(in srgb,var(--tone) 20%, #0a1022);
+  border:1.5px solid var(--tone);color:var(--tone);
+}
+.ac-layer-en{font:700 15px var(--mono);color:#9eb3d2;letter-spacing:.04em;white-space:nowrap}
+.ac-layer-body{flex:1;position:relative;display:flex;flex-direction:column;min-height:0}
+.ac-layer-foot{
+  margin-top:12px;padding:10px 14px;border-radius:14px;
+  background:rgba(7,12,26,.72);border:1px solid rgba(255,255,255,.09);
+  font-size:19px;font-weight:740;color:#dce8ff;text-align:center;
+  word-break:keep-all;line-height:1.3;
+}
+.ac-layer-foot strong{color:var(--tone);font-weight:860}
+
+/* 레이어 ①: 채팅 껍데기 & 내 퀴즈 앱 껍데기 */
+.ac-shell-view{
+  flex:1;display:flex;flex-direction:column;gap:11px;
+  transition:opacity .35s,transform .35s;
+}
+.ac-shell-view[hidden]{display:none!important}
+.ac-chat-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.05);
+  font-size:18px;font-weight:750;color:#c7daf6;
+}
+.ac-chat-dots{display:flex;gap:6px}
+.ac-chat-dots span{width:9px;height:9px;border-radius:50%;background:#4a6085}
+.ac-chat-dots span:first-child{background:#ff7d9c}
+.ac-chat-dots span:nth-child(2){background:#ffd076}
+.ac-chat-dots span:nth-child(3){background:#64efbf}
+.ac-bubble{
+  padding:12px 15px;border-radius:16px;font-size:19px;line-height:1.42;font-weight:650;
+  word-break:keep-all;
+}
+.ac-bubble.user{
+  align-self:flex-end;max-width:88%;
+  background:linear-gradient(135deg,#254c7a,#1a365c);
+  border:1px solid rgba(118,230,255,.4);color:#eef8ff;
+}
+.ac-bubble.ai{
+  align-self:flex-start;width:100%;flex:1;
+  background:rgba(12,20,42,.85);border:1px solid rgba(199,171,255,.32);color:#e8eeff;
+}
+.ac-bubble.ai b{display:block;color:var(--aqua);font-size:17px;margin-bottom:5px}
+.ac-caret{
+  display:inline-block;width:9px;height:20px;margin-left:3px;vertical-align:-3px;
+  background:var(--aqua);animation:acBlink .9s steps(1) infinite;
+}
+@keyframes acBlink{50%{opacity:0}}
+.ac-chat-input{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-radius:14px;background:rgba(6,10,24,.9);
+  border:1.5px solid rgba(118,230,255,.34);color:#8fa6c9;font-size:18px;
+}
+.ac-chat-send{
+  width:32px;height:32px;border-radius:10px;background:var(--aqua);color:#061325;
+  display:grid;place-items:center;font-weight:900;font-size:18px;
+}
+
+/* 내가 만든 앱 껍데기 (고래 과학 퀴즈 앱) */
+.ac-my-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 13px;border-radius:13px;
+  background:linear-gradient(90deg,rgba(118,230,255,.18),rgba(100,239,191,.16));
+  border:1px solid rgba(118,230,255,.45);
+  font-size:19px;font-weight:850;color:#e6fbff;
+}
+.ac-my-header span{font:700 14px var(--mono);color:var(--jade);background:rgba(6,24,22,.8);padding:3px 9px;border-radius:999px}
+.ac-my-whale{
+  width:100%;height:98px;border-radius:14px;overflow:hidden;
+  border:1.5px solid rgba(118,230,255,.36);background:#0c2240;
+}
+.ac-my-whale svg{width:100%;height:100%;display:block}
+.ac-my-tags{display:flex;gap:7px;font-size:15px;font-weight:780}
+.ac-my-tags span{
+  flex:1;text-align:center;padding:5px 4px;border-radius:9px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#d7e7ff;
+}
+.ac-my-btn{
+  padding:10px 12px;border-radius:13px;text-align:center;font-size:19px;font-weight:860;
+  background:linear-gradient(110deg,#76e6ff,#b7a8ff);color:#0b132b;
+  box-shadow:0 6px 20px rgba(118,230,255,.28);
+}
+.ac-my-result{
+  padding:9px 12px;border-radius:12px;background:rgba(8,18,36,.9);
+  border:1px solid rgba(100,239,191,.4);font-size:16px;line-height:1.38;color:#dcfdf3;word-break:keep-all;
+}
+.ac-my-result b{color:var(--jade)}
+
+/* 레이어 ②: 실행 엔진 (Engine) */
+.ac-eng-pipe{
+  flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.ac-eng-box{
+  padding:10px 14px;border-radius:14px;background:rgba(9,14,30,.85);
+  border:1px solid rgba(255,208,118,.3);
+}
+.ac-eng-label{font:700 15px var(--mono);color:var(--amber);letter-spacing:.04em;margin-bottom:5px;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.ac-eng-tokens{
+  font:700 17px var(--mono);color:#ffe9bf;display:flex;flex-wrap:wrap;gap:6px;
+}
+.ac-eng-tokens span{
+  padding:3px 8px;border-radius:7px;background:rgba(255,208,118,.14);border:1px solid rgba(255,208,118,.35);
+}
+.ac-eng-core{
+  position:relative;height:146px;border-radius:18px;
+  background:radial-gradient(circle at 50% 50%,rgba(255,208,118,.18),rgba(9,13,28,.9) 70%);
+  border:1.5px solid rgba(255,208,118,.42);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  overflow:hidden;
+}
+.ac-eng-gear{width:84px;height:84px;animation:acSpin 9s linear infinite}
+@keyframes acSpin{to{transform:rotate(360deg)}}
+#s-aicore:not(.active) .ac-eng-gear{animation-play-state:paused}
+.ac-eng-core b{font-size:21px;font-weight:850;color:#fff4d6;z-index:1}
+.ac-eng-core small{font:650 15px var(--mono);color:var(--amber);z-index:1}
+.ac-eng-meter{height:8px;border-radius:5px;background:#1e2942;overflow:hidden;margin-top:6px}
+.ac-eng-meter i{display:block;height:100%;width:68%;background:linear-gradient(90deg,#ffd076,#ff8b5e);border-radius:5px;transition:width .4s}
+
+/* 레이어 ③: AI 모델 (거대한 두뇌 파일) */
+.ac-mod-file{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 13px;border-radius:13px;
+  background:rgba(199,171,255,.13);border:1.5px solid rgba(199,171,255,.48);
+  font:750 18px var(--mono);color:#efe6ff;margin-bottom:10px;
+}
+.ac-mod-file span{
+  padding:3px 10px;border-radius:8px;background:#261b4d;color:var(--iris);font-size:16px;
+}
+.ac-mod-visual{
+  position:relative;flex:1;border-radius:18px;overflow:hidden;
+  background:radial-gradient(circle at 50% 48%,rgba(128,74,255,.32),rgba(10,12,30,.96) 72%);
+  border:1.5px solid rgba(199,171,255,.4);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:12px;
+}
+#acCoreCv{position:absolute;inset:0;width:100%;height:100%}
+.ac-mod-weights{
+  position:relative;z-index:2;
+  padding:8px 10px;border-radius:11px;background:rgba(9,11,26,.78);
+  border:1px solid rgba(199,171,255,.32);
+  font:650 15px/1.45 var(--mono);color:#d7c6ff;text-align:center;
+  backdrop-filter:blur(4px);
+}
+.ac-mod-size{
+  margin-top:10px;display:flex;gap:8px;font-size:15px;font-weight:760;
+}
+.ac-mod-size div{
+  flex:1;padding:7px 8px;border-radius:11px;text-align:center;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#c4d3ee;
+  transition:all .35s;
+}
+.ac-mod-size div b{display:block;font:800 17px var(--mono);margin-top:2px;color:#fff}
+.ac-mod-size div.hi-jade{background:rgba(100,239,191,.16);border-color:var(--jade);color:#d8fff2}
+.ac-mod-size div.hi-iris{background:rgba(199,171,255,.18);border-color:var(--iris);color:#f2eaff}
+
+/* 합체 상태일 때 레이어 1 상단에 보이는 "완성품 앱" 오버레이 뱃지 */
+.ac-merged-tag{
+  position:absolute;left:50%;top:18px;transform:translateX(-50%);
+  padding:9px 22px;border-radius:999px;
+  background:rgba(16,28,54,.92);border:1.5px solid rgba(118,230,255,.55);
+  color:#d9f7ff;font-size:22px;font-weight:800;white-space:nowrap;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;
+  z-index:20;
+}
+#s-aicore.state-merged .ac-merged-tag{opacity:1;transform:translateX(-50%) translateY(0)}
+#s-aicore:not(.state-merged) .ac-merged-tag{transform:translateX(-50%) translateY(-12px)}
+
+/* 우측 패널: 초점 설명 + 직접 조작 + 3가지 사용 방식 카드 */
+.ac-side{
+  position:absolute;right:78px;top:16px;width:510px;height:668px;
+  display:flex;flex-direction:column;gap:16px;z-index:4;
+}
+.ac-focus{
+  padding:20px 24px;border-radius:24px;
+  background:rgba(14,22,44,.9);
+  border:1.5px solid rgba(255,255,255,.13);
+  border-left:6px solid var(--tone,var(--aqua));
+  box-shadow:0 18px 42px rgba(0,0,0,.42);
+}
+.ac-focus-kicker{font:800 19px var(--mono);color:var(--tone,var(--aqua));margin-bottom:7px;letter-spacing:.02em}
+.ac-focus h3{font-size:29px;font-weight:860;line-height:1.25;color:#fff;margin-bottom:8px;word-break:keep-all}
+.ac-focus p{font-size:21px;line-height:1.45;color:#c9d8f2;font-weight:620;word-break:keep-all}
+.ac-focus p strong{color:#fff;font-weight:850}
+
+/* 직접 해보기 조작 버튼 2개 */
+.ac-quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ac-quick button{
+  padding:13px 14px;border-radius:16px;font-size:20px;font-weight:820;
+  background:rgba(20,32,62,.9);border:1.5px solid rgba(118,230,255,.32);color:#e4f4ff;
+  text-align:center;
+}
+.ac-quick button:hover{background:rgba(118,230,255,.18);border-color:var(--aqua);transform:translateY(-2px)}
+.ac-quick button.on{
+  background:linear-gradient(120deg,rgba(118,230,255,.26),rgba(199,171,255,.24));
+  border-color:var(--aqua);color:#fff;box-shadow:0 0 24px rgba(118,230,255,.22);
+}
+
+/* 3가지 사용 방식 (웹 구독 / API / 로컬 AI) */
+.ac-modes-wrap{
+  flex:1;display:flex;flex-direction:column;gap:10px;
+}
+.ac-modes-title{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:20px;font-weight:820;color:#b8cbe8;padding:0 4px;
+}
+.ac-modes-title span{font:650 16px var(--mono);color:#8aa2c7}
+.ac-mode-card{
+  flex:1;display:flex;align-items:center;gap:16px;text-align:left;
+  padding:14px 18px;border-radius:20px;
+  background:rgba(14,22,44,.82);
+  border:2px solid rgba(255,255,255,.11);
+  color:#e9f1ff;cursor:pointer;
+}
+.ac-mode-card:hover{
+  border-color:color-mix(in srgb,var(--m) 70%, #fff);
+  background:rgba(22,34,66,.92);transform:translateX(-4px);
+}
+.ac-mode-card.on{
+  border-color:var(--m);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--m) 18%, #101933),rgba(14,22,44,.95));
+  box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 28px color-mix(in srgb,var(--m) 25%, transparent);
+}
+.ac-mode-ico{
+  width:56px;height:56px;border-radius:16px;flex:none;
+  display:grid;place-items:center;font-size:28px;
+  background:color-mix(in srgb,var(--m) 18%, #0a1024);
+  border:1.5px solid color-mix(in srgb,var(--m) 65%, transparent);
+}
+.ac-mode-txt{flex:1;min-width:0}
+.ac-mode-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.ac-mode-top b{font-size:24px;font-weight:860;color:var(--m)}
+.ac-mode-top em{
+  font-style:normal;font-size:16px;font-weight:780;padding:3px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--m) 18%, #0a1024);color:#eef4ff;white-space:nowrap;
+}
+.ac-mode-txt p{font-size:18px;line-height:1.36;color:#c3d4ee;font-weight:620;word-break:keep-all}
+
+/* 하단 자막 & 챕터 레일 (29쪽과 동일 규격) */
+#s-aicore .sx-caption{top:874px;font-size:38px}
+#s-aicore .sx-rail{top:964px;left:128px;right:128px}
+#s-aicore .sx-rail button{font-size:23px}
+#s-aicore .c{color:var(--aqua)}#s-aicore .y{color:var(--amber)}#s-aicore .v{color:var(--iris)}#s-aicore .g{color:var(--jade)}#s-aicore .p{color:var(--rose)}
+
+@media(prefers-reduced-motion:reduce){
+  #s-aicore .ac-eng-gear,#s-aicore .ac-caret{animation:none}
+}
