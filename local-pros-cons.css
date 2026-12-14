@@ -126,5 +126,77 @@
 }
 
 @media(prefers-reduced-motion:reduce){
-  #s-local-pros .lp-orbit{animation:none}
+  #s-local-pros .lp-orbit,#s-local-cons .lc-fan{animation:none}
 }
+
+/* 34 · 로컬 AI의 단점 (s-local-cons) — 33쪽과 완벽 대칭 · 로즈/앰버 반전 */
+#s-local-cons{
+  display:block;padding:0;isolation:isolate;
+  --jade:#64efbf;--rose:#ff94cb;--amber:#ffd076;--iris:#c7abff;--dim:#a6b9d8;
+  letter-spacing:-.035em;
+  background:
+    radial-gradient(ellipse 920px 560px at 22% 38%, rgba(255,148,203,.13), transparent 68%),
+    radial-gradient(ellipse 840px 520px at 78% 66%, rgba(255,208,118,.11), transparent 68%),
+    linear-gradient(135deg, #1b0e20 0%, #090814 55%, #160f24 100%);
+}
+#s-local-cons::before{background:none}
+#s-local-cons .ap-header{top:44px;left:106px;right:106px;z-index:4}
+#s-local-cons .kicker{color:var(--rose);margin-bottom:10px;font-size:24px}
+#s-local-cons h2{font-size:62px;line-height:1.12;color:#fff6fb;margin:0;white-space:nowrap}
+#s-local-cons .lp-head-pill{
+  background:rgba(255,148,203,.13);border-color:rgba(255,148,203,.5);color:#ffe0f0;
+}
+#s-local-cons .lp-card{
+  background:linear-gradient(162deg,rgba(36,20,44,.9),rgba(12,11,24,.96) 64%);
+  border-color:rgba(255,148,203,.32);
+  box-shadow:0 28px 66px rgba(0,0,0,.54),inset 0 0 40px rgba(255,148,203,.05);
+}
+#s-local-cons .lp-subtag{color:#d8b4c8}
+#s-local-cons .lp-claim strong.g{color:var(--jade)}
+#s-local-cons .lp-claim strong.v{color:var(--iris)}
+
+/* 34 ① PC 사양 한계: RAM 95% + 고속 회전 팬 */
+.lc-hw-sim{
+  width:86%;display:flex;flex-direction:column;gap:14px;margin-bottom:42px;
+}
+.lc-hw-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lc-ram-box{flex:1;display:flex;flex-direction:column;gap:8px}
+.lc-ram-lbl{display:flex;justify-content:space-between;font-size:18px;font-weight:780;color:#f3d4e5}
+.lc-ram-lbl b{font:880 24px var(--mono);color:#ff7b9c}
+.lc-ram-trk{height:18px;border-radius:10px;background:rgba(255,255,255,.09);overflow:hidden;border:1px solid rgba(255,123,156,.35)}
+.lc-ram-trk i{display:block;height:100%;width:95%;border-radius:9px;background:linear-gradient(90deg,#ffd076,#ff6b8b);transition:width .25s}
+.lc-fan-box{
+  width:92px;height:92px;border-radius:20px;flex:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:rgba(44,16,32,.85);border:1.5px solid rgba(255,123,156,.5);
+}
+.lc-fan{width:50px;height:50px;margin-bottom:0!important;transform:none!important;animation:lcSpin .65s linear infinite}
+@keyframes lcSpin{to{transform:rotate(360deg)}}
+#s-local-cons:not(.active) .lc-fan{animation-play-state:paused}
+.lc-fan-box small{font:800 15px var(--mono);color:#ff94cb}
+.lc-hw-warn{
+  padding:9px 14px;border-radius:13px;text-align:center;
+  background:rgba(255,107,139,.15);border:1px solid rgba(255,107,139,.48);
+  font:800 17px var(--mono);color:#ffd2de;
+}
+
+/* 34 ② 설치·배포 장벽: 수 GB 다운로드 + 링크 공유 X */
+.lc-inst-sim{
+  width:86%;display:flex;flex-direction:column;gap:14px;margin-bottom:42px;
+}
+.lc-dl-box{
+  padding:13px 16px;border-radius:16px;
+  background:rgba(16,15,30,.88);border:1.5px solid rgba(255,208,118,.4);
+}
+.lc-dl-top{display:flex;justify-content:space-between;font:750 17px var(--mono);color:#ffe7b8;margin-bottom:9px}
+.lc-dl-trk{height:11px;border-radius:6px;background:rgba(255,255,255,.09);overflow:hidden}
+.lc-dl-trk i{display:block;height:100%;width:62%;border-radius:6px;background:linear-gradient(90deg,#ffd076,#ff9f5a)}
+.lc-link-x{
+  padding:12px 16px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(42,16,30,.82);border:1.5px dashed rgba(255,148,203,.55);
+  font-size:18px;font-weight:800;color:#ffd8ec;
+}
+.lc-link-x code{font:700 16px var(--mono);color:#a8b8d6;text-decoration:line-through}
+
+/* 34 ③ 소형 vs 초대형 코어 Canvas */
+#lcScaleCv{width:100%;height:208px;display:block;margin-bottom:32px}

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="ai-anatomy.css?v=30d">
 <link rel="stylesheet" href="local-api.css?v=31b">
 <link rel="stylesheet" href="api-models.css?v=32b">
-<link rel="stylesheet" href="local-pros-cons.css?v=33b">
+<link rel="stylesheet" href="local-pros-cons.css?v=34a">
 </head>
 <body>
 <div id="stage">
@@ -2308,6 +2308,95 @@
   </aside>
 </section>
 
+<!-- 34 로컬 AI의 단점 3가지 (현실의 벽 · 33쪽과 대칭) -->
+<section class="slide" id="s-local-cons" data-title="로컬 AI의 단점 · 현실의 벽">
+  <header class="ap-header">
+    <div class="kicker">34　/　로컬 AI의 단점</div>
+    <h2>그럼 왜 다 로컬 AI를 안 쓸까요?</h2>
+    <div class="lp-head-pill">단점 3가지 · 현실의 벽</div>
+  </header>
+
+  <div class="lp-grid">
+    <!-- 단점 ① 내 PC 사양이 곧 한계 -->
+    <article class="lp-card" tabindex="0" style="--tone:#ff94cb">
+      <div class="lp-viz">
+        <div class="lc-hw-sim">
+          <div class="lc-hw-top">
+            <div class="lc-ram-box">
+              <div class="lc-ram-lbl"><span>16 GB RAM</span><b id="lcRamPct">95%</b></div>
+              <div class="lc-ram-trk"><i id="lcRamBar"></i></div>
+            </div>
+            <div class="lc-fan-box">
+              <svg class="lc-fan" viewBox="0 0 64 64" aria-hidden="true">
+                <g fill="#ff94cb">
+                  <path d="M32 32 C26 16, 38 8, 44 18 C46 22, 40 28, 32 32 Z"/>
+                  <path d="M32 32 C48 26, 56 38, 46 44 C42 46, 36 40, 32 32 Z"/>
+                  <path d="M32 32 C38 48, 26 56, 20 46 C18 42, 24 36, 32 32 Z"/>
+                  <path d="M32 32 C16 38, 8 26, 18 20 C22 18, 28 24, 32 32 Z"/>
+                </g>
+                <circle cx="32" cy="32" r="6" fill="#fff"/>
+              </svg>
+              <small id="lcTemp">86°C</small>
+            </div>
+          </div>
+          <div class="lc-hw-warn">⚠ 메모리 부족 · 응답 지연 / 실행 불가</div>
+        </div>
+        <span class="lp-viz-tag">내 PC 성능에 묶임</span>
+      </div>
+      <div class="lp-body">
+        <div class="lp-num-row"><span class="lp-num">01</span><span class="lp-subtag">하드웨어 장벽</span></div>
+        <h3>내 PC 사양이 곧 한계</h3>
+        <p>모델 파일이 메모리에 통째로 올라가야 해 <strong>보통 노트북에서는 느리거나 큰 모델이 아예 안 열립니다.</strong></p>
+      </div>
+    </article>
+
+    <!-- 단점 ② 설치와 배포가 어렵다 -->
+    <article class="lp-card" tabindex="0" style="--tone:#ffd076">
+      <div class="lp-viz">
+        <div class="lc-inst-sim">
+          <div class="lc-dl-box">
+            <div class="lc-dl-top"><span>gemma4-12b.gguf</span><b id="lcDlPct">4.8 / 7.1 GB</b></div>
+            <div class="lc-dl-trk"><i id="lcDlBar"></i></div>
+          </div>
+          <div class="lc-link-x">
+            <code>class-quiz.app</code>
+            <span>✕ 링크 공유 불가</span>
+          </div>
+        </div>
+        <span class="lp-viz-tag">직접 설치 · 배포 장벽</span>
+      </div>
+      <div class="lp-body">
+        <div class="lp-num-row"><span class="lp-num">02</span><span class="lp-subtag">공유의 어려움</span></div>
+        <h3>설치와 배포가 어렵다</h3>
+        <p>수 GB 파일과 실행 도구를 직접 깔아야 해 <strong>학생·동료에게 링크 하나로 나눠 주기 어렵습니다.</strong></p>
+      </div>
+    </article>
+
+    <!-- 단점 ③ 초대형 모델과 성능 격차 -->
+    <article class="lp-card" tabindex="0" style="--tone:#c7abff">
+      <div class="lp-viz">
+        <canvas id="lcScaleCv" width="460" height="208" aria-hidden="true"></canvas>
+        <span class="lp-viz-tag">소형 모델 vs 초대형 API</span>
+      </div>
+      <div class="lp-body">
+        <div class="lp-num-row"><span class="lp-num">03</span><span class="lp-subtag">품질 차이</span></div>
+        <h3>초대형 모델과 성능 격차</h3>
+        <p>일반 PC에 올리는 소형 모델은 <strong>최상급 클라우드 API보다 복잡한 추론과 정교함이 아쉽습니다.</strong></p>
+      </div>
+    </article>
+  </div>
+
+  <div class="lp-claim">그래서 <strong class="g">내 PC의 민감한 업무는 로컬 AI</strong>, <strong class="v">여럿이 쓰는 교실 웹앱은 API</strong>로 나누어 선택합니다.</div>
+  <div class="lp-hint">카드를 클릭하면 해당 단점을 강조해 설명할 수 있습니다</div>
+  <aside class="notes">
+    <b>핵심 전달:</b> 33쪽의 장점(보안·무료·오프라인)과 정확히 대칭되는 현실의 벽 3가지입니다.<br>
+    • <b>01 PC 사양 한계:</b> 8GB~16GB 일반 학교 노트북에서는 모델이 메모리를 꽉 채워 팬이 돌고 느려지거나 대형 모델은 실행 자체가 안 됩니다.<br>
+    • <b>02 설치·배포 장벽:</b> 혼자 쓸 땐 괜찮지만, 내가 바이브코딩으로 만든 수업 웹앱을 학생 30명에게 링크 하나로 배포하기는 어렵습니다.<br>
+    • <b>03 성능 격차:</b> 4~12GB 소형 모델과 수백 GB+ 클라우드 플래그십(Gemini 4·GPT-6·Claude 5.5) 사이에는 분명한 추론·정교함 차이가 있습니다.<br>
+    <b>결론 멘트:</b> “둘 중 하나가 무조건 좋은 게 아닙니다. 내 PC의 민감한 학생·업무 자료는 로컬 AI, 여럿이 함께 쓰는 교실 웹앱은 API — 이렇게 목적에 맞게 나눠 씁니다.”
+  </aside>
+</section>
+
 
 
 
@@ -2350,7 +2439,7 @@
 <script src="ai-anatomy.js?v=30d"></script>
 <script src="local-api.js?v=31b"></script>
 <script src="api-models.js?v=32b"></script>
-<script src="local-pros-cons.js?v=33a"></script>
+<script src="local-pros-cons.js?v=34a"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
