@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
 <link rel="stylesheet" href="style.css?v=27e">
 <link rel="stylesheet" href="api.css?v=29b">
-<link rel="stylesheet" href="ai-anatomy.css?v=30b">
+<link rel="stylesheet" href="ai-anatomy.css?v=30d">
 </head>
 <body>
 <div id="stage">
@@ -1840,230 +1840,89 @@
     저장한 퀴즈를 같은 계정의 다른 기기에서 열면 백엔드가 접근 권한을 확인하고 DB에서 가져옵니다. AI는 다시 호출하지 않습니다. 실제 기기·저장소·서비스에 접근하지 않는 모의 시연입니다.</aside>
 </section>
 
-<!-- 30 인공지능, 껍데기를 벗겨 보면 (AI의 실체 · 웹 구독 vs API vs 로컬) -->
+<!-- 30 인공지능, 껍데기를 벗겨 보면 (2중 구조: ① 채팅 껍데기 ↔ ② AI 모델 파일) -->
 <section class="slide" id="s-aicore" data-title="인공지능, 껍데기를 벗겨 보면">
   <header class="ap-header">
-    <div class="kicker">30　/　인공지능의 실체　<span>모의 시연 · 껍데기 · 엔진 · 두뇌 파일</span></div>
-    <h2>ChatGPT · Gemini, 진짜 인공지능은 어디 있을까요?</h2>
-    <div class="sx-controls"><button id="acReset" aria-label="처음으로">↺</button><button id="acRun">▶ 재생</button></div>
+    <div class="kicker">30　/　인공지능의 실체</div>
+    <h2>ChatGPT · Gemini, 진짜 AI는 어디 있을까요?</h2>
+    <div class="ac-steps" role="tablist" aria-label="단계 선택">
+      <button class="on">1 · 화면</button>
+      <button>2 · 2중 분리</button>
+      <button>3 · 파일 실체</button>
+    </div>
   </header>
+  <i class="f"></i><i class="f"></i>
 
-  <div class="ac-stage">
-    <svg class="ac-grid-bg" viewBox="0 0 1920 704" aria-hidden="true">
-      <defs>
-        <pattern id="acGrid" width="80" height="40" patternUnits="userSpaceOnUse">
-          <path d="M0 20L40 0 80 20 40 40Z" fill="none" stroke="#6d98e8" stroke-opacity=".13"/>
-          <circle cx="40" cy="20" r="1.5" fill="#9cc6ff" opacity=".32"/>
-        </pattern>
-      </defs>
-      <rect width="1920" height="704" fill="url(#acGrid)"/>
-    </svg>
+  <div class="ac-stage" id="acStage">
+    <canvas id="acBgCv" width="1920" height="696" aria-hidden="true"></canvas>
 
-    <canvas id="acCanvas" width="1920" height="704" aria-hidden="true"></canvas>
-
-    <div class="ac-arena">
-      <div class="ac-merged-tag">우리가 매일 보는 완성품 AI 서비스 (ChatGPT · Gemini)</div>
-
-      <!-- 장면 5: 물리적 경계 영역 (내 컴퓨터 vs AI 회사 데이터센터) -->
-      <div class="ac-zones">
-        <div class="ac-zone ac-zone-local" id="acZoneLocal">
-          <div class="ac-zone-head">
-            <div class="ac-zone-title">💻 내 컴퓨터 · 내 앱</div>
-            <span class="ac-zone-badge">LOCAL</span>
-          </div>
-          <div class="ac-zone-foot" id="acZoneLocalFoot">
-            <span>내 쪽 역할</span><strong class="c">앱 화면만 제작</strong>
-          </div>
-        </div>
-
-        <div class="ac-net-gate" id="acNetGate">
-          <div class="ac-net-line"></div>
-          <div class="ac-net-pill" id="acNetPill">API 연결<br>인터넷 ⇄</div>
-          <div class="ac-net-line"></div>
-        </div>
-
-        <div class="ac-zone ac-zone-cloud" id="acZoneCloud">
-          <div class="ac-zone-head">
-            <div class="ac-zone-title">🏢 AI 회사 데이터센터</div>
-            <span class="ac-zone-badge">CLOUD GPU</span>
-          </div>
-          <div class="ac-zone-foot" id="acZoneCloudFoot">
-            <span>과금 방식</span><strong class="v">쓴 만큼 별도 과금</strong>
-          </div>
-          <div class="ac-cloud-idle">
-            <b>🔌 외부 서버 연결 없음</b>
-            <span>인터넷을 끊어도 내 컴퓨터 안에서만<br>안전하게 작동합니다</span>
-          </div>
-        </div>
+    <!-- ① 채팅 화면 (얇은 유리 껍데기) -->
+    <div id="acShell">
+      <div class="ac-tag-top"><i>1</i>채팅 화면 (껍데기)</div>
+      <div class="ac-win-bar">
+        <div class="ac-dots"><span></span><span></span><span></span></div>
+        <span>ChatGPT · Gemini 채팅창</span>
       </div>
-
-      <!-- 웹 구독 모드일 때 왼쪽 내 컴퓨터에 표시되는 브라우저 카드 -->
-      <div class="ac-user-browser">
-        <div class="ac-ub-bar"><i></i><span>https://chatgpt.com · gemini.google.com</span></div>
-        <div class="ac-ub-title">웹 브라우저로 직접 접속</div>
-        <div class="ac-ub-desc">사람이 직접 사이트에 로그인해 채팅창을 씁니다. ①②③ 세 층이 모두 회사 안에 묶여 있어 내가 만든 앱에 붙일 수 없습니다.</div>
-        <span class="ac-ub-tag">월 구독 ≠ 내 앱 API 연결</span>
+      <div class="ac-msg u">고래가 물고기와 다른 점을 초5 눈높이로 알려 줘!</div>
+      <div class="ac-msg a">
+        <b>✦ AI 답변</b>
+        <span id="acTyped"></span><span class="ac-caret"></span>
       </div>
-
-      <!-- 레이어 ①: 껍데기 (UI) -->
-      <div class="ac-layer" id="acLayerUI" role="button" tabindex="0" aria-label="1층 껍데기 UI 살펴보기">
-        <div class="ac-layer-head">
-          <div class="ac-layer-num"><i>1</i><span id="acUiTitle">채팅 껍데기 (UI)</span></div>
-          <span class="ac-layer-en">INTERFACE</span>
-        </div>
-        <div class="ac-layer-body">
-          <!-- 기본 채팅창 껍데기 -->
-          <div class="ac-shell-view" id="acChatView">
-            <div class="ac-chat-top">
-              <div class="ac-chat-dots"><span></span><span></span><span></span></div>
-              <span>AI 채팅 화면</span>
-            </div>
-            <div class="ac-bubble user">고래가 물고기와 다른 점을 초5 눈높이로 알려 줘!</div>
-            <div class="ac-bubble ai">
-              <b>✦ AI 답변</b>
-              <span id="acChatTyped"></span><span class="ac-caret"></span>
-            </div>
-            <div class="ac-chat-input">
-              <span>무엇이든 물어보세요…</span>
-              <span class="ac-chat-send">↑</span>
-            </div>
-          </div>
-
-          <!-- 교체된 내가 만든 앱 껍데기 -->
-          <div class="ac-shell-view" id="acMyAppView" hidden>
-            <div class="ac-my-header">🌊 우리 반 고래 퀴즈 앱 <span>내 앱</span></div>
-            <div class="ac-my-whale">
-              <svg viewBox="0 0 360 140" aria-hidden="true">
-                <defs>
-                  <linearGradient id="acSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#174473"/><stop offset="65%" stop-color="#2977a8"/><stop offset="100%" stop-color="#5ec6df"/></linearGradient>
-                  <linearGradient id="acSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1c6da6"/><stop offset="100%" stop-color="#0b284d"/></linearGradient>
-                </defs>
-                <rect width="360" height="92" fill="url(#acSky)"/>
-                <circle cx="294" cy="34" r="18" fill="#ffe18c" opacity=".92"/>
-                <path d="M0 84 Q45 74 90 84 T180 84 T270 84 T360 84 V140 H0 Z" fill="url(#acSea)"/>
-                <path d="M98 92 C112 36, 174 22, 224 44 C244 53, 256 68, 260 86 C236 82, 214 76, 184 82 C164 86, 148 96, 134 98 Z" fill="#1e3a63" stroke="#9be6ff" stroke-width="2.5"/>
-                <path d="M126 91 C146 68, 192 62, 232 76 C210 86, 174 88, 140 96 Z" fill="#bfefff"/>
-                <path d="M254 78 C272 64, 288 60, 294 68 C282 76, 276 82, 290 92 C276 94, 262 88, 254 82 Z" fill="#234473" stroke="#9be6ff" stroke-width="2"/>
-                <circle cx="152" cy="57" r="3.5" fill="#08162c"/>
-                <path d="M174 28 C170 16, 160 12, 152 16 M176 28 C180 14, 192 10, 200 15" fill="none" stroke="#d9f8ff" stroke-width="3" stroke-linecap="round"/>
-                <path d="M74 102 Q114 94 154 102 M204 108 Q248 100 294 108" fill="none" stroke="#8de6ff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-              </svg>
-            </div>
-            <div class="ac-my-tags">
-              <span>초등 5학년</span><span>보통 난이도</span><span>3문항</span>
-            </div>
-            <div class="ac-my-btn">✦ 사진으로 퀴즈 만들기</div>
-            <div class="ac-my-result"><b>✓ 생성 완료</b> · Q1. 고래는 무엇으로 숨 쉴까요?</div>
-          </div>
-        </div>
-        <div class="ac-layer-foot" id="acUiFoot"><strong>우리가 보는 대화창</strong> · 스스로 생각 ✕</div>
+      <div class="ac-input">
+        <span>무엇이든 물어보세요…</span>
+        <span class="ac-send">↑</span>
       </div>
-
-      <!-- 레이어 ②: 실행 엔진 (Engine) -->
-      <div class="ac-layer" id="acLayerEng" role="button" tabindex="0" aria-label="2층 실행 엔진 살펴보기">
-        <div class="ac-layer-head">
-          <div class="ac-layer-num"><i>2</i><span>실행 엔진</span></div>
-          <span class="ac-layer-en">ENGINE</span>
-        </div>
-        <div class="ac-layer-body">
-          <div class="ac-eng-pipe">
-            <div class="ac-eng-box">
-              <div class="ac-eng-label"><span>INPUT → NUMBERS</span><span>입력 변환</span></div>
-              <div class="ac-eng-tokens"><span>고래</span><span>초5</span><span>퀴즈</span><span>→ [142, 881]</span></div>
-            </div>
-            <div class="ac-eng-core">
-              <svg class="ac-eng-gear" viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="36" fill="none" stroke="#ffd076" stroke-width="4" stroke-dasharray="12 8" opacity=".85"/>
-                <circle cx="50" cy="50" r="24" fill="none" stroke="#ff9f5a" stroke-width="5" stroke-dasharray="8 6"/>
-                <circle cx="50" cy="50" r="10" fill="#ffd076"/>
-              </svg>
-              <b>GPU · 메모리 연산</b>
-              <small id="acEngStatus">서버 GPU 추론 엔진</small>
-            </div>
-            <div class="ac-eng-box">
-              <div class="ac-eng-label"><span>OUTPUT</span><span id="acEngOut">고래 → 는 → 폐로</span></div>
-              <div class="ac-eng-meter"><i id="acEngLoad"></i></div>
-            </div>
-          </div>
-        </div>
-        <div class="ac-layer-foot"><strong>두뇌를 읽고 답을 뽑는</strong> 실행 엔진</div>
-      </div>
-
-      <!-- 레이어 ③: AI 모델 (두뇌 파일) -->
-      <div class="ac-layer" id="acLayerMod" role="button" tabindex="0" aria-label="3층 AI 모델 두뇌 파일 살펴보기">
-        <div class="ac-layer-head">
-          <div class="ac-layer-num"><i>3</i><span>AI 모델 (두뇌)</span></div>
-          <span class="ac-layer-en">MODEL</span>
-        </div>
-        <div class="ac-layer-body">
-          <div class="ac-mod-file">
-            <b id="acModFileName">frontier-ai.weights</b>
-            <span id="acModFileSize">400+ GB</span>
-          </div>
-          <div class="ac-mod-visual">
-            <canvas id="acCoreCv" width="320" height="240" aria-hidden="true"></canvas>
-            <div class="ac-mod-weights" id="acModWeights">0.42  -0.18  0.91  -0.63<br>0.77   0.05 -0.84   0.31</div>
-          </div>
-          <div class="ac-mod-size">
-            <div id="acModSmall">소형 (노트북)<b>3~8 GB</b></div>
-            <div id="acModLarge" class="hi-iris">초대형 (서버실)<b>수백 GB+</b></div>
-          </div>
-        </div>
-        <div class="ac-layer-foot"><strong>진짜 AI의 실체</strong> · 거대한 숫자 파일</div>
-      </div>
+      <div class="ac-tag-bot">질문을 입력하고 답을 보여 주는 <strong class="c">겉면</strong></div>
     </div>
 
-    <!-- 우측 패널: 현재 초점 + 직접 조작 + 헷갈리는 3가지 사용 방식 -->
-    <aside class="ac-side">
-      <div class="ac-focus" id="acFocus">
-        <div class="ac-focus-kicker" id="acFocusKicker">STEP 01 · 완성품 서비스</div>
-        <h3 id="acFocusTitle">겉으로 보이는 건 채팅 앱</h3>
-        <p id="acFocusDesc">우리가 매일 쓰는 ChatGPT·Gemini는 <strong>완성된 웹사이트</strong>입니다. 껍데기를 벗겨 안쪽 구조를 열어 볼까요?</p>
+    <!-- ② AI 모델 (거대한 두뇌 파일) -->
+    <div id="acModel">
+      <div class="ac-tag-top"><i>2</i>AI 모델 (두뇌 파일)</div>
+      <div class="ac-file-chip">
+        <b>📄 ai-model.weights</b>
+        <span>수 GB ~ 수백 GB</span>
+      </div>
+      <canvas id="acOrbCv" width="560" height="480" aria-hidden="true"></canvas>
+      <div class="ac-matrix">
+        <pre id="acMatrixNums" style="margin:0;font:inherit"></pre>
+        <small>수십억 개의 숫자가 저장된 거대한 파일 덩어리</small>
+      </div>
+      <div class="ac-tag-bot">실제로 답을 만들어 내는 <strong class="v">진짜 인공지능</strong></div>
+    </div>
+
+    <!-- 단계 3: 거대한 파일의 크기 감각 비교 -->
+    <div id="acScale">
+      <div class="ac-sc-head">얼마나 큰 파일일까요? <span>FILE SIZE</span></div>
+
+      <div class="ac-sc-item">
+        <div class="ac-sc-top"><b>📄 한글 문서 1장</b><em style="--tone:#9fb4d6">1 MB</em></div>
+        <div class="ac-sc-sub">평소 우리가 다루는 일반 문서 크기</div>
+        <div class="ac-sc-bar"><i style="width:4%;--tone:#9fb4d6"></i></div>
       </div>
 
-      <div class="ac-quick">
-        <button id="acBtnSplit">◫ 3층으로 분해하기</button>
-        <button id="acBtnSwap">⇄ 내 퀴즈 앱으로 교체</button>
+      <div class="ac-sc-item small-ai">
+        <div class="ac-sc-top"><b>💻 소형 AI 모델 (내 노트북용)</b><em style="--tone:var(--jade)">약 4 GB</em></div>
+        <div class="ac-sc-sub">고화질 영화 1편 크기 · 내 컴퓨터에 직접 저장 가능</div>
+        <div class="ac-sc-bar"><i style="width:32%;--tone:var(--jade)"></i></div>
       </div>
 
-      <div class="ac-modes-wrap">
-        <div class="ac-modes-title">같은 두뇌, 헷갈리는 3가지 사용 방식 <span>눌러서 비교</span></div>
-
-        <button class="ac-mode-card" data-mode="sub" style="--m:var(--rose)">
-          <div class="ac-mode-ico">🍽️</div>
-          <div class="ac-mode-txt">
-            <div class="ac-mode-top"><b>① 웹 구독</b><em>식당 가서 사 먹기</em></div>
-            <p>ChatGPT·Gemini 사이트에서 내가 직접 채팅 (내 앱 연결 ✕)</p>
-          </div>
-        </button>
-
-        <button class="ac-mode-card" data-mode="api" style="--m:var(--iris)">
-          <div class="ac-mode-ico">🛵</div>
-          <div class="ac-mode-txt">
-            <div class="ac-mode-top"><b>② AI API</b><em>거대 주방서 배달받기</em></div>
-            <p>내 앱에 회사 서버의 초대형 두뇌를 연결 (쓴 만큼 별도 과금)</p>
-          </div>
-        </button>
-
-        <button class="ac-mode-card" data-mode="local" style="--m:var(--jade)">
-          <div class="ac-mode-ico">👨‍🍳</div>
-          <div class="ac-mode-txt">
-            <div class="ac-mode-top"><b>③ 로컬 AI</b><em>내 주방에 요리사 들이기</em></div>
-            <p>내 컴퓨터에 두뇌 파일(3~8GB)을 직접 설치 (오프라인 · 0원)</p>
-          </div>
-        </button>
+      <div class="ac-sc-item big-ai">
+        <div class="ac-sc-top"><b>🏢 초대형 AI 모델 (회사 서버용)</b><em style="--tone:var(--iris)">수백 GB+</em></div>
+        <div class="ac-sc-sub">일반 PC에 안 들어가는 크기 · 대형 GPU 서버실에 보관</div>
+        <div class="ac-sc-bar"><i style="width:100%;--tone:linear-gradient(90deg,#8b5cf6,#c7abff,#76e6ff)"></i></div>
       </div>
-    </aside>
+
+      <div class="ac-sc-note">마법이 아니라 컴퓨터에 저장되는 ‘파일’입니다</div>
+    </div>
   </div>
 
-  <div class="sx-caption"></div>
-  <nav class="sx-rail" aria-label="시연 장면 선택"></nav>
+  <div class="ac-claim" id="acClaim"></div>
+  <div class="ac-hint" id="acHint"></div>
   <aside class="notes">
-    <b>핵심 메시지:</b> 머신러닝·딥러닝 이론보다 중요한 것은 “바이브코딩할 때 만나는 AI의 실체가 무엇인가”입니다.<br>
-    1) <b>3층 분해:</b> 평소 쓰는 ChatGPT·Gemini는 [①채팅 껍데기(UI) + ②실행 엔진 + ③거대한 두뇌 파일(모델)]이 합쳐진 완성품입니다.<br>
-    2) <b>두뇌 파일의 실체:</b> AI는 마법이 아니라 수 GB(노트북용 소형)에서 수백 GB+(데이터센터용 초대형)에 달하는 거대한 숫자 덩어리 파일입니다.<br>
-    3) <b>바이브코딩의 의미:</b> ①번 껍데기만 내가 만든 ‘고래 퀴즈 앱’으로 갈아 끼우고 ②③을 연결하는 일입니다.<br>
-    4) <b>3가지 방식 비교(직접 클릭 시연):</b> 우측의 [웹 구독 / AI API / 로컬 AI] 카드를 누르면 세 층이 실제로 내 컴퓨터와 AI 회사 서버실 사이를 이동합니다. “왜 ChatGPT 월 구독을 내도 내 앱에 못 붙이는가?”, “API와 로컬 AI의 근본 차이는 무엇인가?”를 한눈에 정리할 수 있습니다.
+    <b>이 페이지의 단 하나의 메시지:</b> 우리가 쓰는 ChatGPT·Gemini는 ‘채팅 껍데기’일 뿐, 진짜 인공지능의 실체는 그 뒤에 있는 ‘거대한 파일(AI 모델)’입니다.<br>
+    1) <b>입장:</b> 익숙한 채팅창 하나만 보입니다. “선생님들, 우리는 보통 이 채팅창을 AI라고 부릅니다.”<br>
+    2) <b>→ 1회 (2중 분리):</b> 채팅창이 얇은 유리 껍데기로 벗겨지고, 뒤에 거대한 AI 모델이 드러납니다. “채팅창은 질문을 넣고 답을 보여 주는 겉면일 뿐, 실제로 답을 만드는 건 뒤에 있는 AI 모델입니다.”<br>
+    3) <b>→ 2회 (파일 실체):</b> AI 모델이 마법이 아니라 4GB(소형)~수백 GB+(초대형) 크기의 ‘거대한 숫자 파일’임을 보여 줍니다. “그럼 이 거대한 파일을 내 컴퓨터에 두고 쓸 것인가(로컬), 회사 서버에서 빌려 쓸 것인가(API) — 다음 쪽에서 바로 보겠습니다.”
   </aside>
 </section>
 
@@ -2106,7 +1965,7 @@
 <script src="sx.js?v=27e"></script>
 <script src="api.js?v=29a"></script>
 <script src="ai-demo.js?v=29b"></script>
-<script src="ai-anatomy.js?v=30b"></script>
+<script src="ai-anatomy.js?v=30d"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
