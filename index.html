@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="style.css?v=27e">
 <link rel="stylesheet" href="api.css?v=29b">
 <link rel="stylesheet" href="ai-anatomy.css?v=30d">
+<link rel="stylesheet" href="local-api.css?v=31b">
 </head>
 <body>
 <div id="stage">
@@ -1926,6 +1927,190 @@
   </aside>
 </section>
 
+<!-- 31 로컬 AI vs API AI (두뇌 파일이 놓인 위치 차이) -->
+<section class="slide" id="s-local-api" data-title="로컬 AI vs API AI · 두뇌의 위치">
+  <header class="ap-header">
+    <div class="kicker">31　/　로컬 AI vs API AI</div>
+    <h2>① 로컬 AI — 내 컴퓨터 안에 두뇌를 둘 때</h2>
+    <div class="la-steps" role="tablist" aria-label="단계 선택">
+      <button class="on">1 · 로컬 AI</button>
+      <button>2 · API AI</button>
+      <button>3 · 한눈에 비교</button>
+    </div>
+  </header>
+  <i class="f"></i><i class="f"></i>
+
+  <div class="la-stage" id="laStage">
+    <canvas id="laBgCv" width="1920" height="696" aria-hidden="true"></canvas>
+
+    <!-- STEP 0: 로컬 AI (내 컴퓨터 안에서만 작동) -->
+    <div class="la-view" id="laView0">
+      <div class="la-box" id="laLocalPC">
+        <div class="la-box-head">
+          <div class="la-box-title">💻 내 컴퓨터 (노트북 · PC)</div>
+          <span class="la-pill">LOCAL · 내 책상 위</span>
+        </div>
+
+        <div class="la-pc-inner">
+          <div class="la-prompt-card">
+            <small>내 컴퓨터 안에서 직접 실행</small>
+            <div class="la-prompt-q">“우리 반 고래 퀴즈 3문제 만들어 줘”</div>
+            <div class="la-prompt-a">✓ 내 노트북이 직접 계산해 답변 생성 완료</div>
+            <div class="la-gauges">
+              <div class="la-g-row">
+                <div class="la-g-lbl"><span>내 PC 메모리 (RAM)</span><b id="laRamVal">82%</b></div>
+                <div class="la-g-trk"><i id="laRamBar" style="width:82%;background:linear-gradient(90deg,#ffd076,#ff8c5a)"></i></div>
+              </div>
+              <div class="la-g-row">
+                <div class="la-g-lbl"><span>내 PC 연산 (GPU)</span><b id="laGpuVal">88%</b></div>
+                <div class="la-g-trk"><i id="laGpuBar" style="width:88%;background:linear-gradient(90deg,#ff94cb,#ffd076)"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="la-model-slot">
+            <div class="la-file-tag"><b>📄 gemma-4b.gguf</b><span>약 4 GB</span></div>
+            <canvas class="la-orb-cv" id="laLocalOrb" width="320" height="260" aria-hidden="true"></canvas>
+            <div class="la-slot-foot">내 컴퓨터에 직접 저장한 소형 두뇌</div>
+          </div>
+        </div>
+
+        <div class="la-badges">
+          <span>오프라인 작동 ✓</span>
+          <span>외부 전송 0 B</span>
+          <span>API 사용료 ₩0</span>
+        </div>
+      </div>
+
+      <div id="laOfflineCard">
+        <div class="la-off-ico">🔒</div>
+        <h3>외부 인터넷 연결 안 함</h3>
+        <p>질문도 답변도 <strong>내 컴퓨터 테두리 안에서만</strong> 움직입니다.<br>학생 자료가 밖으로 나가지 않습니다.</p>
+        <div class="la-off-pill">OFFLINE · DATA STAY LOCAL</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: API AI (외부 AI 회사 서버에서 빌려 쓰기) -->
+    <div class="la-view" id="laView1">
+      <div class="la-box pc-light" id="laApiPC">
+        <div class="la-box-head">
+          <div class="la-box-title">💻 내 컴퓨터 · 내 앱</div>
+          <span class="la-pill">가벼움</span>
+        </div>
+        <div class="la-prompt-card" style="margin:14px 0">
+          <small>모델 파일 설치 없음</small>
+          <div class="la-prompt-q">“우리 반 고래 퀴즈 3문제 만들어 줘”</div>
+          <div class="la-gauges">
+            <div class="la-g-row">
+              <div class="la-g-lbl"><span>내 PC 메모리 (RAM)</span><b class="cool">5%</b></div>
+              <div class="la-g-trk"><i style="width:8%;background:var(--jade)"></i></div>
+            </div>
+            <div class="la-g-row">
+              <div class="la-g-lbl"><span>내 PC 연산 (GPU)</span><b class="cool">3%</b></div>
+              <div class="la-g-trk"><i style="width:5%;background:var(--aqua)"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="la-badges">
+          <span style="background:rgba(118,230,255,.12);border-color:rgba(118,230,255,.4);color:#dff8ff">구형 PC · 스마트폰도 OK</span>
+        </div>
+      </div>
+
+      <div id="laApiGate">
+        <div class="la-gate-pill">🌐 인터넷 · API 연결</div>
+        <div class="la-gate-sub">인터넷 필수 · 쓴 만큼 과금 · 외부 전송</div>
+      </div>
+
+      <div class="la-box cloud" id="laApiCloud">
+        <div class="la-box-head">
+          <div class="la-box-title">🏢 AI 회사 데이터센터</div>
+          <span class="la-pill">CLOUD GPU</span>
+        </div>
+        <div class="la-cloud-inner">
+          <div class="la-model-slot la-big">
+            <div class="la-file-tag"><b>📄 frontier-ai.weights</b><span>수백 GB+</span></div>
+            <canvas class="la-orb-cv" id="laCloudOrb" width="420" height="320" aria-hidden="true"></canvas>
+            <div class="la-slot-foot">수천억 원대 서버실의 초대형 두뇌</div>
+          </div>
+          <div class="la-racks">
+            <div class="la-rack">
+              <div class="la-rack-top"><span>GPU CLUSTER #1</span><div class="la-rack-leds"><i></i><i></i><i></i></div></div>
+              <div class="la-rack-bar"><i style="width:86%"></i></div>
+            </div>
+            <div class="la-rack">
+              <div class="la-rack-top"><span>GPU CLUSTER #2</span><div class="la-rack-leds"><i></i><i></i><i></i></div></div>
+              <div class="la-rack-bar"><i style="width:74%"></i></div>
+            </div>
+            <div class="la-rack">
+              <div class="la-rack-top"><span>GPU CLUSTER #3</span><div class="la-rack-leds"><i></i><i></i><i></i></div></div>
+              <div class="la-rack-bar"><i style="width:92%"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="la-badges">
+          <span>최상급 대형 모델</span>
+          <span>링크 하나로 누구나 사용</span>
+          <span class="warn">쓴 만큼 과금 · 외부 전송</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: 한눈에 비교 (좌우 동시 요약 + 4줄 대조표) -->
+    <div class="la-view" id="laView2">
+      <div class="la-cmp-top">
+        <div class="la-mini">
+          <div class="la-mini-head"><b>💻 로컬 AI (Local)</b><span>두뇌 = 내 컴퓨터 안</span></div>
+          <div class="la-mini-diag">
+            <div class="la-mini-node"><strong>내 앱 · 질문</strong><small>내 PC 안에서 바로</small></div>
+            <div class="la-mini-mid">⇄ 내부 계산 ⇄</div>
+            <div class="la-mini-node jade"><strong>소형 모델 (4 GB)</strong><small>외부 차단 🔒</small></div>
+          </div>
+        </div>
+        <div class="la-mini api">
+          <div class="la-mini-head"><b>🏢 API AI (Cloud)</b><span>두뇌 = AI 회사 서버실</span></div>
+          <div class="la-mini-diag">
+            <div class="la-mini-node"><strong>내 앱 (가벼움)</strong><small>설치 불필요</small></div>
+            <div class="la-mini-mid">⇄ 인터넷 API ⇄</div>
+            <div class="la-mini-node iris"><strong>초대형 모델 (수백 GB+)</strong><small>대형 GPU 서버</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="la-table">
+        <div class="la-row">
+          <div class="la-cell-l">소형 4 GB <span>(내 PC 사양 한계)</span></div>
+          <div class="la-cell-c">두뇌 크기</div>
+          <div class="la-cell-r">초대형 수백 GB+ <span>(최상급 성능)</span></div>
+        </div>
+        <div class="la-row">
+          <div class="la-cell-l">내 컴퓨터 안에서만 <span>(유출 0)</span></div>
+          <div class="la-cell-c">데이터 이동</div>
+          <div class="la-cell-r">외부 서버로 전송 <span>(개인정보 주의)</span></div>
+        </div>
+        <div class="la-row">
+          <div class="la-cell-l">오프라인 가능 · ₩0 <span>(내 PC 투자)</span></div>
+          <div class="la-cell-c">인터넷 · 비용</div>
+          <div class="la-cell-r">인터넷 필수 · 쓴 만큼 과금</div>
+        </div>
+        <div class="la-row">
+          <div class="la-cell-l">사용자마다 설치 필요 <span>(배포 어려움)</span></div>
+          <div class="la-cell-c">웹앱 배포</div>
+          <div class="la-cell-r">링크 하나로 누구나 바로 사용</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="la-claim" id="laClaim"></div>
+  <div class="la-hint" id="laHint"></div>
+  <aside class="notes">
+    <b>핵심 연결:</b> 26쪽에서 “데이터를 어디에 저장할까?(로컬스토리지 vs DB)”를 배웠다면, 31쪽은 “AI 두뇌 파일을 어디에 두고 돌릴까?(로컬 AI vs API AI)”입니다.<br>
+    1) <b>로컬 AI:</b> 내 컴퓨터에 4GB 소형 모델을 내려받아 돌립니다. 인터넷 없이 무료로, 학생 자료가 밖으로 나가지 않는 게 큰 장점이지만 내 PC RAM/GPU가 꽉 차고 작은 모델만 돌릴 수 있습니다.<br>
+    2) <b>API AI:</b> 내 컴퓨터는 가볍고, 질문만 인터넷(API)으로 보내 회사 서버실의 초대형 두뇌(수백 GB+)가 만든 답을 받아옵니다. 대신 인터넷이 필요하고, 쓴 만큼 과금되며, 보낸 데이터가 외부 서버로 나갑니다.<br>
+    3) <b>한눈에 비교:</b> “로컬은 내 PC 안의 작은 두뇌, API는 서버실의 초대형 두뇌” — 그래서 여럿이 함께 쓰는 교실 웹앱은 대부분 API를 쓰되, 비용과 개인정보를 반드시 챙겨야 합니다.
+  </aside>
+</section>
+
 
 
 
@@ -1966,6 +2151,7 @@
 <script src="api.js?v=29a"></script>
 <script src="ai-demo.js?v=29b"></script>
 <script src="ai-anatomy.js?v=30d"></script>
+<script src="local-api.js?v=31b"></script>
 <script src="deck.js"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
