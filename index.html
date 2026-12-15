@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=27g">
+<link rel="stylesheet" href="style.css?v=27i">
 <link rel="stylesheet" href="api.css?v=29b">
 <link rel="stylesheet" href="ai-anatomy.css?v=30d">
 <link rel="stylesheet" href="local-api.css?v=31b">
@@ -2735,6 +2735,7 @@
 
 </div>
 <div id="hud"><div id="bar"></div></div>
+<button id="deckFsBtn" type="button" title="전체화면으로 보기 (F)">⛶ 전체화면</button>
 <div id="num"></div>
 <div id="help">← → 이동 · F 전체화면 · N 노트 · O 전체보기</div>
 <div id="notes"></div>
@@ -2769,7 +2770,7 @@
 <script src="local-pros-cons.js?v=34a"></script>
 <script src="local-xray.js?v=35a"></script>
 <script src="safety-slides.js?v=36b"></script>
-<script src="deck.js"></script>
+<script src="deck.js?v=fs3"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
   const ok = !!document.createElement('canvas').getContext('webgl2') && !new URLSearchParams(location.search).has('2d');
