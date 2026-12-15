@@ -196,6 +196,8 @@
     $('pmCap').textContent = b.dataset.cap; $('pmModal').classList.add('show');
   }
   function closeV() { $('pmMv').innerHTML = ''; $('pmModal').classList.remove('show'); }
+  function openQr() { $('pmQrModal').classList.add('show'); }
+  function closeQr() { $('pmQrModal').classList.remove('show'); }
 
   let wired = false;
   window.HOOKS = window.HOOKS || {};
@@ -209,10 +211,21 @@
         document.querySelectorAll('#s-pm .pm-demo').forEach(b => b.onclick = () => openV(b));
         $('pmClose').onclick = closeV;
         $('pmModal').onclick = e => { if (e.target.id === 'pmModal') closeV(); };
-        addEventListener('keydown', e => { if (e.key === 'Escape' && $('pmModal').classList.contains('show')) closeV(); }, true);
+        if ($('pmQrOpen')) $('pmQrOpen').onclick = e => { e.stopPropagation(); openQr(); };
+        if ($('pmQrClose')) $('pmQrClose').onclick = closeQr;
+        if ($('pmQrModal')) $('pmQrModal').onclick = e => { if (e.target.id === 'pmQrModal') closeQr(); };
+        if ($('pmQrCopy')) $('pmQrCopy').onclick = async () => {
+          try { await navigator.clipboard.writeText('https://pickle.com/i/97CZBMSTCZKC'); } catch {}
+          $('pmQrCopy').textContent = '✓ 복사됨';
+          setTimeout(() => { if ($('pmQrCopy')) $('pmQrCopy').textContent = '링크 복사'; }, 1800);
+        };
+        addEventListener('keydown', e => {
+          if (e.key === 'Escape' && $('pmModal').classList.contains('show')) { e.stopPropagation(); closeV(); }
+          else if (e.key === 'Escape' && $('pmQrModal')?.classList.contains('show')) { e.stopPropagation(); closeQr(); }
+        }, true);
       }
       reset();
     },
-    leave() { closeV(); reset(); },
+    leave() { closeV(); closeQr(); reset(); },
   };
 })();

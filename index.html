@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=27e">
+<link rel="stylesheet" href="style.css?v=27f">
 <link rel="stylesheet" href="api.css?v=29b">
 <link rel="stylesheet" href="ai-anatomy.css?v=30d">
 <link rel="stylesheet" href="local-api.css?v=31b">
@@ -314,7 +314,10 @@
         <img src="assets/logos/pickle-icon.png" alt="Pickle 앱 아이콘">
         <div class="pm-nm">Pickle <span>피클</span></div>
         <div class="pm-one">한국인이 만든 개인 AI 비서<br><b>출시 2달 만에 70만 명</b></div>
-        <button class="pm-demo" data-v="INzmDe0wrGM" data-cap="한국을 뒤집어 놓은 AI 비서의 정체 · 크랩 KLAB">▶ 데모 보기</button>
+        <div class="pm-actions">
+          <button class="pm-demo" data-v="INzmDe0wrGM" data-cap="한국을 뒤집어 놓은 AI 비서의 정체 · 크랩 KLAB">▶ 데모</button>
+          <button class="pm-qr-btn" id="pmQrOpen">QR 초대코드</button>
+        </div>
       </div>
       <div class="pm-card" data-app="muse">
         <img src="assets/logos/muse-icon.png" alt="Muse 앱 아이콘">
@@ -339,6 +342,33 @@
   </div>
   <div class="pm-src">출처: 연합뉴스(2026.11.13) · Korea Herald(2026.12.3) · 헤럴드경제(모바일인덱스) · pickle.com · about.fb.com(2026.9.8) · Axios · 아이콘 © Pickle · © Meta · 영상 © 크랩 KLAB · © Meta</div>
   <div class="pm-modal" id="pmModal"><div class="pm-mbox"><div class="pm-mv" id="pmMv"></div><div class="pm-mcap"><span id="pmCap"></span><button id="pmClose">닫기 ✕</button></div></div></div>
+  <div class="pm-modal" id="pmQrModal" role="dialog" aria-modal="true" aria-label="피클 초대코드 QR">
+    <div class="pm-qbox">
+      <div class="pm-qleft">
+        <div class="pm-qframe">
+          <img src="assets/logos/pickle-invite-qr.svg" alt="피클 초대 QR 코드 (https://pickle.com/i/97CZBMSTCZKC)">
+        </div>
+        <div class="pm-qscan">📱 휴대폰 카메라로 스캔해 바로 가입하세요</div>
+      </div>
+      <div class="pm-qright">
+        <div class="pm-qbrand">
+          <img src="assets/logos/pickle-icon.png" alt="Pickle 앱 아이콘">
+          <div><b>Pickle 피클</b><span>AI 에이전트 초대장</span></div>
+        </div>
+        <h3>나만의 AI 에이전트,<br><span>피클에 초대해요.</span></h3>
+        <p>피클에 가입하면 서로의 피클끼리<br>이야기할 수 있어요.</p>
+        <div class="pm-qcode">
+          <small>초대 코드 · INVITE CODE</small>
+          <b>97CZBMSTCZKC</b>
+        </div>
+        <div class="pm-qlink">
+          <a href="https://pickle.com/i/97CZBMSTCZKC" target="_blank" rel="noopener">https://pickle.com/i/97CZBMSTCZKC</a>
+          <button id="pmQrCopy">링크 복사</button>
+        </div>
+        <button class="pm-qclose" id="pmQrClose">닫기 ✕</button>
+      </div>
+    </div>
+  </div>
   <aside class="notes">
     <b>핵심:</b> 피클·뮤즈는 폰에 설치하는 앱이지만 실제 일은 클라우드(AI의 컴퓨터·브라우저)에서 한다. 앱은 창문.<br>
     <b>피클:</b> 2024 한국인 팀 창업(YC W25, 대표 박채근). 10.14 한국 베타 → 약 70만 명(Korea Herald 12.3), 11월 MAU 57.7만(전월 약 17배). 비밀번호·카드는 폰 금고에 암호화, AI에게 넘기지 않음. 결제·예약 전 승인.<br>
@@ -2684,7 +2714,7 @@
 <script src="vs-agent.js"></script>
 <script src="computer-use.js"></script>
 <script src="flow-sim.js"></script>
-<script src="pm-sim.js"></script>
+<script src="pm-sim.js?v=9b"></script>
 <script src="skill.js"></script>
 <script src="skill-sim.js"></script>
 <script src="mcp.js"></script>
