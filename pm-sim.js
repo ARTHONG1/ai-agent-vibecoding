@@ -198,6 +198,8 @@
   function closeV() { $('pmMv').innerHTML = ''; $('pmModal').classList.remove('show'); }
   function openQr() { $('pmQrModal').classList.add('show'); }
   function closeQr() { $('pmQrModal').classList.remove('show'); }
+  function openMuseQr() { $('pmMuseQrModal').classList.add('show'); }
+  function closeMuseQr() { $('pmMuseQrModal').classList.remove('show'); }
 
   let wired = false;
   window.HOOKS = window.HOOKS || {};
@@ -219,13 +221,27 @@
           $('pmQrCopy').textContent = '✓ 복사됨';
           setTimeout(() => { if ($('pmQrCopy')) $('pmQrCopy').textContent = '링크 복사'; }, 1800);
         };
+        if ($('pmMuseQrOpen')) $('pmMuseQrOpen').onclick = e => { e.stopPropagation(); openMuseQr(); };
+        if ($('pmMuseQrClose')) $('pmMuseQrClose').onclick = closeMuseQr;
+        if ($('pmMuseQrModal')) $('pmMuseQrModal').onclick = e => { if (e.target.id === 'pmMuseQrModal') closeMuseQr(); };
+        if ($('pmMuseCodeCopy')) $('pmMuseCodeCopy').onclick = async () => {
+          try { await navigator.clipboard.writeText('UR0YDG'); } catch {}
+          $('pmMuseCodeCopy').textContent = '✓ 복사됨';
+          setTimeout(() => { if ($('pmMuseCodeCopy')) $('pmMuseCodeCopy').textContent = '코드 복사'; }, 1800);
+        };
+        if ($('pmMuseQrCopy')) $('pmMuseQrCopy').onclick = async () => {
+          try { await navigator.clipboard.writeText('https://muse.ai/join'); } catch {}
+          $('pmMuseQrCopy').textContent = '✓ 복사됨';
+          setTimeout(() => { if ($('pmMuseQrCopy')) $('pmMuseQrCopy').textContent = '링크 복사'; }, 1800);
+        };
         addEventListener('keydown', e => {
           if (e.key === 'Escape' && $('pmModal').classList.contains('show')) { e.stopPropagation(); closeV(); }
           else if (e.key === 'Escape' && $('pmQrModal')?.classList.contains('show')) { e.stopPropagation(); closeQr(); }
+          else if (e.key === 'Escape' && $('pmMuseQrModal')?.classList.contains('show')) { e.stopPropagation(); closeMuseQr(); }
         }, true);
       }
       reset();
     },
-    leave() { closeV(); closeQr(); reset(); },
+    leave() { closeV(); closeQr(); closeMuseQr(); reset(); },
   };
 })();

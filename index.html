@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=27f">
+<link rel="stylesheet" href="style.css?v=27g">
 <link rel="stylesheet" href="api.css?v=29b">
 <link rel="stylesheet" href="ai-anatomy.css?v=30d">
 <link rel="stylesheet" href="local-api.css?v=31b">
@@ -323,7 +323,10 @@
         <img src="assets/logos/muse-icon.png" alt="Muse 앱 아이콘">
         <div class="pm-nm">Muse <span>뮤즈</span></div>
         <div class="pm-one">메타의 개인 AI 에이전트<br><b>12월 10일 한국 출시</b></div>
-        <button class="pm-demo" data-v="wHn0hTjvFoo" data-cap="Take the full tour of Muse · Muse 공식">▶ 데모 보기</button>
+        <div class="pm-actions">
+          <button class="pm-demo" data-v="wHn0hTjvFoo" data-cap="Take the full tour of Muse · Muse 공식">▶ 데모</button>
+          <button class="pm-qr-btn muse" id="pmMuseQrOpen">QR 초대코드</button>
+        </div>
       </div>
     </div>
     <div class="pm-simw">
@@ -366,6 +369,33 @@
           <button id="pmQrCopy">링크 복사</button>
         </div>
         <button class="pm-qclose" id="pmQrClose">닫기 ✕</button>
+      </div>
+    </div>
+  </div>
+  <div class="pm-modal" id="pmMuseQrModal" role="dialog" aria-modal="true" aria-label="뮤즈 초대코드 QR">
+    <div class="pm-qbox muse">
+      <div class="pm-qleft">
+        <div class="pm-qframe">
+          <img src="assets/logos/muse-invite-qr.svg" alt="뮤즈 초대 QR 코드 (https://muse.ai/join)">
+        </div>
+        <div class="pm-qscan">📱 QR 스캔 후 가입 → 48시간 이내 설정에서 코드 입력</div>
+      </div>
+      <div class="pm-qright">
+        <div class="pm-qbrand">
+          <img src="assets/logos/muse-icon.png" alt="Muse 앱 아이콘">
+          <div><b>Muse 뮤즈</b><span>AI 에이전트 초대장</span></div>
+        </div>
+        <h3>나를 위한 개인 AI 에이전트,<br><span>Muse를 만나보세요.</span></h3>
+        <p>가입 후 48시간 이내에 설정에서 이 코드를 사용하시면<br>우리 모두 <b>Muse 토큰 10억개</b>를 받을 수 있어요!</p>
+        <div class="pm-qcode">
+          <small>초대 코드 · INVITE CODE</small>
+          <div class="pm-qcode-r"><b>UR0YDG</b><button id="pmMuseCodeCopy">코드 복사</button></div>
+        </div>
+        <div class="pm-qlink">
+          <a href="https://muse.ai/join" target="_blank" rel="noopener">https://muse.ai/join</a>
+          <button id="pmMuseQrCopy">링크 복사</button>
+        </div>
+        <button class="pm-qclose" id="pmMuseQrClose">닫기 ✕</button>
       </div>
     </div>
   </div>
@@ -2714,7 +2744,7 @@
 <script src="vs-agent.js"></script>
 <script src="computer-use.js"></script>
 <script src="flow-sim.js"></script>
-<script src="pm-sim.js?v=9b"></script>
+<script src="pm-sim.js?v=9c"></script>
 <script src="skill.js"></script>
 <script src="skill-sim.js"></script>
 <script src="mcp.js"></script>
