@@ -1,273 +1,119 @@
-// 30 · 인공지능, 껍데기를 벗겨 보면 — 2중 구조 (① 채팅 껍데기 ↔ ② AI 모델 파일) 3단계 시뮬레이션
+// 30 · 3D 고래와 기본 화면이 같은 단계와 재생 시간을 공유한다.
 (() => {
-  const slide = document.querySelector('#s-aicore');
-  if (!slide) return;
-  const $ = s => slide.querySelector(s);
-  const $$ = s => [...slide.querySelectorAll(s)];
-
-  const h2 = $('h2');
-  const claim = $('#acClaim');
-  const hint = $('#acHint');
-  const stage = $('#acStage');
-  const shell = $('#acShell');
-  const model = $('#acModel');
-  const typed = $('#acTyped');
-  const matrix = $('#acMatrixNums');
-  const bgCv = $('#acBgCv');
-  const orbCv = $('#acOrbCv');
-  const stepBtns = $$('.ac-steps button');
-  const frags = $$('.f');
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let step = 0; // 0: 합체, 1: 2중 분리, 2: 거대한 파일 클로즈업
-  let raf = 0;
-
-  const COPY = [
-    [
-      'ChatGPT · Gemini, 진짜 AI는 어디 있을까요?',
-      '우리는 보통 <strong class="c">이 채팅 화면 자체</strong>를 인공지능이라고 생각합니다.',
-      '→ 키 또는 화면 클릭으로 채팅 껍데기 벗겨 보기 (1 / 3)'
-    ],
-    [
-      '채팅 껍데기를 벗겨 보면, 진짜 AI는 뒤에 따로 있습니다.',
-      '<strong class="c">① 채팅 껍데기</strong>는 보여 주는 화면일 뿐, 답을 만드는 건 <strong class="v">② AI 모델</strong>입니다.',
-      '→ 키 또는 화면 클릭으로 AI 모델의 정체 살펴보기 (2 / 3)'
-    ],
-    [
-      '진짜 인공지능의 실체는 ‘거대한 파일(AI 모델)’입니다.',
-      'AI는 마법이 아니라 <strong class="v">‘거대한 파일’</strong>입니다. <strong class="g">이 파일이 어디에 있느냐</strong>가 로컬과 API를 가릅니다.',
-      '다음 쪽에서 이 파일을 내 컴퓨터(로컬)와 회사 서버(API)로 비교합니다 (3 / 3)'
-    ]
-  ];
-
-  // 3D 모델 점군 (1,100개 입자)
-  const pts = Array.from({ length: 1100 }, (_, i) => {
-    const y = 1 - (i + 0.5) / 550;
-    const r = Math.sqrt(Math.max(0, 1 - y * y));
-    const th = i * 2.39996;
-    return [r * Math.cos(th), y, r * Math.sin(th)];
-  });
-
-  const weights = [
-    '0.42  -0.18   0.91  -0.63   0.27  -0.84   0.51\n0.77   0.05  -0.84   0.31  -0.49   0.66  -0.12',
-    '-0.29  0.88  -0.14   0.52  -0.73   0.19   0.94\n0.64  -0.71   0.39  -0.08   0.82  -0.35   0.47',
-    '0.93  -0.46   0.22   0.79  -0.11   0.68  -0.57\n-0.55  0.61  -0.19   0.85   0.34  -0.77   0.28'
-  ];
-
-  const replyText = '고래는 아가미가 아닌 폐로 숨을 쉬는 포유류예요! 물 밖으로 올라와 숨구멍으로 공기를 들이마십니다.';
-
-  const bgCtx = bgCv.getContext('2d');
-  const orbCtx = orbCv.getContext('2d');
-
-  // 단계별 3D 배치 적용
-  function applyStep(n) {
-    step = Math.max(0, Math.min(2, n));
-    slide.classList.remove('st-0', 'st-1', 'st-2');
-    slide.classList.add('st-' + step);
-
-    // deck.js .f 상태와 동기화
-    frags.forEach((f, idx) => f.classList.toggle('on', idx < step));
-    stepBtns.forEach((b, idx) => b.classList.toggle('on', idx === step));
-
-    h2.textContent = COPY[step][0];
-    claim.innerHTML = COPY[step][1];
-    hint.textContent = COPY[step][2];
-
-    if (step === 0) {
-      // 합체: 채팅창 정중앙, AI 모델은 바로 뒤 깊숙이 숨김
-      shell.style.transform = 'translate3d(690px, 86px, 40px) rotateY(0deg) scale(1.03)';
-      shell.style.opacity = '1';
-      model.style.transform = 'translate3d(650px, 78px, -160px) rotateY(0deg) scale(0.86)';
-      model.style.opacity = '0.28';
-    } else if (step === 1) {
-      // 2중 분리: 왼쪽 얇은 유리 껍데기 ↔ 오른쪽 거대한 AI 모델
-      shell.style.transform = 'translate3d(172px, 92px, 0px) rotateY(17deg) scale(0.96)';
-      shell.style.opacity = '1';
-      model.style.transform = 'translate3d(1108px, 84px, 20px) rotateY(-11deg) scale(1.02)';
-      model.style.opacity = '1';
-    } else {
-      // 파일 실체 클로즈업: ①껍데기 왼쪽으로 물러남, ②AI 모델 중앙 좌측, 오른쪽에 크기 비교 패널 등장
-      shell.style.transform = 'translate3d(26px, 118px, -120px) rotateY(26deg) scale(0.68)';
-      shell.style.opacity = '0.26';
-      model.style.transform = 'translate3d(446px, 84px, 40px) rotateY(0deg) scale(1.03)';
-      model.style.opacity = '1';
-    }
-  }
-
-  function drawOrb(clk) {
-    if (!orbCtx) return;
-    const w = orbCv.width, h = orbCv.height;
-    orbCtx.clearRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2;
-    const a = reduced.matches ? 0.6 : clk * 0.48;
-    const ca = Math.cos(a), sa = Math.sin(a);
-    const boost = step === 2 ? 1.12 : step === 1 ? 1.04 : 0.9;
-    const baseR = 148 * boost;
-
-    orbCtx.save();
-    orbCtx.translate(cx, cy);
-
-    // 3중 기울어진 궤도 링
-    for (let k = 0; k < 3; k++) {
-      orbCtx.save();
-      orbCtx.rotate(k * Math.PI / 3 + 0.35 + a * 0.28);
-      orbCtx.beginPath();
-      orbCtx.ellipse(0, 0, baseR * 1.32, baseR * 0.42, 0, 0, Math.PI * 2);
-      orbCtx.strokeStyle = k === 2 ? '#76e6ff' : '#c7abff';
-      orbCtx.globalAlpha = step === 0 ? 0.16 : 0.42;
-      orbCtx.lineWidth = 2.2;
-      orbCtx.stroke();
-
-      if (!reduced.matches) {
-        const oa = k * 2.1 + a * 2.8;
-        orbCtx.beginPath();
-        orbCtx.arc(baseR * 1.32 * Math.cos(oa), baseR * 0.42 * Math.sin(oa), 5.5, 0, Math.PI * 2);
-        orbCtx.fillStyle = '#fff';
-        orbCtx.shadowColor = '#c7abff';
-        orbCtx.shadowBlur = 18;
-        orbCtx.globalAlpha = 0.95;
-        orbCtx.fill();
+  let auto=0;
+  function stop(){clearInterval(auto);auto=0;}
+  Ocean.scene(30,{
+    topic:'인공지능과 생성형 AI',title:'컴퓨터는 이 장면에서 무엇을 알아볼까요?',
+    notes:`<b>그대로 보여 주기 → 알아보기 → 만들기</b>를 차례로 누르거나 연속 재생합니다. WebGL 화면에서는 ‘3D 크게 보기’에서 고래를 드래그해 옆이나 등 쪽을 보여 주고 ‘고래 도약’을 누릅니다. Esc로 실험에 돌아옵니다.<br>영상 재생 버튼을 만들었다고 프로그램이 동물을 알아보는 건 아닙니다.<br>인공지능은 인식·예측·생성처럼 지능이 필요한 일을 컴퓨터가 수행하게 하는 기술입니다. 많은 AI 모델은 학습할 때 데이터에서 패턴을 익히고, 추론할 때 새 입력에 적용합니다. 입자와 윤곽은 비유입니다.<br>사진과 지시로 글을 만드는 모델을 채팅 서비스에서도, 내 퀴즈 앱에서도 쓸 수 있습니다. 화면은 모델 자체가 아닙니다. 실제 모델은 틀릴 수 있습니다.`,
+    leave:stop,
+    init(root,tell){
+      root.classList.add('tide');
+      root.innerHTML=`<div class="tide-pad" role="img" aria-label="고래를 가로질러 드래그하면 스캔을 미리 볼 수 있어요"><span>↔　고래 위를 드래그해 보세요</span></div>
+        <div class="tide-copy" aria-live="polite"></div>
+        <nav aria-label="인공지능의 역할">${['화면에 보여 주기','대상 알아보기','문제 만들기'].map((v,i)=>`<button><small>0${i+1}</small>${v}</button>`).join('')}<button class="oc-primary">▶ 연속 재생</button></nav>`;
+      const copy=root.querySelector('.tide-copy'), buttons=[...root.querySelectorAll('button')], play=buttons[3];
+      const transform=Pelagic.create(root);
+      const states=[
+        ['앱의 역할','영상을 틀면<br>고래가 보여요.','하지만 재생 버튼은 화면 속 동물이<br>무엇인지 판단하지 않아요.','<b>인공지능</b>은 인식·예측·생성처럼 지능이 필요한 일을 컴퓨터가 하게 하는 기술이에요.'],
+        ['인식 · AI 모델','물 밖으로 뛴 건<br><em>고래</em>예요.','여러 사례에서 배운 패턴을<br>처음 보는 장면에 적용해요.','데이터에서 패턴을 익히는 건 <b>학습</b>, 새 입력에 적용하는 건 <b>추론</b>이에요.'],
+        ['생성 · 초등 과학','“고래는 왜 수면 위로<br>올라올까요?”','같은 장면을 보고도 지시에 따라<br>새로운 질문을 만들 수 있어요.','<b>생성형 AI</b>는 학습한 패턴을 바탕으로 새로운 글이나 그림 등을 만들어요.']
+      ];
+      let step;
+      function show(i,reset=false){
+        step=i;root.dataset.frame=i;transform(i,reset);
+        const [label,title,explain,caption]=states[i];
+        copy.innerHTML=`<div><span>${label}</span><h3>${title}</h3><p>${explain}</p></div>`;
+        buttons.slice(0,3).forEach((b,k)=>b.setAttribute('aria-pressed',k===step));tell(caption);
+        if(i===2||!auto){clearInterval(auto);auto=0;play.textContent='▶ 연속 재생';}
       }
-      orbCtx.restore();
+      buttons.slice(0,3).forEach((b,i)=>b.onclick=()=>{stop();show(i);});
+      play.onclick=()=>{
+        if(auto){clearInterval(auto);auto=0;play.textContent='▶ 연속 재생';return;}
+        if(step===2)show(0,true);
+        play.textContent='Ⅱ 일시 정지';auto=setInterval(()=>show(step+1),4300);
+      };
+      return ()=>{stop();show(0,true);};
     }
+  });
+})();
 
-    // 3D 점군 구체
-    for (const [x, y, z] of pts) {
-      const rx = x * ca - z * sa;
-      const rz = x * sa + z * ca;
-      const wave = Math.sin(rx * 5.5 + y * 4.5 + a * 3) * (step === 2 ? 11 : 7);
-      const rr = baseR + wave;
-      orbCtx.globalAlpha = 0.24 + (rz + 1) * 0.36;
-      orbCtx.fillStyle = rz > 0.55 ? '#ffffff' : (rx + y > 0.35 ? '#76e6ff' : '#b794ff');
-      orbCtx.beginPath();
-      orbCtx.arc(rx * rr, y * rr, 1.8 + (rz + 1) * 1.25, 0, Math.PI * 2);
-      orbCtx.fill();
-    }
-
-    // 중심 광원
-    const g = orbCtx.createRadialGradient(0, 0, 6, 0, 0, baseR * 0.72);
-    g.addColorStop(0, 'rgba(220,200,255,.55)');
-    g.addColorStop(0.5, 'rgba(139,92,246,.22)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    orbCtx.globalAlpha = 1;
-    orbCtx.fillStyle = g;
-    orbCtx.beginPath();
-    orbCtx.arc(0, 0, baseR * 0.72, 0, Math.PI * 2);
-    orbCtx.fill();
-    orbCtx.restore();
+// 31 · 요청의 조건, 응답의 필드, 화면의 버튼을 한 문제로 연결한다.
+(() => {
+  const items=[
+    {question:'고래가 뛰어오른 곳은 어디일까요?',choices:['숲','바다','사막'],answer:'바다',reason:'그림에서 고래 아래로 바닷물과 물보라가 보여요.'},
+    {question:'고래는 무엇으로 숨을 쉴까요?',choices:['아가미','피부','폐'],answer:'폐',reason:'고래는 포유류라 수면 위로 올라와 폐로 숨을 쉬어요.'}
+  ];
+  function simulate(grade,format,omit){
+    if(!format)return {caption:'고래가 물 밖으로 뛰어오르고 있어요.'};
+    const result={...items[grade]};
+    if(omit) delete result.answer;
+    return result;
   }
-
-  function drawStream(x1, y1, x2, y2, color, clk, label, labelDy) {
-    bgCtx.save();
-    bgCtx.beginPath();
-    bgCtx.moveTo(x1, y1);
-    bgCtx.lineTo(x2, y2);
-    bgCtx.strokeStyle = color;
-    bgCtx.globalAlpha = 0.36;
-    bgCtx.lineWidth = 5;
-    bgCtx.lineCap = 'round';
-    bgCtx.stroke();
-
-    // 화살촉
-    const dir = x2 > x1 ? 1 : -1;
-    bgCtx.beginPath();
-    bgCtx.moveTo(x2 - dir * 16, y2 - 11);
-    bgCtx.lineTo(x2, y2);
-    bgCtx.lineTo(x2 - dir * 16, y2 + 11);
-    bgCtx.strokeStyle = color;
-    bgCtx.globalAlpha = 0.85;
-    bgCtx.lineWidth = 4;
-    bgCtx.stroke();
-
-    // 흐르는 빛 패킷 3개
-    if (!reduced.matches) {
-      for (let p = 0; p < 3; p++) {
-        const u = ((clk * 0.52 + p / 3) % 1 + 1) % 1;
-        const px = x1 + (x2 - x1) * u;
-        const py = y1 + (y2 - y1) * u;
-        const tx = x1 + (x2 - x1) * Math.max(0, u - 0.22);
-        const ty = y1 + (y2 - y1) * Math.max(0, u - 0.22);
-
-        const gr = bgCtx.createLinearGradient(tx, ty, px, py);
-        gr.addColorStop(0, 'rgba(255,255,255,0)');
-        gr.addColorStop(1, color);
-        bgCtx.beginPath();
-        bgCtx.moveTo(tx, ty);
-        bgCtx.lineTo(px, py);
-        bgCtx.strokeStyle = gr;
-        bgCtx.lineWidth = 9;
-        bgCtx.globalAlpha = 0.92;
-        bgCtx.stroke();
-
-        bgCtx.beginPath();
-        bgCtx.arc(px, py, 8, 0, Math.PI * 2);
-        bgCtx.fillStyle = '#fff';
-        bgCtx.shadowColor = color;
-        bgCtx.shadowBlur = 22;
-        bgCtx.globalAlpha = 1;
-        bgCtx.fill();
+  function check(result){
+    return result.question && result.choices?.length===3 && result.choices.includes(result.answer) && result.reason;
+  }
+  let flight;
+  Ocean.scene(31,{
+    title:'사진 설명을 퀴즈로 바꾸려면?',topic:'버튼 뒤의 요청과 응답',
+    notes:`<b>실습</b> 첫 요청은 문장 한 줄뿐입니다. 퀴즈 형식 → 정답 누락 → 요청 보내기 → 다시 요청 → 검토 후 출제 → 직접 풀기 순으로 눌러 보세요. 초2로 바꿔 질문과 정답 위치를 비교합니다.<br>사진에서 관찰한 사실과 모델이 덧붙인 과학 지식은 다릅니다. 교사가 사실과 학년 적합성을 확인합니다. 여기서는 모의 응답을 실제 코드가 검사합니다.<br><b>바이브코딩 요청 예:</b> 사진과 학년을 받아 서버에서 AI에 문제·보기 3개·정답·해설을 요청해 줘. 필드가 없거나 정답이 보기에 없으면 출제하지 말고, 교사 검토 후 보기 버튼을 만들어 줘.`,
+    leave(){clearTimeout(flight);},
+    init(root,tell){
+      root.classList.add('forge');
+      root.innerHTML=`<div class="forge-left"><div class="forge-label">내 앱의 백엔드 · 요청</div>
+        <div class="forge-source">${Ocean.whale()}<div><strong>고래 장면 한 컷</strong><div class="fg-grade"><button>초2</button><button>초5</button></div></div></div>
+        <div class="fg-kind"><button>사진 설명</button><button>퀴즈 형식</button></div>
+        <div class="fg-prompt"></div><div class="fg-actions"><button class="fg-fault">정답 누락 실험</button><button class="oc-primary fg-send">요청 보내기 →</button></div></div>
+        <div class="fg-bridge"><span>AI API</span></div>
+        <div class="fg-out"></div>`;
+      const $=q=>root.querySelector(q), out=$('.fg-out'), send=$('.fg-send'), fault=$('.fg-fault');
+      const grades=[...root.querySelectorAll('.fg-grade button')],formats=[...root.querySelectorAll('.fg-kind button')];
+      let grade,format,omit;
+      const reactor=Pelagic.reactor(root);
+      function inputs(){
+        clearTimeout(flight);reactor('idle');root.classList.remove('fg-flight');
+        grades.forEach((b,i)=>b.setAttribute('aria-pressed',i===grade));
+        formats.forEach((b,i)=>b.setAttribute('aria-pressed',i===format));
+        fault.disabled=!format;fault.setAttribute('aria-pressed',!!omit);send.disabled=false;
+        $('.fg-prompt').innerHTML=format?`초등 ${grade?5:2}학년용 ${grade?'과학':'관찰'} 퀴즈를 내 줘.<br><b>문제, 보기 3개, 정답, 해설</b>을<br>나눠서 보내 줘.`:`초등 ${grade?5:2}학년에게 이 장면을<br>한 문장으로 설명해 줘.`;
+        out.innerHTML=`<div class="fg-center"><i>?</i><h3>어떤 답이 돌아올까요?</h3></div>`;
+        tell(omit?'정답이 빠진 응답을 준비했어요. <b>그대로 출제해도 될까요?</b>':'<b>요청 보내기</b>를 누르면 바뀐 조건으로 AI의 답이 다시 만들어져요.');
       }
+      function publish(data){
+        reactor('pass');
+        out.innerHTML=`<div class="forge-label">내 앱 · 학생 화면</div><div class="fg-quiz">${Ocean.whale()}<h3>${data.question}</h3><div>${data.choices.map(v=>`<button>${v}</button>`).join('')}</div><p>정답을 골라 보세요.</p></div>`;
+        out.querySelectorAll('button').forEach((b,i)=>{
+          b.onclick=()=>{
+            const ok=data.choices[i]===data.answer;reactor('pass',ok?b:null);
+            out.querySelectorAll('button').forEach(v=>v.className='');b.className=ok?'fg-right':'fg-wrong';
+            $('.fg-quiz p').textContent=ok?data.reason:'다시 한번 생각해 보세요.';
+            tell(ok?'문제와 해설은 <b>모델</b>이 만들고, 보기 버튼과 채점은 <b>우리 앱</b>이 맡았어요.':'보기를 다시 눌러도 <b>AI를 다시 부르지 않아요.</b> 앱이 정답과 비교해요.');
+          };
+        });
+        tell('응답 속 <b>보기 세 개</b>가 눌러 볼 수 있는 버튼이 됐어요. 직접 풀어 보세요.');
+      }
+      function result(data){
+        root.classList.remove('fg-flight');send.disabled=false;
+        if(data.caption){reactor('caption');
+          out.innerHTML=`<div class="forge-label">AI 모델 · 응답</div><div class="fg-center"><h3>“${data.caption}”</h3><p>이대로는 선택할 보기가 없어요.</p><button class="oc-primary">퀴즈 형식으로 바꾸기</button></div>`;
+          out.querySelector('button').onclick=()=>{format=1;inputs();};
+          tell('AI가 틀린 걸까요? 우리는 <b>사진 설명</b>만 부탁했어요.');return;
+        }
+        const valid=check(data);reactor(valid?'ready':'error');
+        const fields=[['문제',data.question],['보기',data.choices.join('　/　')],['정답',data.answer],['해설',data.reason]];
+        out.innerHTML=`<div class="forge-label">AI 모델 · 응답 <strong>${valid?'형식 확인 완료':'출제 보류'}</strong></div><dl>${fields.map(([k,v],i)=>`<div style="--order:${i}"><dt>${k}</dt><dd>${v||'<em>비어 있음</em>'}</dd></div>`).join('')}</dl><button class="oc-primary">${valid?'내용 확인 후 출제하기':'정답을 포함해 다시 요청'}</button>`;
+        out.querySelector('button').onclick=valid?()=>publish(data):()=>{omit=false;inputs();request();};
+        tell(valid?'형식 검사는 통과했어요. <b>정답과 해설의 정확성</b>은 교사가 확인해요.':'<b>정답이 빠졌어요.</b> 백엔드에서 응답을 검사해 출제를 멈췄어요.');
+      }
+      function request(){
+        root.dataset.sent=performance.now();reactor('send');send.disabled=true;root.classList.add('fg-flight');
+        out.innerHTML='<div class="fg-center"><h3><i class="fg-pulse"></i>응답을 기다리고 있어요…</h3></div>';
+        tell('백엔드가 <b>그림 한 장과 요청 문장</b>을 AI API로 전달해요.');
+        flight=setTimeout(()=>result(simulate(grade,format,omit)),Ocean.reduced.matches?0:2050);
+      }
+      grades.forEach((b,i)=>b.onclick=()=>{grade=i;inputs();});
+      formats.forEach((b,i)=>b.onclick=()=>{format=i;omit=false;inputs();});
+      fault.onclick=()=>{omit=!omit;inputs();};send.onclick=request;
+      return ()=>{grade=1;format=0;omit=false;inputs();result(simulate(grade,format,omit));};
     }
-
-    bgCtx.shadowBlur = 0;
-    bgCtx.font = '800 26px Pretendard, sans-serif';
-    bgCtx.textAlign = 'center';
-    bgCtx.fillStyle = color;
-    bgCtx.globalAlpha = 0.96;
-    bgCtx.fillText(label, (x1 + x2) / 2, y1 + labelDy);
-    bgCtx.restore();
-  }
-
-  function drawBg(clk) {
-    if (!bgCtx) return;
-    bgCtx.clearRect(0, 0, 1920, 696);
-    if (step === 1) {
-      // ① 껍데기(우측 x≈710) ↔ ② AI 모델(좌측 x≈1095) 사이 빛 패킷
-      drawStream(734, 296, 1084, 296, '#76e6ff', clk, '질문 전달 →', -24);
-      drawStream(1084, 412, 734, 412, '#c7abff', clk + 0.35, '← 답변 생성', 42);
-    }
-  }
-
-  function frame(now) {
-    const clk = now / 1000;
-    // 채팅 타이핑
-    const n = reduced.matches ? replyText.length : Math.min(replyText.length, Math.floor((clk * 13) % (replyText.length + 24)));
-    const txt = replyText.slice(0, Math.max(12, n));
-    if (typed.textContent !== txt) typed.textContent = txt;
-
-    // 가중치 숫자 샘플 순환
-    const wTxt = weights[reduced.matches ? 0 : Math.floor(clk * 1.1) % weights.length];
-    if (matrix.textContent !== wTxt) matrix.textContent = wTxt;
-
-    drawOrb(clk);
-    drawBg(clk);
-    if (slide.classList.contains('active')) raf = requestAnimationFrame(frame);
-  }
-
-  // 클릭 상호작용
-  stepBtns.forEach((btn, idx) => {
-    btn.onclick = e => { e.stopPropagation(); applyStep(idx); };
   });
-  stage.onclick = () => applyStep((step + 1) % 3);
-  slide.addEventListener('keydown', e => {
-    if (e.target.closest('button') && [' ', 'Enter'].includes(e.key)) e.stopPropagation();
-  });
-
-  // deck.js 훅 연동 (→ / ← 키로 3단계 자연스럽게 이동)
-  function syncFromFrags() {
-    applyStep(frags.filter(f => f.classList.contains('on')).length);
-  }
-  window.HOOKS ||= {};
-  HOOKS['s-aicore'] = {
-    enter() {
-      syncFromFrags();
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(frame);
-    },
-    leave() {
-      cancelAnimationFrame(raf);
-    },
-    frag() { syncFromFrags(); },
-    unfrag() { syncFromFrags(); }
-  };
 })();

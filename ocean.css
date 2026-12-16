@@ -1,0 +1,52 @@
+.slide.ocean{display:block;padding:0;isolation:isolate;background:radial-gradient(ellipse 58% 69% at 80% 32%,#281e4b70,transparent),radial-gradient(ellipse 70% 78% at 18% 72%,#0a495457,transparent),#070d1e;color:#f3f8ff;font:600 30px/1.34 var(--font);letter-spacing:-.035em;word-break:keep-all;--foam:#60ebdc;--mauve:#c6a7ff;--sand:#ffd180;--peach:#ff907e}
+.slide.ocean::before{background:radial-gradient(circle,#87b2ff35 1.3px,transparent 1.6px) 0 0/36px 36px;mask-image:linear-gradient(transparent 8%,#0009 42%,#0006 75%,transparent 92%)}
+.oc-head{position:absolute;left:100px;right:100px;top:43px}
+.oc-meta,.oc-actions,.oc-reset{display:flex;align-items:center}
+.oc-meta{gap:17px;font-size:25px;line-height:34px;letter-spacing:.015em;font-weight:700;color:#c1cde4}
+.oc-meta span{font:800 26px var(--mono);color:var(--foam)}
+.oc-meta i{width:41px;height:2px;background:#7187ad}
+.ocean h2{font:850 63px/1.14 var(--font);letter-spacing:-.05em;margin:12px 0 0}
+.oc-actions{position:absolute;right:0;top:-6px;gap:21px;color:#acbbd3;font-size:22px}
+.oc-reset{font-size:23px;gap:11px;padding:9px 21px;border-color:#536886}
+.oc-stage{position:absolute;top:192px;left:100px;width:1720px;height:680px}
+.oc-stage [hidden]{display:none!important}
+.oc-stage button{font:730 28px/1.22 var(--font);padding:16px 26px;border-radius:16px;letter-spacing:-.025em}
+.oc-stage button[aria-pressed=true]{color:#91fff1;border-color:#60ebdc;background:#60ebdc1c}
+.oc-stage button.oc-primary{background:linear-gradient(115deg,#81f7df,#5adbe9);color:#041c2f;font-weight:850;border-color:transparent;box-shadow:0 10px 40px #54ffe21c}
+.oc-stage button:hover:not(:disabled){border-color:#9efcf4;filter:brightness(1.15);transform:translateY(-2px)}
+.oc-stage button:disabled{cursor:default}
+.ocean :focus-visible{outline:4px solid #ffd180;outline-offset:5px}
+.oc-tell{position:absolute;top:914px;left:90px;right:90px;text-align:center;font-size:38px;font-weight:740;color:#e2ebff;line-height:1.32;letter-spacing:-.04em}
+.oc-tell b{color:var(--foam);font-weight:850}
+.ocean:not(.active) *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.ocean *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+/* Full-bleed deep water. No compositing filters on the text layer. */
+.slide.ocean{background:radial-gradient(ellipse 65% 86% at 80% -14%,#14618590,transparent),radial-gradient(ellipse 60% 52% at 10% 70%,#0a354d99,transparent),linear-gradient(155deg,#030c1c,#07172c 53%,#070821)}
+.slide.ocean:before{background:linear-gradient(transparent 78%,#030b1b 97%);mask-image:none}
+.oc-depth,.oc-live{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.oc-depth{z-index:-2}
+.oc-head h2{text-shadow:0 4px 22px #01112380}
+.oc-actions>span:before{content:'';display:inline-block;margin:0 12px 3px 0;width:9px;height:9px;border-radius:50%;background:#75fdcf;box-shadow:0 0 13px #61ffe5}
+.oc-stage button,.oc-reset{transition:background .25s,box-shadow .25s,border-color .25s,transform .2s}
+.oc-stage button[aria-pressed=true]{background:linear-gradient(150deg,#14666c,#0d3445);box-shadow:inset 0 1px 2px #c9fffa52,0 0 32px #49f7d31a}
+.oc-stage .oc-primary:hover:not(:disabled){box-shadow:0 0 33px #60ebdc54}
+.oc-stage button:active:not(:disabled){transform:scale(.975)}
+.oc-tell{top:917px;text-shadow:0 2px 15px #031324}
+.oc-tell:before{content:'';position:absolute;top:-24px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,#6dfbe57a,transparent)}
+/* One orbitable WebGL surface. The original simulation remains usable without WebGL2. */
+.oc-gpu{position:absolute;z-index:0;display:block;cursor:grab;touch-action:none;user-select:none}
+.oc-gpu:active{cursor:grabbing}
+.gpu-on .oc-live{display:none}
+.gpu-on .oc-head{z-index:4;pointer-events:none}
+.gpu-on .oc-actions button{pointer-events:auto}
+.gpu-on .oc-actions:before{content:'3D　드래그 회전 · 휠 확대';font-size:22px;color:var(--foam);border-right:1px solid #5894ab80;padding-right:21px}
+.gpu-on[data-ocean="32"] .oc-actions:before{content:'3D　배선을 드래그해 옆면 보기'}
+.oc-actions :is(.oc-enlarge,.oc-jump){display:none;font-size:23px;padding:9px 20px;color:var(--foam);border-color:#65e5d580;background:#0a2337d9}
+.gpu-on .oc-actions :is(.oc-enlarge,.oc-jump){display:block}
+.ocean.oc-inspect .oc-stage>:not(.oc-gpu),.ocean.oc-inspect .oc-stage::before,.ocean.oc-inspect .oc-stage::after,.oc-inspect .oc-tell,.oc-inspect h2{visibility:hidden!important;pointer-events:none!important}
+.ocean.oc-inspect .oc-stage{background:none;isolation:isolate}
+.ocean.oc-inspect .oc-gpu{display:block;z-index:5;pointer-events:auto}
+.oc-inspect .oc-head{filter:drop-shadow(0 2px 8px #000)}
+.oc-inspect .oc-enlarge{background:var(--foam);color:#041929}
+.oc-inspect .oc-actions:before,.gpu-on.oc-inspect[data-ocean="32"] .oc-actions:before{content:'드래그 회전 · 휠 확대 · Esc 복귀'}
+.oc-inspect[data-ocean="30"] .oc-stage:after{content:'';visibility:visible!important;position:absolute;inset:-192px -100px -208px;background:linear-gradient(#010817ad,transparent 16% 87%,#010817cd);z-index:6}

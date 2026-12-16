@@ -1,0 +1,20 @@
+:is([data-ocean="39"],[data-ocean="40"]) h2 span {color:var(--foam)}
+.vault {text-align:center}
+.va-lead,.va-foot,.va-controls,.va-columns,.va-readings {position:absolute;width:100%;left:0}
+.va-lead {top:0;font-size:32px;line-height:44px;color:#e5eeff}
+.va-lead b,.va-foot a {color:var(--foam)}
+.va-columns,.va-readings {display:grid;grid-template-columns:repeat(3,1fr);pointer-events:none;text-shadow:0 2px 9px #030f27}
+.va-columns {top:69px}
+.va-columns h3 {font-size:34px;line-height:1.16;font-weight:810;letter-spacing:-.035em}
+.va-columns small {display:block;font-size:25px;color:#c5d9f4;margin-top:6px}
+.va-readings {top:443px;font-size:34px;color:var(--foam);font-variant-numeric:tabular-nums}
+.va-live {color:#ffc27c}
+.va-controls,.va-controls>div,.va-foot {display:flex;align-items:center;justify-content:center}
+.va-controls {top:524px;gap:76px}
+.va-controls>div {gap:13px}
+.va-controls span {margin-right:12px;font-size:28px;color:#bed3e9}
+.vault button {min-width:194px;font-size:29px;padding:17px 28px}
+.vault .va-forward {min-width:311px}
+.vault .va-app {color:var(--foam);border-color:#67edda80;min-width:276px}
+.va-foot {top:630px;gap:36px;font-size:25px;color:#b7cce6}
+.va-foot a {text-underline-offset:6px}

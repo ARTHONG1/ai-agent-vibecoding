@@ -1,202 +1,31 @@
-/* 33 · 로컬 AI의 장점 (s-local-pros) — 깔끔·직관 3기둥 + 살아 있는 코드 비주얼 */
-#s-local-pros{
-  display:block;padding:0;isolation:isolate;
-  --jade:#64efbf;--aqua:#76e6ff;--mint:#9ef9d8;--dim:#a6b9d8;
-  letter-spacing:-.035em;
-  background:
-    radial-gradient(ellipse 920px 560px at 22% 38%, rgba(100,239,191,.14), transparent 68%),
-    radial-gradient(ellipse 840px 520px at 78% 66%, rgba(118,230,255,.11), transparent 68%),
-    linear-gradient(135deg, #071422 0%, #050a16 55%, #091424 100%);
-}
-#s-local-pros::before{background:none}
-#s-local-pros .ap-header{top:44px;left:106px;right:106px;z-index:4}
-#s-local-pros .kicker{color:var(--jade);margin-bottom:10px;font-size:24px}
-#s-local-pros h2{font-size:62px;line-height:1.12;color:#f5f9ff;margin:0;white-space:nowrap}
-.lp-head-pill{
-  position:absolute;right:0;top:24px;padding:11px 24px;border-radius:999px;
-  background:rgba(100,239,191,.13);border:1.5px solid rgba(100,239,191,.48);
-  font:800 22px var(--font);color:#dcfff3;
-}
-
-/* 3대 기둥 카드 그리드 */
-.lp-grid{
-  position:absolute;left:106px;right:106px;top:206px;height:652px;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:36px;z-index:3;
-}
-.lp-card{
-  position:relative;border-radius:32px;padding:28px 30px 32px;
-  display:flex;flex-direction:column;justify-content:space-between;
-  background:linear-gradient(162deg,rgba(15,30,48,.92),rgba(8,14,28,.96) 64%);
-  border:2px solid rgba(100,239,191,.34);
-  box-shadow:0 28px 66px rgba(0,0,0,.52),inset 0 0 40px rgba(100,239,191,.06);
-  cursor:pointer;
-  transition:transform .42s cubic-bezier(.2,.85,.22,1),border-color .3s,box-shadow .35s,opacity .35s;
-}
-.lp-card:hover{
-  transform:translateY(-8px);
-  border-color:var(--tone,var(--jade));
-  box-shadow:0 34px 76px rgba(0,0,0,.62),0 0 42px color-mix(in srgb,var(--tone,var(--jade)) 26%, transparent);
-}
-.lp-card.focus{
-  transform:translateY(-10px) scale(1.03);
-  border-color:var(--tone,var(--jade));
-  box-shadow:0 36px 86px rgba(0,0,0,.68),0 0 0 2px color-mix(in srgb,var(--tone,var(--jade)) 45%, transparent),0 0 58px color-mix(in srgb,var(--tone,var(--jade)) 34%, transparent);
-  z-index:5;
-}
-.lp-card.dim{opacity:.36;transform:scale(.97)}
-
-/* 상단 비주얼 스테이지 */
-.lp-viz{
-  position:relative;height:278px;border-radius:24px;overflow:hidden;
-  background:radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--tone,var(--jade)) 16%, #091326),#060d1c 74%);
-  border:1.5px solid color-mix(in srgb,var(--tone,var(--jade)) 32%, rgba(255,255,255,.1));
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-}
-.lp-viz svg{display:block;margin-bottom:34px;transform:scale(.9)}
-.lp-viz-tag{
-  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
-  padding:6px 16px;border-radius:999px;white-space:nowrap;
-  background:rgba(6,16,28,.88);border:1.5px solid color-mix(in srgb,var(--tone,var(--jade)) 55%, transparent);
-  font:800 18px var(--mono);color:var(--tone,var(--jade));
-}
-
-/* ① 보안 카드 SVG 애니메이션 */
-.lp-orbit{
-  stroke-dasharray:16 14;
-  animation:lpDash 4.5s linear infinite;
-}
-@keyframes lpDash{to{stroke-dashoffset:-120}}
-#s-local-pros:not(.active) .lp-orbit{animation-play-state:paused}
-
-/* ② 비용 ₩0 카드 실시간 카운터 */
-.lp-cost-sim{
-  width:84%;display:flex;flex-direction:column;gap:11px;align-items:center;
-  margin-bottom:40px;
-}
-.lp-calls-row{
-  width:100%;padding:10px 18px;border-radius:15px;
-  background:rgba(7,15,30,.85);border:1px solid rgba(118,230,255,.32);
-  display:flex;justify-content:space-between;align-items:center;
-}
-.lp-calls-row span{font-size:19px;font-weight:750;color:#b8d4ee}
-.lp-calls-row b{font:850 28px var(--mono);color:var(--aqua)}
-.lp-zero-panel{
-  width:100%;padding:13px 18px;border-radius:18px;text-align:center;
-  background:linear-gradient(135deg,rgba(100,239,191,.16),rgba(118,230,255,.1));
-  border:2px solid rgba(100,239,191,.6);
-  box-shadow:0 0 32px rgba(100,239,191,.18);
-}
-.lp-zero-panel small{display:block;font-size:16px;font-weight:780;color:#b8eedc;margin-bottom:4px}
-.lp-zero-panel b{display:block;font:900 54px/1 var(--mono);color:#64efbf;text-shadow:0 0 28px rgba(100,239,191,.5)}
-
-/* ③ 오프라인 카드 Canvas 파형 */
-.lp-wifi-off{
-  position:absolute;top:16px;left:50%;transform:translateX(-50%);
-  display:flex;align-items:center;gap:10px;padding:7px 18px;border-radius:999px;
-  background:rgba(36,16,32,.86);border:1.5px solid rgba(255,148,203,.55);
-  font:800 18px var(--mono);color:#ffd4ea;white-space:nowrap;z-index:2;
-}
-#lpWaveCv{width:100%;height:170px;display:block;margin-top:16px}
-
-/* 하단 텍스트 영역 */
-.lp-body{display:flex;flex-direction:column;gap:14px;padding-top:24px;flex:1}
-.lp-num-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lp-num{
-  font:900 20px var(--mono);padding:5px 14px;border-radius:10px;
-  background:color-mix(in srgb,var(--tone,var(--jade)) 18%, #071222);
-  border:1.5px solid color-mix(in srgb,var(--tone,var(--jade)) 55%, transparent);
-  color:var(--tone,var(--jade));
-}
-.lp-subtag{font-size:19px;font-weight:760;color:#9dc4be}
-.lp-body h3{font-size:38px;font-weight:900;color:#fff;line-height:1.18;margin:4px 0 2px}
-.lp-body p{
-  font-size:25px;line-height:1.52;color:#cfe0f6;font-weight:630;word-break:keep-all;
-}
-.lp-body p strong{color:#fff;font-weight:880}
-
-/* 하단 결론 한 문장 */
-.lp-claim{
-  position:absolute;left:106px;right:106px;top:908px;text-align:center;
-  font-size:42px;line-height:1.34;font-weight:800;color:#eef5ff;word-break:keep-all;
-}
-.lp-claim strong{color:var(--jade);font-weight:900}
-.lp-hint{
-  position:absolute;left:50%;bottom:24px;transform:translateX(-50%);
-  font:650 18px var(--font);color:#8aa5c4;opacity:.82;
-}
-
-@media(prefers-reduced-motion:reduce){
-  #s-local-pros .lp-orbit,#s-local-cons .lc-fan{animation:none}
-}
-
-/* 34 · 로컬 AI의 단점 (s-local-cons) — 33쪽과 완벽 대칭 · 로즈/앰버 반전 */
-#s-local-cons{
-  display:block;padding:0;isolation:isolate;
-  --jade:#64efbf;--rose:#ff94cb;--amber:#ffd076;--iris:#c7abff;--dim:#a6b9d8;
-  letter-spacing:-.035em;
-  background:
-    radial-gradient(ellipse 920px 560px at 22% 38%, rgba(255,148,203,.13), transparent 68%),
-    radial-gradient(ellipse 840px 520px at 78% 66%, rgba(255,208,118,.11), transparent 68%),
-    linear-gradient(135deg, #1b0e20 0%, #090814 55%, #160f24 100%);
-}
-#s-local-cons::before{background:none}
-#s-local-cons .ap-header{top:44px;left:106px;right:106px;z-index:4}
-#s-local-cons .kicker{color:var(--rose);margin-bottom:10px;font-size:24px}
-#s-local-cons h2{font-size:62px;line-height:1.12;color:#fff6fb;margin:0;white-space:nowrap}
-#s-local-cons .lp-head-pill{
-  background:rgba(255,148,203,.13);border-color:rgba(255,148,203,.5);color:#ffe0f0;
-}
-#s-local-cons .lp-card{
-  background:linear-gradient(162deg,rgba(36,20,44,.9),rgba(12,11,24,.96) 64%);
-  border-color:rgba(255,148,203,.32);
-  box-shadow:0 28px 66px rgba(0,0,0,.54),inset 0 0 40px rgba(255,148,203,.05);
-}
-#s-local-cons .lp-subtag{color:#d8b4c8}
-#s-local-cons .lp-claim strong.g{color:var(--jade)}
-#s-local-cons .lp-claim strong.v{color:var(--iris)}
-
-/* 34 ① PC 사양 한계: RAM 95% + 고속 회전 팬 */
-.lc-hw-sim{
-  width:86%;display:flex;flex-direction:column;gap:14px;margin-bottom:42px;
-}
-.lc-hw-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.lc-ram-box{flex:1;display:flex;flex-direction:column;gap:8px}
-.lc-ram-lbl{display:flex;justify-content:space-between;font-size:18px;font-weight:780;color:#f3d4e5}
-.lc-ram-lbl b{font:880 24px var(--mono);color:#ff7b9c}
-.lc-ram-trk{height:18px;border-radius:10px;background:rgba(255,255,255,.09);overflow:hidden;border:1px solid rgba(255,123,156,.35)}
-.lc-ram-trk i{display:block;height:100%;width:95%;border-radius:9px;background:linear-gradient(90deg,#ffd076,#ff6b8b);transition:width .25s}
-.lc-fan-box{
-  width:92px;height:92px;border-radius:20px;flex:none;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  background:rgba(44,16,32,.85);border:1.5px solid rgba(255,123,156,.5);
-}
-.lc-fan{width:50px;height:50px;margin-bottom:0!important;transform:none!important;animation:lcSpin .65s linear infinite}
-@keyframes lcSpin{to{transform:rotate(360deg)}}
-#s-local-cons:not(.active) .lc-fan{animation-play-state:paused}
-.lc-fan-box small{font:800 15px var(--mono);color:#ff94cb}
-.lc-hw-warn{
-  padding:9px 14px;border-radius:13px;text-align:center;
-  background:rgba(255,107,139,.15);border:1px solid rgba(255,107,139,.48);
-  font:800 17px var(--mono);color:#ffd2de;
-}
-
-/* 34 ② 설치·배포 장벽: 수 GB 다운로드 + 링크 공유 X */
-.lc-inst-sim{
-  width:86%;display:flex;flex-direction:column;gap:14px;margin-bottom:42px;
-}
-.lc-dl-box{
-  padding:13px 16px;border-radius:16px;
-  background:rgba(16,15,30,.88);border:1.5px solid rgba(255,208,118,.4);
-}
-.lc-dl-top{display:flex;justify-content:space-between;font:750 17px var(--mono);color:#ffe7b8;margin-bottom:9px}
-.lc-dl-trk{height:11px;border-radius:6px;background:rgba(255,255,255,.09);overflow:hidden}
-.lc-dl-trk i{display:block;height:100%;width:62%;border-radius:6px;background:linear-gradient(90deg,#ffd076,#ff9f5a)}
-.lc-link-x{
-  padding:12px 16px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:rgba(42,16,30,.82);border:1.5px dashed rgba(255,148,203,.55);
-  font-size:18px;font-weight:800;color:#ffd8ec;
-}
-.lc-link-x code{font:700 16px var(--mono);color:#a8b8d6;text-decoration:line-through}
-
-/* 34 ③ 소형 vs 초대형 코어 Canvas */
-#lcScaleCv{width:100%;height:208px;display:block;margin-bottom:32px}
+.share34 .s34-whale svg {display:block;width:100%;height:auto;margin-bottom:18px}
+.share34 .s34-device b {display:block;font-size:27px;color:#c6a7ff;margin-bottom:5px}
+.share34 .s34-icon {width:174px;display:grid;place-items:center;flex-shrink:0}
+.share34 .s34-icon svg {width:100%;height:auto;display:none}
+.share34 .s34-icon em {display:grid;place-items:center;border-radius:50%;color:#c6a7ff;font-style:normal;background:#c6a7ff1a;border:2px dashed currentColor;width:82px;height:82px;font-size:52px}
+.share34 .s34-actions {position:absolute;bottom:4px;width:100%;display:flex;justify-content:center;gap:20px}
+.share34 .s34-actions button {font-size:32px;padding:20px 40px}
+.share34 .s34-actions .s34-bridge {margin-left:64px;min-width:390px}
+.share34 .s34-bridge i {display:inline-block;width:19px;height:19px;border-radius:50%;background:currentColor;margin-right:13px;color:#ff907e}
+.share34 .s34-bridge[aria-pressed=true] i {color:#60ebdc;box-shadow:0 0 16px currentColor}
+.share34 .s34-field {position:absolute;inset:0;pointer-events:none;width:100%;height:560px}
+.share34 button.s34-teacher {position:absolute;left:15px;top:14px;width:568px;height:395px;padding:25px 26px;border:4px solid #baf2ff;border-radius:32px;transform:perspective(1200px) rotateY(9deg);background:linear-gradient(140deg,#27435d,#07162b 70%);font-size:34px;box-shadow:inset 0 0 0 11px #030e1c,-8px 3px 0 #557a97,-13px 5px 0 #1d364b,0 12px 42px #478bffd1}
+.share34 button.s34-teacher:hover:not(:disabled){transform:perspective(1200px) rotateY(5deg) translateY(-5px)}
+.share34 .s34-teacher b {position:absolute;top:504px;left:0;width:100%;color:#60ebdc;font-size:33px}
+.share34[data-connected=true] .s34-teacher {border-color:#60ebdc;box-shadow:inset 0 0 0 11px #06132c,0 0 55px #60ebdc88}
+.share34 button.s34-device {position:absolute;left:1002px;top:calc(18px + var(--n)*180px);width:681px;height:145px;padding:14px 20px;display:flex;align-items:center;gap:20px;text-align:left;font-size:30px;letter-spacing:-.04em;background:linear-gradient(127deg,#19375d,#0a182c 72%,#1a3856);border:4px solid #b9d3f0;border-radius:32px;transform:perspective(1450px) rotateY(-9deg) rotateX(calc((var(--n) - 1)*9deg));box-shadow:inset 0 0 0 8px #031023,6px 4px 0 #486582,11px 8px 0 #1d3654,0 24px 32px #00142dcc}
+.share34 .s34-device::after {content:'';position:absolute;inset:8px;border-radius:22px;background:linear-gradient(119deg,transparent 52%,#d1eaff12 53%,#d1eaff04 70%,transparent 71%);pointer-events:none}
+.share34 .s34-device[data-state=read] .s34-icon svg,.share34 .s34-device[data-state=ask] .s34-icon svg {display:block}
+.share34 .s34-device:is([data-state=read],[data-state=ask]) .s34-icon em {display:none}
+.share34 .s34-device:is([data-state=read],[data-state=ask]) {border-color:#60ebdc}
+.share34 .s34-device[data-state=blocked],.share34 .s34-device[data-state=blocked] em {border-color:#ff907e;color:#ff907e}
+.share34 .s34-joint {position:absolute;left:696px;top:172px;width:196px;height:196px;display:grid;place-items:center;border:3px solid currentColor;border-radius:50%;background:radial-gradient(circle at 34% 22%,#345e85,#13253b 60%,#418daa);box-shadow:0 0 40px #91d2ff5e,inset 0 0 18px #8fcaff70;color:#bdefff;font-size:31px;font-weight:860}
+.share34[data-connected=true] .s34-joint {color:#60ebdc}
+.share34[data-flow=blocked] .s34-joint,.share34[data-result=blocked] .s34-joint {color:#ff907e}
+.share34 .s34-active {animation:s34-wait .52s ease-in-out infinite alternate}
+@keyframes s34-wait {to{border-color:#ffe095;filter:brightness(1.4)}}
+.gpu-on .share34 :is(.s34-teacher,.s34-device,.s34-field){opacity:0!important;pointer-events:none!important}
+.gpu-on .share34 .oc-gpu{pointer-events:auto;z-index:1}
+.gpu-on .share34 .s34-joint{pointer-events:none;z-index:2;left:707px;top:254px;width:196px;height:57px;font-size:27px;border-radius:29px;background:#0a2039ef;border-width:1px}
+.gpu-on .share34:has(.s34-teacher:focus-visible,.s34-device:focus-visible) .s34-joint{outline:3px solid #ffd180}
+.gpu-on .share34::after{content:'교사 PC · 로컬 AI';position:absolute;top:515px;left:196px;width:360px;text-align:center;color:#60ebdc;z-index:2;pointer-events:none;font-weight:800;text-shadow:0 3px 9px #000}

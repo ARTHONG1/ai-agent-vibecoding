@@ -1,143 +1,62 @@
-/* 35 · 로컬 AI 3D X-ray 실험실 시뮬레이션 (s-local-xray) */
-#s-local-xray{
-  display:block;padding:0;isolation:isolate;
-  --jade:#64efbf;--aqua:#76e6ff;--amber:#ffd076;--rose:#ff7b9c;--iris:#c7abff;
-  letter-spacing:-.035em;
-  background:
-    radial-gradient(ellipse 920px 560px at 32% 50%, rgba(100,239,191,.12), transparent 68%),
-    radial-gradient(ellipse 760px 520px at 78% 45%, rgba(118,230,255,.1), transparent 68%),
-    linear-gradient(135deg, #071120 0%, #050814 55%, #0c1226 100%);
+.xray35 {--signal:#60ebdc;display:flex;align-items:center;justify-content:space-between}
+.xray35[data-fit=over] {--signal:#ff907e}
+.xray35[data-fit=exact] {--signal:#ffd180}
+.xray35 .x35-limit,.xray35 .x35-memory {position:absolute;left:54px;right:54px}
+.xray35 .x35-limit {top:325px;height:46px;color:#ffd180;font-size:30px;font-weight:790;z-index:1}
+.xray35 .x35-limit span {position:absolute;left:clamp(0%,calc(var(--limit) - 112px),calc(100% - 224px));width:224px;text-align:center}
+.xray35 .x35-limit::after {content:'';position:absolute;left:var(--limit);top:42px;width:5px;height:78px;border-radius:4px;transform:translateX(-50%);background:#ffd180;box-shadow:0 0 13px #ffd18080}
+.xray35 .x35-memory {top:377px;display:flex;height:58px;border-radius:10px;overflow:hidden;background:#050f1f;outline:2px solid #6685a5}
+.xray35 .x35-memory i {width:var(--os);background:#c6a7ff;transform-origin:left}
+.xray35 .x35-memory i:nth-child(2) {background:linear-gradient(#81f7df,#36cbbb);width:var(--model)}
+.xray35 .x35-memory i:last-child {background:repeating-linear-gradient(-45deg,#ff907e 0 11px,#a84948 11px 21px);width:var(--over)}
+.xray35 .x35-sum,.xray35 .x35-answer {position:absolute;left:50px;right:50px;text-align:center;font-weight:780}
+.xray35 .x35-sum {top:461px;font-size:34px;word-spacing:5px}
+.xray35 .x35-sum span {color:#c6a7ff}
+.xray35 .x35-sum b {color:#60ebdc}
+.xray35 .x35-answer {bottom:42px;padding-top:25px;border-top:2px solid #91c5f433;font-size:40px;color:var(--signal)}
+.xray35 .x35-controls {width:625px;font-size:33px;font-weight:810}
+.xray35 .x35-controls span {margin-left:13px;color:#ffd180;font-size:27px}
+.xray35 .x35-row {display:flex;gap:11px;margin:14px 0 42px}
+.xray35 .x35-row button {flex:1;padding:19px 4px;font-size:29px}
+.xray35 .x35-row:last-child {margin:58px 0 0}
+.xray35 .x35-row:last-child button {font-size:32px;padding:22px 10px}
+.xray35 .x35-net::before {content:'';display:inline-block;width:18px;height:18px;margin-right:14px;border-radius:50%;background:#ff907e}
+.xray35 .x35-net[aria-pressed=true]::before {background:#60ebdc}
+.xray35 .x35-case {position:relative;width:1040px;height:660px;background:radial-gradient(ellipse 550px 220px at 51% 38%,#24567885,transparent)}
+.xray35 button.x35-view {position:absolute;top:0;left:0;width:1040px;height:326px;perspective:1450px;padding:0;border:none;background:none;color:var(--signal)}
+.xray35 .x35-board {position:absolute;left:43px;top:17px;width:954px;height:323px;background:linear-gradient(125deg,#224956,#072335 45%,#144859);border:4px solid #72b6bb;border-radius:22px;transform-style:preserve-3d;transform:rotateX(48deg) rotateZ(-4deg);box-shadow:0 5px #0f303a,0 8px #e7bc76,0 18px #163e48,0 20px #6dc2cb,0 46px 50px #000a;transition:transform .65s}
+.xray35 .x35-traces {position:absolute;inset:0;width:100%;height:100%}
+.xray35 .x35-cooler,.xray35 .x35-die,.xray35 .x35-ram {position:absolute;transition:transform .75s cubic-bezier(.2,.8,.2,1);transform:translateZ(var(--z))}
+.xray35 .x35-cooler {--z:29px;left:25px;top:18px;width:270px;height:270px;background:#091624;border:5px solid #80d7dc;border-radius:50%;box-shadow:0 6px #1c454e,0 9px #a2e8f3,0 22px #0a1924,0 26px #437e8c,0 38px 24px #001727}
+.xray35 .x35-cooler svg {width:100%;display:block}
+.xray35 .x35-die {--z:26px;left:393px;top:56px;width:198px;height:199px;display:grid;place-items:center;border-radius:19px;border:7px double currentColor;background:linear-gradient(150deg,#79afc1,#1c3850 38%,#071b2d 79%,#689aab);box-shadow:inset 0 0 0 12px #071928,inset 0 0 34px currentColor,0 6px #305d78,0 10px #9cd6eb,0 20px #112437,0 24px #f3d4a1,0 33px 27px #000b;text-shadow:0 0 22px currentColor;font-weight:920;font-size:88px}
+.xray35 .x35-ram {--z:17px;left:calc(653px + var(--i)*68px);top:37px;width:49px;height:234px;display:flex;flex-direction:column-reverse;gap:5px;padding:9px 6px;background:#0b192b;border:3px solid #7d8cb2;border-radius:7px;box-shadow:0 5px #6e718f,0 8px #a9d9ed,0 12px #15282f,0 19px 20px #001222}
+.xray35 .x35-ram i {flex:1;display:block;background:linear-gradient(to top,var(--signal) var(--usage),#1b3148 var(--usage));border:1px solid #9cb8cc99;border-radius:3px;transform-origin:bottom}
+.xray35 .x35-tip {position:absolute;left:14px;top:3px;border-radius:30px;color:white;border:1px solid #73beda;background:#0a1b31da;padding:8px 19px;font-size:25px}
+.xray35 .x35-view[aria-expanded=true] .x35-board {transform:translateY(47px) rotateX(57deg) rotateZ(-4deg)}
+.xray35 .x35-view[aria-expanded=true] .x35-cooler {transform:translateZ(120px)}
+.xray35 .x35-view[aria-expanded=true] .x35-die {transform:translateZ(158px)}
+.xray35 .x35-view[aria-expanded=true] .x35-ram {transform:translateZ(calc(86px + var(--i)*13px)) rotateY(28deg)}
+.xray35 .x35-memory {box-shadow:0 7px #112c44,0 9px #6ba2c5,0 0 32px #3bdbd936}
+.xray35 .x35-memory::after {content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 21px,#061b2e99 21px 24px),linear-gradient(#ffffff51,transparent 29%,#07162632)}
+@media (prefers-reduced-motion:no-preference) {
+  .xray35 .x35-fan {animation:x35-spin 6s linear infinite}
+  .xray35.x35-running .x35-fan {animation:x35-spin .54s linear infinite}
+  .xray35 .x35-bus {animation:x35-data 3s linear infinite}
+  .xray35.x35-running .x35-bus {animation-duration:.64s}
+  .xray35.x35-running .x35-view[aria-expanded=false] :is(.x35-die,.x35-cooler,.x35-ram) {animation:x35-fit .95s ease both}
+  .xray35.x35-running .x35-ram i {animation:x35-load .15s calc(.59s + var(--index)*.029s) both}
+  .xray35.x35-running .x35-memory i:nth-child(2) {animation:x35-load .8s .48s ease-out both}
+  .xray35.x35-running .x35-memory i:last-child {animation:x35-load .33s 1.28s ease-out both}
+  .xray35[data-fit=over]:not(.x35-running) .x35-answer {animation:x35-alert .15s 3 alternate}
 }
-#s-local-xray::before{background:none}
-#s-local-xray .ap-header{top:34px;left:88px;right:88px;z-index:4}
-#s-local-xray .kicker{color:var(--jade);margin-bottom:8px;font-size:22px}
-#s-local-xray .kicker span{margin-left:16px;color:#9ab2d2;font-size:19px;font-weight:600;letter-spacing:0}
-#s-local-xray h2{font-size:52px;line-height:1.12;color:#f4f9ff;margin:0;white-space:nowrap}
-
-/* 우상단 Wi-Fi 물리 스위치 + 프리셋 */
-.lx-top-bar{position:absolute;right:0;top:16px;display:flex;gap:12px;align-items:center}
-#lxWifiBtn{
-  padding:12px 22px;border-radius:999px;font-size:20px;font-weight:850;
-  background:rgba(16,30,54,.86);border:2px solid rgba(118,230,255,.5);color:#dff8ff;
-}
-#lxWifiBtn.off{
-  background:rgba(12,42,36,.92);border-color:var(--jade);color:var(--jade);
-  box-shadow:0 0 24px rgba(100,239,191,.28);
-}
-
-/* 메인 2컬럼 실험실 */
-.lx-main{
-  position:absolute;left:88px;right:88px;top:156px;height:842px;
-  display:grid;grid-template-columns:1100px 1fr;gap:28px;z-index:3;
-}
-
-/* 좌측: 3D 아이소메트릭 X-ray 섀시 */
-.lx-chassis{
-  position:relative;border-radius:32px;overflow:hidden;
-  background:linear-gradient(160deg,rgba(12,22,44,.94),rgba(6,11,24,.98));
-  border:2px solid rgba(100,239,191,.36);
-  box-shadow:0 30px 76px rgba(0,0,0,.64),inset 0 0 60px rgba(100,239,191,.06);
-  transition:border-color .35s,box-shadow .35s;
-}
-.lx-chassis.state-swap{border-color:rgba(255,208,118,.75);box-shadow:0 30px 76px rgba(0,0,0,.66),0 0 44px rgba(255,208,118,.2)}
-.lx-chassis.state-oom{border-color:rgba(255,107,139,.85);box-shadow:0 30px 76px rgba(0,0,0,.7),0 0 56px rgba(255,107,139,.3)}
-#lxCv{width:1100px;height:730px;display:block}
-
-/* X-ray 상단 HUD */
-.lx-hud-top{
-  position:absolute;left:24px;right:24px;top:20px;
-  display:flex;justify-content:space-between;align-items:center;pointer-events:none;
-}
-.lx-spec-tag{
-  padding:8px 18px;border-radius:999px;background:rgba(7,14,28,.86);
-  border:1.5px solid rgba(118,230,255,.35);font:780 19px var(--mono);color:#dcefff;
-}
-.lx-net-tag{
-  padding:8px 18px;border-radius:999px;background:rgba(7,14,28,.86);
-  border:1.5px solid rgba(100,239,191,.45);font:800 18px var(--mono);color:var(--jade);
-}
-
-/* OOM 빨간 경보 오버레이 */
-.lx-oom-banner{
-  position:absolute;left:50%;top:43%;transform:translate(-50%,-50%) scale(.92);
-  padding:24px 36px;border-radius:24px;text-align:center;
-  background:rgba(48,10,22,.94);border:2.5px solid #ff6b8b;
-  box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 52px rgba(255,107,139,.45);
-  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:5;
-}
-.lx-chassis.state-oom .lx-oom-banner{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.lx-oom-banner b{display:block;font:900 32px var(--mono);color:#ff7b9c;margin-bottom:8px}
-.lx-oom-banner p{font-size:22px;font-weight:760;color:#ffe4ec;line-height:1.4}
-
-/* X-ray 하단 실시간 계측 4칸 */
-.lx-metrics{
-  position:absolute;left:22px;right:22px;bottom:18px;height:96px;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
-}
-.lx-m{
-  padding:12px 16px;border-radius:18px;
-  background:rgba(7,13,26,.9);border:1.5px solid rgba(255,255,255,.11);
-  display:flex;flex-direction:column;justify-content:center;gap:4px;
-}
-.lx-m small{font-size:15px;font-weight:750;color:#9bb2d4}
-.lx-m b{font:880 28px var(--mono);color:#fff}
-.lx-m b.g{color:var(--jade)}.lx-m b.y{color:var(--amber)}.lx-m b.r{color:var(--rose)}.lx-m b.c{color:var(--aqua)}
-
-/* 우측 컨트롤 + 실시간 로컬 터미널 */
-.lx-ctrl{
-  display:flex;flex-direction:column;gap:14px;
-  padding:22px 24px;border-radius:30px;
-  background:rgba(12,20,40,.9);border:2px solid rgba(255,255,255,.12);
-  box-shadow:0 26px 64px rgba(0,0,0,.55);
-}
-.lx-sec-lbl{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:18px;font-weight:850;color:#c2d6f2;margin-bottom:8px;
-}
-.lx-sec-lbl span{font:700 15px var(--mono);color:var(--jade)}
-.lx-btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.lx-opt{
-  padding:11px 12px;border-radius:15px;text-align:left;
-  background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.12);
-  color:#d7e5fc;cursor:pointer;transition:all .18s;
-}
-.lx-opt b{display:block;font-size:18px;font-weight:850}
-.lx-opt small{display:block;font:700 14px var(--mono);color:#94accf;margin-top:2px}
-.lx-opt:hover{border-color:var(--jade);background:rgba(100,239,191,.09)}
-.lx-opt.on{
-  background:linear-gradient(120deg,rgba(100,239,191,.2),rgba(118,230,255,.16));
-  border-color:var(--jade);color:#fff;box-shadow:0 0 20px rgba(100,239,191,.2);
-}
-.lx-opt.on small{color:#c9ffec}
-
-.lx-task-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.lx-run-btn{
-  width:100%;padding:15px 18px;border-radius:18px;border:0;
-  background:linear-gradient(115deg,#64efbf,#76e6ff);color:#061626;
-  font-size:23px;font-weight:900;cursor:pointer;
-  box-shadow:0 10px 28px rgba(100,239,191,.3);
-}
-.lx-run-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
-
-/* 실시간 로컬 터미널 & 출력 창 */
-.lx-term{
-  flex:1;min-height:0;border-radius:20px;padding:16px 18px;
-  background:#060a16;border:1.5px solid rgba(118,230,255,.28);
-  display:flex;flex-direction:column;gap:10px;
-}
-.lx-term-cmd{
-  font:750 17px var(--mono);color:var(--jade);
-  padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.09);
-  display:flex;justify-content:space-between;align-items:center;
-}
-.lx-term-cmd span{font-size:14px;color:#8fa7cb}
-.lx-term-out{
-  flex:1;font-size:19px;line-height:1.5;color:#e8f2ff;font-weight:620;
-  word-break:keep-all;overflow:hidden;white-space:pre-line;
-}
-.lx-term-verdict{
-  padding:9px 13px;border-radius:12px;font-size:17px;font-weight:820;
-  background:rgba(100,239,191,.12);border:1px solid rgba(100,239,191,.4);color:#dcfff3;
-}
-.lx-term-verdict.swap{background:rgba(255,208,118,.13);border-color:rgba(255,208,118,.5);color:#ffefc9}
-.lx-term-verdict.oom{background:rgba(255,107,139,.16);border-color:rgba(255,107,139,.55);color:#ffd6e0}
+@keyframes x35-spin {to{transform:rotate(360deg)}}
+@keyframes x35-load {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes x35-alert {from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@keyframes x35-data {to{stroke-dashoffset:-312}}
+@keyframes x35-fit {0%,100%{transform:translateZ(var(--z))}35%{transform:translateZ(calc(var(--z) + 80px))}82%{transform:translateZ(13px)}}
+.gpu-on .xray35 .x35-board{display:none}
+.gpu-on .xray35 .oc-gpu{pointer-events:auto;z-index:1}
+.gpu-on .xray35 .x35-case{pointer-events:none;z-index:2;background:none}
+.gpu-on .xray35 .x35-view{pointer-events:none}
+.gpu-on .xray35 .x35-tip{pointer-events:auto;cursor:pointer}

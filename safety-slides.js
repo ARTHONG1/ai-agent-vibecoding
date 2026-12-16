@@ -1,262 +1,379 @@
-// 36 · API 키 보안 & 요금 폭탄 방지 시뮬레이션
+// 36–38 · 수업용 가상 데이터만 사용한다. 요청, 피드백, 비용 모두 이 장면 안에서 계산한다.
 (() => {
-  const slide = document.querySelector('#s-api-key');
-  if (!slide) return;
-  const $ = s => slide.querySelector(s);
+  'use strict';
+  const press = (button, on) => button.setAttribute('aria-pressed', String(on));
+  const action = label => `<button type="button" class="oc-primary sf-go">${label}</button>`;
+  const choice = (key, labels) => `<div class="sf-pair">${labels.map(label =>
+    `<button type="button" data-${key}>${label}</button>`).join('')}</div>`;
 
-  const btnBad = $('#akBtnBad'), btnGood = $('#akBtnGood');
-  const cv = $('#akFlowCv'), ctx = cv.getContext('2d');
-  let safe = false, cost = 0, calls = 0, raf = 0;
-
-  function setMode(isSafe) {
-    safe = isSafe;
-    slide.classList.toggle('safe-mode', safe);
-    btnBad.classList.toggle('on', !safe);
-    btnGood.classList.toggle('on', safe);
-
-    if (!safe) {
-      cost = 0; calls = 0;
-      $('#akCodeTitle').textContent = 'index.html (위험 · 브라우저에 키 노출)';
-      $('#akBadge').textContent = '🚨 F12로 누구나 탈취 가능';
-      $('#akCode').innerHTML =
-`// ❌ 프론트엔드 화면 코드에 직접 입력
-const apiKey = <span class="k-bad">"AIzaSyB9x...내비밀키노출"</span>;
-
-fetch("https://api.ai.com/v1/chat", {
-  headers: { Authorization: apiKey }
-}); // → F12 소스 보기로 1초 만에 탈취!`;
-      $('#akBillLabel').textContent = '봇 탈취로 실시간 폭주 중인 API 청구액 (모의)';
-      $('#akLog').innerHTML = `
-        <div>[03:11:42] 🚨 185.220.x.9 — 탈취 키로 gpt-6.3-astra 호출 (+₩4,850)</div>
-        <div>[03:11:43] 🚨 45.142.x.18 — 대량 자동화 봇 요청 폭주 (+₩9,700)</div>
-        <div>[03:11:44] 🚨 91.108.x.77 — 동시 요청 160건/초 과금 진행 중…</div>
-        <div class="dim">[알림 메일 발송됨] 예산 ₩50,000 초과 — 자동 차단 미설정!</div>`;
-      $('#akClaim').innerHTML = '화면 코드에 넣은 API 키는 <strong class="r">1초 만에 탈취</strong>되어 <strong class="y">요금 폭탄</strong>으로 이어집니다.';
-    } else {
-      cost = 3200; calls = 180;
-      $('#akCodeTitle').textContent = 'server.js (안전 · 백엔드 금고 + 월 차단 한도)';
-      $('#akBadge').textContent = '🛡️ 서버 환경변수 + 월 한도 차단';
-      $('#akCode').innerHTML =
-`// ✓ 비밀키는 백엔드 서버 .env 금고에만 보관
-const apiKey = <span class="k-good">process.env.AI_API_KEY</span>;
-
-// ✓ 사용자별 호출 제한 + 월 ₩10,000 차단(Hard Cap)
-if (userCalls > 20 || monthCost >= 10000)
-  return res.status(429).send("한도 도달 · 자동 차단");`;
-      $('#akBillLabel').textContent = '월 차단 한도(₩10,000) 설정 시 안전 청구액 (모의)';
-      $('#akBillVal').textContent = '₩ 3,200';
-      $('#akBillMeta').innerHTML = '허용 호출: 180 회<br>무단 요청: 1,420 건 차단 ✓';
-      $('#akLog').innerHTML = `
-        <div>[14:02:11] ✓ 교사 인증 확인 → 백엔드 금고 키로 안전 호출 (+₩18)</div>
-        <div>[14:02:12] 🛡️ 외부 봇 무단 요청 감지 → 401/429 즉시 차단</div>
-        <div>[14:02:15] ✓ 일일 호출 제한(20회/인) · 월 차단 한도(₩10,000) 정상 작동</div>
-        <div class="dim">[보안 상태] 프론트엔드 노출 키 0건 · 예상 초과 과금 ₩0</div>`;
-      $('#akClaim').innerHTML = 'API 키는 <strong class="g">백엔드 환경변수</strong>에만 두고, 알림이 아니라 <strong class="c">‘월 차단 한도(Hard Cap)’</strong>를 겁니다.';
-    }
+  const TAU = 2 * Math.PI;
+  const {sin, cos, min, max} = Math;
+  const mint = '#60ebdc', gold = '#ffd180', coral = '#ff735e';
+  const canvas = '<canvas class="sf-water" width="1720" height="680" aria-hidden="true"></canvas>';
+  const reduced = () => window.Ocean.reduced.matches;
+  function glow(c, x, y, size, color, power = 1) {
+    const g = c.createRadialGradient(x,y,0,x,y,size);
+    g.addColorStop(0, color); g.addColorStop(.25, color + '73'); g.addColorStop(1, color + '00');
+    c.save(); c.globalAlpha *= power; c.fillStyle = g;
+    c.fillRect(x-size,y-size,size*2,size*2); c.restore();
   }
-
-  function drawFlow(clk) {
-    const w = cv.width, h = cv.height;
-    ctx.clearRect(0, 0, w, h);
-
-    // 노드 3개: 왼쪽(내 웹앱/브라우저) - 중앙(방화벽/봇) - 오른쪽(AI API 서버)
-    const box = (x, y, bw, bh, title, sub, col) => {
-      ctx.save();
-      ctx.fillStyle = '#0e172c';
-      ctx.strokeStyle = col;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 16); ctx.fill(); ctx.stroke();
-      ctx.font = '800 20px Pretendard, sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-      ctx.fillText(title, x + bw / 2, y + 44);
-      ctx.font = '700 15px JetBrains Mono, monospace'; ctx.fillStyle = col;
-      ctx.fillText(sub, x + bw / 2, y + 72);
+  function circle(c, x, y, r, color, width = 0) {
+    c.beginPath(); c.arc(x,y,r,0,TAU);
+    if (width) { c.lineWidth=width; c.strokeStyle=color; c.stroke(); }
+    else { c.fillStyle=color; c.fill(); }
+  }
+  function line(c,x,y,x2,y2,color,w=2) {
+    c.strokeStyle=color; c.lineWidth=w; c.beginPath(); c.moveTo(x,y); c.lineTo(x2,y2); c.stroke();
+  }
+  // One local clock per scene. Animation time never enters the billing calculation.
+  function water(root, draw) {
+    const ctx = root.querySelector('.sf-water').getContext('2d');
+    const pointer = {x:-999,y:-999};
+    root.addEventListener('pointermove', e => {
+      const r = root.getBoundingClientRect();
+      pointer.x = (e.clientX-r.left)*1720/r.width; pointer.y = (e.clientY-r.top)*680/r.height;
+    });
+    root.addEventListener('pointerleave', () => { pointer.x = -999; });
+    let raf, last, start, state;
+    function frame(now) {
+      if (root.closest('.gpu-on')) return;
+      const still = reduced();
+      const dt = min(.045,(now-last)/1000); last = now;
+      ctx.clearRect(0,0,1720,680); ctx.save(); ctx.lineCap = 'round';
+      draw(ctx, state, still ? 0 : now/1000, still ? 5 : (now-start)/1000, dt, pointer);
       ctx.restore();
+      if (!still) raf = requestAnimationFrame(frame);
+    }
+    return {
+      show(next) { cancelAnimationFrame(raf); state=next; start=last=performance.now(); frame(start); },
+      stop() { cancelAnimationFrame(raf); pointer.x=-999; }
     };
+  }
 
-    if (!safe) {
-      box(26, 78, 196, 102, '공개 웹페이지', '키 노출 상태', '#ff7b9c');
-      box(282, 78, 196, 102, '외부 봇 · 탈취범', '초당 수백 회 호출', '#ff6b8b');
-      box(538, 78, 196, 102, 'AI API 서버', '내 카드로 과금!', '#ffd076');
-      for (let i = 0; i < 10; i++) {
-        const u = ((clk * 1.45 + i * 0.1) % 1);
-        const px = 478 + u * 60;
-        const py = 128 + Math.sin(i * 2.1 + clk * 8) * 26;
-        ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2);
-        ctx.fillStyle = '#ff6b8b'; ctx.shadowColor = '#ff6b8b'; ctx.shadowBlur = 14; ctx.fill();
+  function fish(c, f, t, i) {
+    const beat = t*6+i*2.4;
+    const tail = 7*sin(beat);
+    c.save(); c.translate(f.x,f.y); c.rotate(.08*sin(beat*.4)+f.vy*.0009);
+    const scale = .75+.24*sin(i*41)+.17*(i%2);
+    c.scale(scale,scale); c.globalAlpha = .84+.15*cos(i*2);
+    const skin = c.createLinearGradient(0,-16,0,16);
+    const warm = i%5===0;
+    [warm?'#ffeabe':'#80faff',warm?'#b67845':'#147d9b',warm?'#ffc26a':'#43dcda','#edffff','#8eb7cc'].forEach((col,k)=>skin.addColorStop(k/4,col));
+    c.fillStyle=warm?'#ffae57':'#23b8c9';
+    c.beginPath(); c.moveTo(-29,tail); c.lineTo(-54,-17+tail*1.7); c.quadraticCurveTo(-41,tail,-56,16+tail*1.7); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(-21,-6); c.lineTo(-12,-23); c.lineTo(8,-11); c.closePath(); c.fill();
+    c.fillStyle=skin; c.beginPath(); c.moveTo(41,-1); c.bezierCurveTo(20,-27,-4,-16,-35,tail-2);
+    c.lineTo(-35,tail+2); c.bezierCurveTo(-4,11,12,26,41,-1); c.fill();
+    c.strokeStyle='#092d5888'; c.lineWidth=1.8; c.beginPath(); c.arc(27,0,12,2.35,3.98); c.stroke();
+    c.fillStyle='#105675b0'; c.beginPath(); c.moveTo(10,0); c.quadraticCurveTo(-5,1,-15,12+sin(beat)*4); c.lineTo(6,6); c.fill();
+    for(let k=0;k<6;k++) circle(c,8-k*4,-7+k*.55,1,'#ffffff9a');
+    circle(c,27,-4,4.5,'#ffefbd'); circle(c,27,-4,3.2,'#03152a'); circle(c,28,-5,1.1,'white'); c.restore();
+  }
+
+  function school(root) {
+    const shoal = Array.from({length:30}, (_,i) => ({x:73+i%6*92,y:170+Math.floor(i/6)*68,vx:0,vy:0}));
+    return water(root, (c, {base,added,total,server,phase},t,age,dt,p) => {
+      const danger = added && !server;
+      const tint = server?mint:coral;
+      const surge = added ? Math.exp(-age*1.65) : 0;
+      const y0 = 304;
+      glow(c,885,y0,232,tint,.27+surge*.65);
+      // Damped formation steering, individual tail beats, cursor avoidance and neighbour separation.
+      shoal.forEach((f,i) => {
+        const row = Math.floor(i/6), col=i%6;
+        let dx = 75+col*91+34*sin(row*1.5+t*.81)+22*sin(i*2+t)-f.x;
+        let dy = 170+row*67+22*sin(col*.74+t)+11*cos(i*3+t*1.4)-f.y;
+        const push = (x,y,r,k) => {
+          const d = Math.hypot(f.x-x,(f.y-y)*1.65) || 1;
+          const force = k*max(0,r-d)/d;
+          dx += (f.x-x)*force; dy += (f.y-y)*force;
+        };
+        push(p.x,p.y,182,2.2); shoal.forEach(other=>push(other.x,other.y,91,1.6));
+        f.vx += (dx*19-f.vx*7-900*surge)*dt; f.vy += (dy*19-f.vy*7)*dt;
+        f.x=max(56,min(608,f.x+f.vx*dt)); f.y=max(123,min(473,f.y+f.vy*dt));
+        fish(c,f,t,i);
+      });
+      // One finite salvo. Confirmed charges stay visible as individual marks around the total.
+      if (phase) {
+        for (let i=0; i<base+added; i++) {
+          const extra=i>=base, blocked=i>=total;
+          const u=(age-(extra ? .35+(i-base)*.012:i*.021))/.88;
+          const sy=extra?305+159*sin(i*35):shoal[i].y, sx=extra?489+85*sin(i):shoal[i].x;
+          const color=extra?coral:mint;
+          if (u>0 && u<1) {
+            const x=sx+(710-sx)*u, y=sy+(305-sy)*u*.39+sin(Math.PI*u)*44*cos(i*26);
+            line(c,x,y,x-30,y+(sy-305)*.055,color+'a4',3);
+            glow(c,x,y,19,color,.94); circle(c,x,y,3.3,'white');
+          } else if (u>=1 && u<1.47 && blocked) {
+            const v=(u-1)/.47, y=sy+(305-sy)*.39;
+            c.save(); c.globalAlpha=1-v; glow(c,710,y,35,coral);
+            for(let k=-2;k<=2;k++) circle(c,710-v*(94-k*k*15),y+k*v*35+v*v*26,3,coral);
+            c.restore();
+          } else if (!blocked && u>=1 && u<2) {
+            const v=u-1, x=1050+v*180, y=304+sin(v*Math.PI)*74*cos(i*5);
+            line(c,x-25,y,x,y,gold,4); glow(c,x,y,21,gold); circle(c,x,y,3,'white');
+          }
+        }
       }
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = '#ff7b9c'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(222, 128); ctx.lineTo(282, 128); ctx.stroke();
-    } else {
-      box(26, 78, 196, 102, '내 앱 화면', '키 없음 (안전)', '#76e6ff');
-      box(282, 78, 196, 102, '내 백엔드 금고', '.env + 한도 차단', '#64efbf');
-      box(538, 78, 196, 102, 'AI API 서버', '정상 요청만 승인', '#c7abff');
-      // 정상 초록 패킷
-      for (let i = 0; i < 3; i++) {
-        const u = ((clk * 0.65 + i / 3) % 1);
-        ctx.beginPath(); ctx.arc(222 + u * 60, 114, 5, 0, Math.PI * 2);
-        ctx.fillStyle = '#64efbf'; ctx.shadowColor = '#64efbf'; ctx.shadowBlur = 12; ctx.fill();
-        ctx.beginPath(); ctx.arc(478 + u * 60, 128, 5, 0, Math.PI * 2);
-        ctx.fillStyle = '#c7abff'; ctx.shadowColor = '#c7abff'; ctx.shadowBlur = 12; ctx.fill();
+      // The iris closes at the 30-call quota.
+      if (server) {
+        const g=c.createLinearGradient(645,0,712,0); g.addColorStop(0,'#60ebdc00'); g.addColorStop(1,'#60ebdc50');
+        c.fillStyle=g; c.fillRect(645,159,67,290);
+        line(c,712,159,712,449,mint,5);
+        for(let i=0;i<12;i++) circle(c,712,159+(i*25+t*44)%290,3,'white');
       }
-      // 봇 공격 차단 벽
-      ctx.shadowBlur = 0;
-      ctx.font = '800 16px Pretendard, sans-serif'; ctx.fillStyle = '#64efbf'; ctx.textAlign = 'center';
-      ctx.fillText('🛡️ 봇 무단 호출 차단 ✓', 380, 218);
-    }
+      c.save(); c.translate(885,y0);
+      for(let i=0;i<100;i++) {
+        const a=i*TAU/100+t*.11, r=i%5?149:140;
+        line(c,r*cos(a),r*sin(a),157*cos(a),157*sin(a),tint,i%5?1:4);
+      }
+      const lens=c.createRadialGradient(-46,-88,0,0,0,132);
+      lens.addColorStop(0,server?'#278189':'#8e4950'); lens.addColorStop(.8,'#051629'); lens.addColorStop(1,'#123043');
+      circle(c,0,0,130,lens); circle(c,0,0,130,tint,3); circle(c,0,0,121,'#ffffff46',1);
+      c.strokeStyle=tint; c.lineWidth=7; c.beginPath();
+      if (server) { c.roundRect(-75,-22,150,104,18); c.moveTo(-43,-24); c.arc(0,-30,43,Math.PI,TAU); }
+      else { c.roundRect(-87,-69,174,138,15); c.moveTo(-87,-34); c.lineTo(87,-34); }
+      c.stroke(); if(!server) for(let i=0;i<3;i++) circle(c,-66+i*16,-51,4,tint);
+      c.translate(-28,server?29:16); c.rotate(-.25+.08*sin(t*2)); c.shadowColor=gold; c.shadowBlur=16;
+      circle(c,0,0,22,gold,11); line(c,24,0,82,0,gold,11); line(c,81,0,81,17,gold,11); line(c,58,0,58,13,gold,11); c.restore();
+      const hue=danger?coral:gold;
+      glow(c,1445,304,207,hue,.16+surge*.44);
+      for(let i=0;i<130;i++) {
+        const a=i*TAU/130, active=phase && i<total, r=i%10?209:198;
+        line(c,1445+1.14*r*cos(a),304+r*sin(a),1445+249*cos(a),304+218*sin(a),active?hue:'#8ddfff34',active?5:3);
+      }
+    });
   }
 
-  function frame(now) {
-    const clk = now / 1000;
-    if (!safe) {
-      cost = Math.min(2480000, cost + 4850);
-      calls = Math.min(98400, calls + 162);
-      $('#akBillVal').textContent = '₩ ' + Math.round(cost).toLocaleString('ko-KR');
-      $('#akBillMeta').innerHTML = `봇 누적 호출: ${calls.toLocaleString('ko-KR')} 회<br>예산 차단: 미설정 ✕`;
+  let billing, sonar;
+  window.Ocean.scene(36, {
+    leave() { billing.stop(); },
+    title: '30명이 고래 퀴즈를 풀면, AI 비용은 얼마일까요?',
+    topic: 'API 키와 사용량',
+    notes: `<b>먼저 예상</b> 물고기 한 마리가 학생 한 명입니다. 새 문제를 한 번 만들어 저장한 뒤 30명이 열면 생성은 몇 번일까요? 비용 확인 후 ‘각자 새로 만들기’로 바꿉니다. 1회 10원은 계산을 위한 가정이며 실제 요금은 모델·입출력량 등에 따라 다릅니다.<br>
+      <b>추가 요청</b> 브라우저에 비밀 키를 넣으면 노출될 수 있습니다. 키가 노출되어 100회 더 사용된 상황을 가정합니다. 서버 방식에서는 처음부터 키를 서버에만 두고 인증과 학급별 생성 상한 30회를 적용합니다. 같은 학급에서 상한까지는 추가 요청도 통과합니다.<br>
+      <b>구분</b> 제공자의 예산 알림은 앱에서 직접 구현한 차단과 다릅니다. 이미 유출된 키는 폐기·교체하고 사용 기록도 점검합니다.`,
+    init(root, tell) {
+      root.classList.add('sf-sea', 'sf-cost');
+      root.innerHTML = `<div class="sf-cost-head">
+          <div>${choice('quiz', ['한 문제 공유하기', '각자 새로 만들기'])}</div>
+          <div>${choice('key', ['브라우저에 키', '서버에만 키'])}</div>
+          <div class="sf-rate">가상 단가 <b>1회 10원</b></div>
+        </div>
+        ${canvas}
+        <div class="sf-pupils">우리 반 <b>30명</b></div>
+        <div class="sf-key-place"></div>
+        <div class="sf-bill"><div class="sf-equation"></div><div><strong></strong> 원</div><div class="sf-extra"></div></div>
+        <div class="sf-foot">${action('수업 비용 확인')}</div>`;
+      const quiz = [...root.querySelectorAll('[data-quiz]')];
+      const key = [...root.querySelectorAll('[data-key]')];
+      const go = root.querySelector('.sf-go');
+      billing = school(root);
+      let individual, server, phase;
+      function paint() {
+        const base = individual ? 30 : 1;
+        const added = phase === 2 ? 100 : 0;
+        const total = server ? Math.min(base + added, 30) : base + added;
+        quiz.forEach((button, i) => press(button, i === individual));
+        key.forEach((button, i) => press(button, i === server));
+        root.classList.toggle('sf-limited', Boolean(server));
+        root.classList.toggle('sf-flood', Boolean(added && !server));
+        root.safety={base,added,total,server,phase};
+        billing.show(root.safety);
+        if (phase && !reduced()) root.querySelector('.sf-bill strong').animate([
+          {transform:'translateY(-18px) scale(.7)',opacity:.25}, {transform:'scale(1.12)',offset:.68}, {transform:'none'}
+        ], {duration:630,easing:'ease-out'});
+        root.querySelector('.sf-key-place').textContent = server ? '인증 · 학급당 30회 제한' : '브라우저에 키 전달 · 제한 없음';
+        root.querySelector('.sf-equation').textContent = phase ? `AI 생성 ${total}회 × 10원` : 'AI 생성 몇 회?';
+        root.querySelector('.sf-bill strong').textContent = phase ? (total * 10).toLocaleString('ko-KR') : '?';
+        root.querySelector('.sf-extra').textContent = added ? `수업 ${base}회 + 추가 ${total - base}회` : phase ? '수업 요청만 계산' : '예상해 보세요';
+        go.textContent = ['수업 비용 확인', '추가 100회 시도', '수업 비용만 보기'][phase];
+        if (!phase) tell('같은 30명입니다. <b>저장한 문제를 열 때</b>도 AI가 새로 만들까요?');
+        else if (!added) tell(individual ? '한 명씩 새로 만들면 <b>30회</b>입니다. 저장한 한 문제를 공유하면 1회입니다.' : '새로 만들 때만 <b>1회</b>입니다. 30명이 저장된 문제를 열어도 추가 생성은 없습니다.');
+        else if (server) tell(`학급 한도 30회 중 ${base}회 사용 · 추가 100회 중 <b>${total - base}회 허용, ${base + added - total}회 차단</b>`);
+        else tell('브라우저에 보낸 키가 노출돼 <b>100회 더 사용된 경우</b>입니다. 서버 설정과 비교해 보세요.');
+      }
+      quiz.forEach((button, i) => button.onclick = () => { individual = i; paint(); });
+      key.forEach((button, i) => button.onclick = () => { server = i; paint(); });
+      go.onclick = () => { phase = phase === 1 ? 2 : 1; paint(); };
+      return function reset() { individual = server = phase = 0; paint(); };
     }
-    drawFlow(clk);
-    if (slide.classList.contains('active')) raf = requestAnimationFrame(frame);
-  }
-
-  btnBad.onclick = () => setMode(false);
-  btnGood.onclick = () => setMode(true);
-  slide.addEventListener('keydown', e => {
-    if (e.target.closest('button') && [' ', 'Enter'].includes(e.key)) e.stopPropagation();
   });
 
-  setMode(false);
-  window.HOOKS ||= {};
-  HOOKS['s-api-key'] = {
-    enter() { setMode(false); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); },
-    leave() { cancelAnimationFrame(raf); }
-  };
-})();
+  // One fictional record and one allow-list for the preview, counters and particles.
+  const extra = [ ['이름','김하늘'], ['학교','가상초등학교'], ['소속','4학년 2반'],
+    ['평가','과학 60점'], ['관찰','발표할 때 불안해함'] ];
+  const answer = '고래는 아가미로 숨을 쉬어요.';
+  const task = '초등학생의 오개념을 바로잡는 격려의 피드백을 작성해 주세요.';
+  const reply = '고래도 물속에 살지만, 물고기와 달리 폐로 숨을 쉬어요. 수면으로 올라오는 이유를 생각해 볼까요?';
+  const google = 'https://ai.google.dev/gemini-api/terms?hl=ko';
+  const openai = 'https://developers.openai.com/api/docs/guides/your-data';
+  const source = (url,label) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+  const prompt = `초등학생의 과학 답안에 피드백을 주는 앱을 만들어 줘.
+① 이름·학교·학번·점수·관찰 기록은 외부 AI 요청에서 제외해.
+② 서버에서 허용한 답안과 피드백 지시만 요청에 넣어.
+③ 답안 속 개인정보를 교사가 검토·수정하도록 해.
+④ 전송 직전 실제 요청을 보여 주고 확인 후에만 보내.
+⑤ 학생과 피드백은 앱 내부에서만 연결해.
+⑥ 가상 자료로 전송 본문에 제외한 정보가 없는지 검증해.`;
 
-// 37 · 학생 개인정보 외부 전송 검사 시뮬레이션
-(() => {
-  const slide = document.querySelector('#s-privacy');
-  if (!slide) return;
-  const $ = s => slide.querySelector(s);
-  const $$ = s => [...slide.querySelectorAll(s)];
-
-  const CASES = {
-    real: {
-      state: 'stop', icon: '🛑', verdict: '전송 정지!',
-      msg: '학생 실명·성적·가정환경 감지!\n외부 API 서버 전송을 차단했습니다.',
-      server: '전송 차단됨 (수신 데이터 0 B)\n\n교사가 열람할 수 있는 정보라도 외부 AI 서버로 보내면 안 됩니다.',
-      doc: `<strong>[수행평가 및 상담 기록 · 가상 예시]</strong><br><br>
-        학생: <mark>5학년 2반 김○○ (14번)</mark><br>
-        점수: <mark>과학 서술형 62점</mark><br>
-        메모: <mark>최근 가정 내 갈등으로 수업 집중이 어려움</mark>. 맞춤 피드백 작성 요청.`,
-      claim: '내가 볼 수 있는 정보라고 해서 <strong class="r">외부 AI에게 보여 줘도 되는 것</strong>은 아닙니다.'
-    },
-    masked: {
-      state: 'warn', icon: '⚠️', verdict: '재식별 주의!',
-      msg: '이름만 지웠지만 학반·번호·특이사항으로\n특정 학생을 알아볼 수 있습니다.',
-      server: '위험 경고: 부분 비식별 상태\n\n학급 내 소수 특성(대회 수상·질병·특이 상황)만으로도 개인 식별이 가능합니다.',
-      doc: `<strong>[이름만 지운 관찰 메모 · 가상 예시]</strong><br><br>
-        학생: <mark class="warn">5학년 2반 14번 (이름 삭제)</mark><br>
-        특징: <mark class="warn">지난달 전국 과학탐구대회 금상 수상자</mark><br>
-        메모: 발표 태도가 우수함. 생기부 문장 다듬기 요청.`,
-      claim: '<strong class="y">이름만 지워도</strong> 학반·특이사항 등 주변 정보로 <strong class="y">학생을 특정(재식별)</strong>할 수 있습니다.'
-    },
-    safe: {
-      state: 'ok', icon: '✅', verdict: '안전 통과',
-      msg: '개인정보 없음 · 공개/가상 자료 확인!\n외부 AI API로 안전하게 전송됩니다.',
-      server: '안전 수신 완료 ✓\n\n공개 사진과 일반 학습 조건만 전달되어 과학 퀴즈 3문항을 생성합니다.',
-      doc: `<strong>[수업용 공개 · 가상 자료]</strong><br><br>
-        자료: <mark class="ok">공개 라이선스 고래 사진</mark><br>
-        대상: <mark class="ok">초등 5학년 · 보통 난이도</mark><br>
-        요청: <mark class="ok">객관식 과학 퀴즈 3문항과 해설 생성</mark> (개인정보 0건)`,
-      claim: '개발·테스트는 <strong class="g">가상·공개 자료만 사용</strong>하고, 민감 자료는 <strong class="c">로컬 AI</strong>나 교사 직접 처리를 택합니다.'
+  // Keep the explanation and path visible even in the 2D presentation mode.
+  function network(root) {
+    const control=root.classList.contains('tr-control');
+    const redraw = Ocean.paint(root,(c,t)=>{
+      const s=root.route;
+      if(!s) return;
+      c.translate(600,0);
+      const y=control?360:282, color=s.branch?gold:mint;
+      glow(c,731,y,300,'#389cee',.36);
+      for(let i=0;i<(s.blocked||s.run?0:12);i++) {
+        const a=i*2.4+t*.32;
+        c.beginPath(); c.moveTo(179,y); c.bezierCurveTo(435, y+sin(a)*96,560,y+cos(a)*250,900,y-35);
+        c.strokeStyle=(s.blocked?'#6689ad':color)+'66'; c.lineWidth=2; c.stroke();
+        if(!s.blocked){const u=(i/12+t*.24)%1;circle(c,179+522*u,y+sin(u*Math.PI)*sin(a)*65,4,color);}
+      }
+      if(!s.intro){
+        c.beginPath();c.moveTo(194,y);c.bezierCurveTo(475,y-120,204,y-226,116,y-98);c.strokeStyle=mint;c.lineWidth=5;c.stroke();
+      }
+      c.drawImage(whaleSilhouette,479,y-163,618,310);
+      for(let i=0;i<s.count;i++){
+        const h=y+75-i*22;
+        c.fillStyle='#102c49'; c.fillRect(80,h,184,19); c.fillStyle=i<2?mint:gold;c.fillRect(82,h,180,5);
+      }
+      if(s.blocked) line(c,373,y-88,373,y+88,mint,10);
+    });
+    return (state,labels)=>{
+      root.route = {...state,since:performance.now()};
+      root.querySelector('.tr-flow').hidden=!!state.intro;
+      root.querySelector('.tr-labels').innerHTML=labels.map(l=>`<span>${l}</span>`).join('');
+      root.classList.toggle('tr-warn',state.branch);
+      redraw();
+    };
+  }
+  const whaleSilhouette=document.createElement('canvas');
+  whaleSilhouette.width=620; whaleSilhouette.height=310;
+  const ink=whaleSilhouette.getContext('2d');
+  ink.fillStyle='#61ebe6'; ink.shadowBlur=20;ink.shadowColor='#14aaff';
+  ink.fill(new Path2D('M24 122 Q46 44 225 69 Q309 74 350 108 Q373 71 405 95 Q390 113 408 130 Q512 183 531 106 Q463 82 462 22 Q520 24 552 79 Q577 38 612 52 Q607 105 556 112 Q515 225 349 209 Q366 260 431 286 Q307 310 239 214 Q65 225 24 122 Z M96 138 a7 7 0 1 1 14 0 a7 7 0 1 1 -14 0'),'evenodd');
+  const labels='<div class="tr-flow" hidden>↶ 피드백</div><div class="tr-labels"></div>';
+  const guide = [
+    ['AI 학습','AI는 무엇으로 배울까요?',`문서와 이미지 같은 예시를 반복해서 보며 <b>모델 내부의 연결 강도</b>를 조정해요.`,`서비스 정책에 따라 <em>우리가 보낸 질문과 AI의 답변</em>도 학습 자료가 될 수 있어요.`],
+    ['학생 답안','피드백을 요청했어요.',`<div class="tr-paper"><small>가상 학생 · 과학 평가</small><strong>“${answer}”</strong>${extra.map(f=>f[1]).join(' · ')}</div>`, `<b>AI 피드백</b>　고래는 물고기와 달리 폐로 숨을 쉬어요.`],
+    ['추가 활용','답변이 돌아온 뒤에도',`회사는 정책에 따라 입력과 답변을 선별해 <em>품질 검토나 모델 학습</em>에 쓸 수 있어요.`, `학생의 이름과 관찰 기록까지 사람이 검토할 수 있고, 학습 후에는 <em>특정 정보의 영향만 지우기 어려워요.</em>`],
+    ['공식 약관','Gemini API 무료 서비스',`<blockquote>“민감한 정보, 기밀 정보 또는 <mark>개인 정보를 '무료 서비스'에 제출하지 마세요.</mark>”</blockquote>`, `품질 개선을 위해 사람이 입력과 출력을 검토할 수 있어요.<br>${source(google,'Google 추가 서비스 약관')}`]
+  ];
+  const lesson = [
+    '고래를 이루는 빛은 <b>학습에 쓰이는 수많은 예시</b>를 나타냅니다.',
+    '지금 답변을 만드는 <b>추론</b>만으로 모델이 바로 바뀌지는 않습니다.',
+    '주황색은 <b>약관상 가능한 경로</b>입니다. 보낸 답안이 모두 학습에 쓰이는 건 아닙니다.',
+    '피드백을 위한 학생 정보, <b>모델 개선에 쓰이지 않게 하려면</b> 어떻게 해야 할까요?'
+  ];
+  Ocean.scene(37,{
+    title:'학생의 답안이 <span>AI 학습 자료</span>가 된다면?', topic:'데이터 학습 · 위험',
+    notes:`① 고래 형상은 모델 개선을 비유한 것입니다. 실제 서비스 내부를 관찰한 화면이 아닙니다.<br>② 교사는 과학 피드백만 원했는데 이름과 관찰 기록도 요청에 넣었습니다. 답변을 만드는 일(추론)과 나중에 모델을 바꾸는 일(학습)은 별개입니다.<br>③ 품질 검토와 모델 학습은 가능한 별도 용도입니다. 특정 정보가 다른 사용자에게 그대로 노출된다는 뜻은 아닙니다.<br>④ 한국의 Gemini API 무료 서비스 예입니다. Cloud Billing 적용 여부와 이용 지역에 따라 조건이 다릅니다. 다음 장에서 약관과 요청을 각각 바꿉니다.`,
+    init(root,tell){
+      root.classList.add('tr-lab','tr-story');
+      root.innerHTML=`<div class="tr-text"></div>${labels}
+        <div class="tr-nav">${guide.map(([label],i)=>`<button type="button" data-step="${i}"><small>0${i+1}</small> ${label}</button>`).join('')}
+        <button class="oc-primary tr-next" type="button"></button></div>`;
+      const show=network(root),next=root.querySelector('.tr-next');
+      const steps=[...root.querySelectorAll('[data-step]')];
+      let step;
+      function go(i){
+        step=i;
+        const [,heading,a,b]=guide[i];
+        root.querySelector('.tr-text').innerHTML=`<h3>${heading}</h3><div>${a}</div><div>${b}</div>`;
+        steps.forEach((btn,k)=>press(btn,k===i));
+        next.textContent=['학생 답안 보내기 →','추가 경로 보기 →','약관에서 확인 →','다시 살펴보기 ↺'][i];
+        show({count:7,intro:i===0,branch:i>=2,blocked:false,run:i===1},[
+          ['문서 · 이미지 · 코드','답안·지시 등 7개 항목','학생 정보 + 답변','무료 서비스 예시'][i],
+          ['모델 학습','현재 요청만 처리','향후 학습에 활용 가능','품질 검토 · 모델 개선 가능'][i]
+        ]);
+        tell(lesson[i]);
+      }
+      steps.forEach((btn,i)=>btn.onclick=()=>go(i));
+      next.onclick=()=>go((step+1)%guide.length);
+      return ()=>go(0);
     }
-  };
-
-  let curKey = 'real', raf = 0;
-  const tabs = $$('.pv-tab');
-  const cv = $('#pvCv'), ctx = cv.getContext('2d');
-
-  function selectCase(key) {
-    curKey = key;
-    const c = CASES[key];
-    tabs.forEach(t => t.classList.toggle('on', t.dataset.case === key));
-    $('#pvDoc').innerHTML = c.doc;
-    $('#pvShield').className = 'pv-shield ' + c.state;
-    $('#pvIcon').textContent = c.icon;
-    $('#pvVerdict').textContent = c.verdict;
-    $('#pvGateMsg').textContent = c.msg;
-    $('#pvServerOut').textContent = c.server;
-    $('#pvClaim').innerHTML = c.claim;
-    $('#pvCleanBtn').style.display = key === 'safe' ? 'none' : 'inline-block';
-  }
-
-  function drawPipe(clk) {
-    const w = cv.width, h = cv.height;
-    ctx.clearRect(0, 0, w, h);
-    const y = h * 0.48;
-    const col = curKey === 'safe' ? '#64efbf' : curKey === 'warn' ? '#ffd076' : '#ff7b9c';
-
-    // 왼쪽 박스(x=548) → 중앙 게이트(x=855) → 오른쪽 서버(x=1255)
-    ctx.save();
-    ctx.strokeStyle = col; ctx.globalAlpha = 0.35; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(548, y); ctx.lineTo(curKey === 'real' ? 830 : 1255, y); ctx.stroke();
-
-    for (let i = 0; i < 4; i++) {
-      const u = ((clk * 0.65 + i * 0.25) % 1);
-      const endX = curKey === 'real' ? 810 : 1240;
-      const px = 556 + u * (endX - 556);
-      ctx.beginPath(); ctx.arc(px, y, 7, 0, Math.PI * 2);
-      ctx.fillStyle = '#fff'; ctx.shadowColor = col; ctx.shadowBlur = 18; ctx.globalAlpha = 1; ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function frame(now) {
-    drawPipe(now / 1000);
-    if (slide.classList.contains('active')) raf = requestAnimationFrame(frame);
-  }
-
-  tabs.forEach(t => { t.onclick = () => selectCase(t.dataset.case); });
-  $('#pvCleanBtn').onclick = () => selectCase('safe');
-  slide.addEventListener('keydown', e => {
-    if (e.target.closest('button') && [' ', 'Enter'].includes(e.key)) e.stopPropagation();
   });
 
-  selectCase('real');
-  window.HOOKS ||= {};
-  HOOKS['s-privacy'] = {
-    enter() { selectCase('real'); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); },
-    leave() { cancelAnimationFrame(raf); }
-  };
-})();
-
-// 38 · AI 에이전트와 업무포털(나이스) 권한 시야 X-ray 시뮬레이션
-(() => {
-  const slide = document.querySelector('#s-agent-portal');
-  if (!slide) return;
-  const $ = s => slide.querySelector(s);
-
-  const btn = $('#ptXrayBtn');
-  let xray = false;
-
-  function setXray(on) {
-    xray = on;
-    slide.classList.toggle('xray-on', xray);
-    btn.textContent = xray ? '↺ 일반 업무 화면으로 되돌리기' : '👁 에이전트가 볼 수 있는 시야 확인하기';
-    $('#ptClaim').innerHTML = xray
-      ? 'AI API는 <strong class="c">무엇을 보내는지</strong> 확인하고, AI 에이전트는 <strong class="r">무엇을 허용하는지</strong> 확인해야 합니다.'
-      : '“공문 3줄만 요약해 줘”라고 말했지만, <strong class="y">로그인된 업무 화면에 에이전트를 연결하면</strong> 어떻게 될까요?';
-  }
-
-  btn.onclick = () => setXray(!xray);
-  slide.addEventListener('keydown', e => {
-    if (e.target.closest('button') && [' ', 'Enter'].includes(e.key)) e.stopPropagation();
+  const policies=[
+    ['Gemini 무료','입력과 답변을 제품·머신러닝 기술 개선에 쓸 수 있어요.','개인정보를 제출하지 말라는 안내가 있어요.',google],
+    ['Gemini 유료','입력과 답변을 Google 제품 개선에 쓰지 않아요.','활성 Cloud Billing 적용 시 무료 할당량도 이 조건이에요.',google],
+    ['OpenAI API','기본적으로 입력과 답변을 기반 모델 학습에 쓰지 않아요.','데이터 공유에 따로 동의했다면 조건이 달라져요.',openai]
+  ];
+  Ocean.scene(38,{
+    title:'AI 학습에 쓰이지 않게, <span>무엇을 바꿀까요?</span>',topic:'데이터 학습 · 보호',
+    notes:`한국에서의 일반적인 이용 조건을 비교합니다. 실제 계약이나 계정 설정을 바꾸는 스위치가 아닙니다. 개인용 구독과 API는 별개입니다.<br>① 학습 미사용 정책을 선택해도 학생 정보는 전송됩니다. ② 오개념 피드백에 불필요한 항목을 빼고 답안 안의 식별 단서도 확인합니다. ③ 요청 본문을 검토한 뒤 모의 실행합니다. 이 실습의 두 조건은 시연용이며, 실사용 승인 기준이 아닙니다.<br>앱을 만들 때 학교 지침, 처리 근거, 사용 대상 연령, 최신 약관을 확인하세요. 프롬프트만으로 정책은 바뀌지 않습니다. 학습 미사용은 무보관을 뜻하지 않습니다.`,
+    init(root,tell){
+      root.classList.add('tr-lab','tr-control');
+      root.innerHTML=`<div class="tr-fields">
+        <div class="tr-row"><h3>전송 항목 <span></span></h3><button class="tr-clear">필수만 남기기</button></div>
+        ${extra.map(([k,v],i)=>`<button class="tr-item" data-field="${i}"><small>${k}</small>${v}<i></i></button>`).join('')}
+        <div class="tr-required"><b>필수 2개</b>　학생 답안 + 피드백 지시<br>“${answer}”</div>
+      </div>
+      <div class="tr-policy"><div>${policies.map(([name],i)=>`<button data-policy="${i}">${name}</button>`).join('')}</div><p></p></div>
+      ${labels}<div class="tr-nav"><button class="tr-code">바이브코딩 프롬프트</button><button class="oc-primary tr-review">전송 내용 확인 →</button></div>
+      <div class="tr-detail" hidden><div class="tr-row"><h3></h3><button class="tr-back">← 돌아가기</button></div><div class="tr-body"></div><div class="tr-actions"><button class="oc-primary"></button></div></div>`;
+      const show=network(root),q=s=>root.querySelector(s);
+      const fields=[...root.querySelectorAll('[data-field]')],tabs=[...root.querySelectorAll('[data-policy]')];
+      const pane=q('.tr-detail'),body=q('.tr-body'),act=q('.tr-actions button'),review=q('.tr-review'),back=q('.tr-back');
+      let choice,selected,mode;
+      function paint(view='edit'){
+        mode=view;
+        const [name,rule,note,url]=policies[choice];
+        const included=extra.filter((_,i)=>selected[i]);
+        const count=2+included.length, blocked=choice!==0, ready=blocked&&count===2;
+        const message=!blocked?'모델 개선에 쓰지 않는 이용 조건을 선택하세요.':count>2?`추가 정보 ${count-2}개를 제외하세요.`:'답안 안에 이름 등 식별 단서가 없는지 확인하세요.';
+        tabs.forEach((btn,i)=>press(btn,i===choice));
+        fields.forEach((btn,i)=>{press(btn,selected[i]);btn.lastElementChild.textContent=selected[i]?'✓':'−';});
+        q('.tr-clear').textContent=count>2?'필수만 남기기':'전체 선택';
+        q('.tr-row h3 span').textContent=`${count} / 7`;
+        q('.tr-policy p').innerHTML=`${rule}<br>${note} ${source(url,'공식 문서')}`;
+        const done=mode==='done';
+        const path=blocked?(choice===2?'기반 모델 학습 · 기본 미사용':'모델 개선 · 미사용'):'모델 개선 · 활용 가능';
+        show({branch:!blocked,blocked,count,run:done},[done?'피드백 도착':`외부 전송 예정 · ${count}개`,path]);
+        pane.hidden=mode==='edit';
+        q('.tr-fields').hidden=!pane.hidden;
+        q('.tr-nav').hidden=!pane.hidden;
+          if(mode==='edit'){
+          tell(!blocked?'먼저 <b>API 이용 조건</b>을 바꿔 보세요. 어떤 경로가 닫힐까요?':count>2?'학습 경로는 닫혔지만 <b>학생 정보는 여전히 전송</b>됩니다. 어떤 항목을 뺄까요?':'답안과 지시만 남겼어요. <b>실제 요청에 들어갈 문장</b>을 확인하세요.');
+        }else if(mode==='review'){
+          q('.tr-detail h3').textContent=`요청 미리보기 · ${count}개`;
+          body.innerHTML=`<strong>${name}</strong><div class="tr-request">${included.map(a=>a.join(' : ')).concat('답안 : '+answer,'지시 : '+task).join('\n')}</div><p>${message}</p>`;
+          act.textContent=ready?'확인 후 모의 실행 →':'설정 수정하기';
+          tell(ready?'외부로 보낼 문장에 <b>학생을 알아볼 단서</b>가 남아 있나요?':'이 실습에서는 <b>학습 미사용 조건과 최소 전송</b>을 모두 확인해야 실행합니다.');
+        }else if(done){
+          q('.tr-detail h3').textContent='피드백 도착';
+          body.innerHTML=`<strong>${name} · 답안과 지시만 전송</strong><blockquote>${reply}</blockquote><p>학생과 피드백은 우리 앱 안에서만 연결해요.</p>`;
+          act.textContent='바이브코딩 프롬프트';
+          tell('학습에 쓰지 않아도, <b>서버에 기록은 얼마나 남을까요?</b>');
+        }else{
+          q('.tr-detail h3').textContent='바이브코딩 지시문';
+          body.innerHTML=`<div class="tr-prompt" tabindex="0">${prompt}</div>`;
+          act.textContent='프롬프트 복사';
+          tell('지시문만으로 <b>API 약관은 바뀌지 않아요.</b> 실제 요청과 학교 지침도 확인하세요.');
+        }
+      }
+      tabs.forEach((btn,i)=>btn.onclick=()=>{choice=i;paint();});
+      fields.forEach((btn,i)=>btn.onclick=()=>{selected[i]=!selected[i];paint();});
+      q('.tr-clear').onclick=()=>{selected.fill(!selected.some(Boolean));paint();};
+      function open(view){paint(view);act.focus({preventScroll:true});}
+      review.onclick=()=>open('review');
+      q('.tr-code').onclick=()=>open('code');
+      back.onclick=()=>{paint();review.focus({preventScroll:true});};
+      act.onclick=async()=>{
+        if(mode==='review')return choice&&!selected.some(Boolean)?open('done'):back.click();
+        if(mode==='done')return open('code');
+        if(mode!=='code')return;
+        try{await navigator.clipboard.writeText(prompt);if(mode==='code')act.textContent='복사 완료 ✓';}
+        catch{
+          if(mode!=='code')return;
+          window.getSelection().selectAllChildren(q('.tr-prompt'));
+          act.textContent='선택한 내용을 ⌘C / Ctrl+C로 복사';
+        }
+      };
+      return ()=>{choice=0;selected=extra.map(()=>true);paint();};
+    }
   });
-
-  setXray(false);
-  window.HOOKS ||= {};
-  HOOKS['s-agent-portal'] = {
-    enter() { setXray(false); },
-    leave() {}
-  };
 })();
