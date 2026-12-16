@@ -307,10 +307,15 @@
     notes:`한국에서의 일반적인 이용 조건을 비교합니다. 실제 계약이나 계정 설정을 바꾸는 스위치가 아닙니다. 개인용 구독과 API는 별개입니다.<br>① 학습 미사용 정책을 선택해도 학생 정보는 전송됩니다. ② 오개념 피드백에 불필요한 항목을 빼고 답안 안의 식별 단서도 확인합니다. ③ 요청 본문을 검토한 뒤 모의 실행합니다. 이 실습의 두 조건은 시연용이며, 실사용 승인 기준이 아닙니다.<br>앱을 만들 때 학교 지침, 처리 근거, 사용 대상 연령, 최신 약관을 확인하세요. 프롬프트만으로 정책은 바뀌지 않습니다. 학습 미사용은 무보관을 뜻하지 않습니다.`,
     init(root,tell){
       root.classList.add('tr-lab','tr-control');
+      const required=[['답안',answer],['지시',task]];
+      const allFields=[...extra,...required];
       root.innerHTML=`<div class="tr-fields">
         <div class="tr-row"><h3>전송 항목 <span></span></h3><button class="tr-clear">필수만 남기기</button></div>
-        ${extra.map(([k,v],i)=>`<button class="tr-item" data-field="${i}"><small>${k}</small>${v}<i></i></button>`).join('')}
-        <div class="tr-required"><b>필수 2개</b>　학생 답안 + 피드백 지시<br>“${answer}”</div>
+        ${allFields.map(([k,v],i)=>{
+          const fixed=i>=extra.length;
+          const attrs=fixed?'disabled aria-pressed="true"':`data-field="${i}"`;
+          return `<button class="tr-item${fixed?' tr-required':''}" ${attrs}><small>${k}</small><span>${v}</span><i aria-hidden="true">${fixed?'✓':''}</i></button>`;
+        }).join('')}
       </div>
       <div class="tr-policy"><div>${policies.map(([name],i)=>`<button data-policy="${i}">${name}</button>`).join('')}</div><p></p></div>
       ${labels}<div class="tr-nav"><button class="tr-code">바이브코딩 프롬프트</button><button class="oc-primary tr-review">전송 내용 확인 →</button></div>
@@ -323,12 +328,13 @@
         mode=view;
         const [name,rule,note,url]=policies[choice];
         const included=extra.filter((_,i)=>selected[i]);
-        const count=2+included.length, blocked=choice!==0, ready=blocked&&count===2;
-        const message=!blocked?'모델 개선에 쓰지 않는 이용 조건을 선택하세요.':count>2?`추가 정보 ${count-2}개를 제외하세요.`:'답안 안에 이름 등 식별 단서가 없는지 확인하세요.';
+        const request=[...included,...required];
+        const count=request.length, blocked=choice!==0, ready=blocked&&!included.length;
+        const message=!blocked?'모델 개선에 쓰지 않는 이용 조건을 선택하세요.':included.length?`추가 정보 ${included.length}개를 제외하세요.`:'답안 안에 이름 등 식별 단서가 없는지 확인하세요.';
         tabs.forEach((btn,i)=>press(btn,i===choice));
-        fields.forEach((btn,i)=>{press(btn,selected[i]);btn.lastElementChild.textContent=selected[i]?'✓':'−';});
-        q('.tr-clear').textContent=count>2?'필수만 남기기':'전체 선택';
-        q('.tr-row h3 span').textContent=`${count} / 7`;
+        fields.forEach((btn,i)=>{press(btn,selected[i]);btn.lastElementChild.textContent=selected[i]?'✓':'';});
+        q('.tr-clear').textContent=included.length?'필수만 남기기':'전체 선택';
+        q('.tr-row h3 span').textContent=`${count} / ${allFields.length}`;
         q('.tr-policy p').innerHTML=`${rule}<br>${note} ${source(url,'공식 문서')}`;
         const done=mode==='done';
         const path=blocked?(choice===2?'기반 모델 학습 · 기본 미사용':'모델 개선 · 미사용'):'모델 개선 · 활용 가능';
@@ -337,10 +343,10 @@
         q('.tr-fields').hidden=!pane.hidden;
         q('.tr-nav').hidden=!pane.hidden;
           if(mode==='edit'){
-          tell(!blocked?'먼저 <b>API 이용 조건</b>을 바꿔 보세요. 어떤 경로가 닫힐까요?':count>2?'학습 경로는 닫혔지만 <b>학생 정보는 여전히 전송</b>됩니다. 어떤 항목을 뺄까요?':'답안과 지시만 남겼어요. <b>실제 요청에 들어갈 문장</b>을 확인하세요.');
+          tell(!blocked?'먼저 <b>API 이용 조건</b>을 바꿔 보세요. 어떤 경로가 닫힐까요?':included.length?'학습 경로는 닫혔지만 <b>학생 정보는 여전히 전송</b>됩니다. 어떤 항목을 뺄까요?':'답안과 지시만 남겼어요. <b>실제 요청에 들어갈 문장</b>을 확인하세요.');
         }else if(mode==='review'){
           q('.tr-detail h3').textContent=`요청 미리보기 · ${count}개`;
-          body.innerHTML=`<strong>${name}</strong><div class="tr-request">${included.map(a=>a.join(' : ')).concat('답안 : '+answer,'지시 : '+task).join('\n')}</div><p>${message}</p>`;
+          body.innerHTML=`<strong>${name}</strong><div class="tr-request">${request.map(a=>a.join(' : ')).join('\n')}</div><p>${message}</p>`;
           act.textContent=ready?'확인 후 모의 실행 →':'설정 수정하기';
           tell(ready?'외부로 보낼 문장에 <b>학생을 알아볼 단서</b>가 남아 있나요?':'이 실습에서는 <b>학습 미사용 조건과 최소 전송</b>을 모두 확인해야 실행합니다.');
         }else if(done){
