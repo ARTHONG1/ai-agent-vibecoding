@@ -3,7 +3,7 @@ import {makeWhale} from './whale-3d.js';
 import {makeConsole} from './console-3d.js';
 import {makeLab} from './lab-3d.js';
 import {makeRetention} from './retention-3d.js?v=1';
-import {makeSafety} from './safety-3d.js?v=training1';
+import {makeSafety} from './safety-3d.js?v=training2';
 
 // One WebGL context for the whole section, allocated only on first entry.
 const canvas=document.createElement('canvas'), cache=new Map(), ray=new T.Raycaster();

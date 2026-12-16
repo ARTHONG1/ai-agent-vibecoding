@@ -183,12 +183,13 @@ function trainingScene({T,scene,camera,root}) {
   const glass=new T.MeshPhysicalMaterial({color:0x529ee3,metalness:.24,roughness:.12,clearcoat:1,transparent:true,opacity:.65,depthWrite:false});
   const layers=list(7,i=>{
     const layer=place(tower,new T.Group(),0,-.63+i*.216);
-    const m=i<2?mint:warm;
+    const m=!control&&i<2?mint:warm;
     slab(layer,ink,0,1.38,.124,1.38);
-    slab(layer,m,.063,1.36,.019,1.36);
+    const stripe=slab(layer,m,.063,1.36,.019,1.36);
     slab(layer,glass,.091,1.34,.052,1.34);
-    slab(layer,m,-.01,.22,.027,.016).position.set(-.46,-.01,.697);
-    return layer;
+    const light=slab(layer,m,-.01,.22,.027,.016);
+    light.position.set(-.46,-.01,.697);
+    return {layer,stripe,light};
   });
   const lid=slab(tower,nickel,.82,1.42,.08,1.42);
   slab(tower,nickel,-.799,1.51,.124,1.51);
@@ -307,7 +308,11 @@ function trainingScene({T,scene,camera,root}) {
     tower.scale.setScalar(control ? .8 : .92);
     tower.rotation.set(.28,-.49+.12*sin(t*.53),0);
     tower.position.y=(7-s.count)*.092-.21;
-    layers.forEach((o,i)=>{o.visible=i<s.count;o.position.y=-.63+.216*i+.025*sin(t*1.7+i);});
+    layers.forEach(({layer,stripe,light},i)=>{
+      layer.visible=i<s.count;
+      layer.position.y=-.63+.216*i+.025*sin(t*1.7+i);
+      if(control)stripe.material=light.material=s.revealed?mint:warm;
+    });
     lid.position.y=-.66+.216*s.count;
     gate.scale.setScalar(.87);gate.rotation.y=-.38;gate.visible=!close;iris.visible=lock.visible=s.blocked;
     rings[0].material=s.branch?warm:mint;

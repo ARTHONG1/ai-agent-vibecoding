@@ -238,7 +238,7 @@
       c.drawImage(whaleSilhouette,479,y-163,618,310);
       for(let i=0;i<s.count;i++){
         const h=y+75-i*22;
-        c.fillStyle='#102c49'; c.fillRect(80,h,184,19); c.fillStyle=i<2?mint:gold;c.fillRect(82,h,180,5);
+        c.fillStyle='#102c49'; c.fillRect(80,h,184,19); c.fillStyle=(control?s.revealed:i<2)?mint:gold;c.fillRect(82,h,180,5);
       }
       if(s.blocked) line(c,373,y-88,373,y+88,mint,10);
     });
@@ -310,44 +310,51 @@
       const required=[['답안',answer],['지시',task]];
       const allFields=[...extra,...required];
       root.innerHTML=`<div class="tr-fields">
-        <div class="tr-row"><h3>전송 항목 <span></span></h3><button class="tr-clear">필수만 남기기</button></div>
-        ${allFields.map(([k,v],i)=>{
-          const fixed=i>=extra.length;
-          const attrs=fixed?'disabled aria-pressed="true"':`data-field="${i}"`;
-          return `<button class="tr-item${fixed?' tr-required':''}" ${attrs}><small>${k}</small><span>${v}</span><i aria-hidden="true">${fixed?'✓':''}</i></button>`;
-        }).join('')}
+        <div class="tr-row"><h3>전송 항목 <span></span></h3><button class="tr-clear">정답 공개</button></div>
+        ${allFields.map(([k,v])=>`<button class="tr-item"><small>${k}</small><span>${v}</span><i aria-hidden="true"></i></button>`).join('')}
       </div>
       <div class="tr-policy"><div>${policies.map(([name],i)=>`<button data-policy="${i}">${name}</button>`).join('')}</div><p></p></div>
       ${labels}<div class="tr-nav"><button class="tr-code">바이브코딩 프롬프트</button><button class="oc-primary tr-review">전송 내용 확인 →</button></div>
       <div class="tr-detail" hidden><div class="tr-row"><h3></h3><button class="tr-back">← 돌아가기</button></div><div class="tr-body"></div><div class="tr-actions"><button class="oc-primary"></button></div></div>`;
       const show=network(root),q=s=>root.querySelector(s);
-      const fields=[...root.querySelectorAll('[data-field]')],tabs=[...root.querySelectorAll('[data-policy]')];
+      const fields=[...root.querySelectorAll('.tr-item')],tabs=[...root.querySelectorAll('[data-policy]')];
       const pane=q('.tr-detail'),body=q('.tr-body'),act=q('.tr-actions button'),review=q('.tr-review'),back=q('.tr-back');
-      let choice,selected,mode;
+      let choice,selected,mode,revealed;
+      function reveal(){
+        revealed=true;
+        selected=allFields.map(field=>required.includes(field));
+        paint();
+        q('.tr-clear').focus({preventScroll:true});
+      }
       function paint(view='edit'){
         mode=view;
         const [name,rule,note,url]=policies[choice];
-        const included=extra.filter((_,i)=>selected[i]);
-        const request=[...included,...required];
-        const count=request.length, blocked=choice!==0, ready=blocked&&!included.length;
-        const message=!blocked?'모델 개선에 쓰지 않는 이용 조건을 선택하세요.':included.length?`추가 정보 ${included.length}개를 제외하세요.`:'답안 안에 이름 등 식별 단서가 없는지 확인하세요.';
+        const request=allFields.filter((_,i)=>selected[i]);
+        const count=request.length, blocked=choice!==0, ready=blocked&&revealed;
+        const message=!revealed?'선택한 항목이 모두 피드백에 필요한가요?':!blocked?'모델 개선에 쓰지 않는 이용 조건을 선택하세요.':'답안 안에 이름 등 식별 단서가 없는지 확인하세요.';
         tabs.forEach((btn,i)=>press(btn,i===choice));
-        fields.forEach((btn,i)=>{press(btn,selected[i]);btn.lastElementChild.textContent=selected[i]?'✓':'';});
-        q('.tr-clear').textContent=included.length?'필수만 남기기':'전체 선택';
+        root.classList.toggle('tr-revealed',revealed);
+        fields.forEach((btn,i)=>{
+          btn.disabled=revealed;
+          press(btn,selected[i]);
+          btn.lastElementChild.textContent=selected[i]?'✓':'';
+        });
+        q('.tr-clear').textContent=revealed?'다시 풀기':'정답 공개';
+        q('.tr-code').hidden=!revealed;
         q('.tr-row h3 span').textContent=`${count} / ${allFields.length}`;
         q('.tr-policy p').innerHTML=`${rule}<br>${note} ${source(url,'공식 문서')}`;
         const done=mode==='done';
         const path=blocked?(choice===2?'기반 모델 학습 · 기본 미사용':'모델 개선 · 미사용'):'모델 개선 · 활용 가능';
-        show({branch:!blocked,blocked,count,run:done},[done?'피드백 도착':`외부 전송 예정 · ${count}개`,path]);
+        show({branch:!blocked,blocked,count,revealed,run:done},[done?'피드백 도착':`외부 전송 예정 · ${count}개`,path]);
         pane.hidden=mode==='edit';
         q('.tr-fields').hidden=!pane.hidden;
         q('.tr-nav').hidden=!pane.hidden;
-          if(mode==='edit'){
-          tell(!blocked?'먼저 <b>API 이용 조건</b>을 바꿔 보세요. 어떤 경로가 닫힐까요?':included.length?'학습 경로는 닫혔지만 <b>학생 정보는 여전히 전송</b>됩니다. 어떤 항목을 뺄까요?':'답안과 지시만 남겼어요. <b>실제 요청에 들어갈 문장</b>을 확인하세요.');
+        if(mode==='edit'){
+          tell(!revealed?'오개념에 대한 피드백을 받으려면 <b>어떤 항목</b>만 보내면 될까요?':!blocked?'답안과 지시만 남겼어요. 이제 <b>API 이용 조건</b>을 바꿔 보세요.':'답안과 지시만 남겼어요. <b>실제 요청에 들어갈 문장</b>을 확인하세요.');
         }else if(mode==='review'){
           q('.tr-detail h3').textContent=`요청 미리보기 · ${count}개`;
-          body.innerHTML=`<strong>${name}</strong><div class="tr-request">${request.map(a=>a.join(' : ')).join('\n')}</div><p>${message}</p>`;
-          act.textContent=ready?'확인 후 모의 실행 →':'설정 수정하기';
+          body.innerHTML=`<strong>${name}</strong><div class="tr-request">${request.map(a=>a.join(' : ')).join('\n')||'선택한 항목이 없어요.'}</div><p>${message}</p>`;
+          act.textContent=!revealed?'정답 공개':ready?'확인 후 모의 실행 →':'설정 수정하기';
           tell(ready?'외부로 보낼 문장에 <b>학생을 알아볼 단서</b>가 남아 있나요?':'이 실습에서는 <b>학습 미사용 조건과 최소 전송</b>을 모두 확인해야 실행합니다.');
         }else if(done){
           q('.tr-detail h3').textContent='피드백 도착';
@@ -363,13 +370,14 @@
       }
       tabs.forEach((btn,i)=>btn.onclick=()=>{choice=i;paint();});
       fields.forEach((btn,i)=>btn.onclick=()=>{selected[i]=!selected[i];paint();});
-      q('.tr-clear').onclick=()=>{selected.fill(!selected.some(Boolean));paint();};
+      function retry(){revealed=false;selected=allFields.map(()=>true);paint();}
+      q('.tr-clear').onclick=()=>revealed?retry():reveal();
       function open(view){paint(view);act.focus({preventScroll:true});}
       review.onclick=()=>open('review');
       q('.tr-code').onclick=()=>open('code');
       back.onclick=()=>{paint();review.focus({preventScroll:true});};
       act.onclick=async()=>{
-        if(mode==='review')return choice&&!selected.some(Boolean)?open('done'):back.click();
+        if(mode==='review')return !revealed?reveal():choice?open('done'):back.click();
         if(mode==='done')return open('code');
         if(mode!=='code')return;
         try{await navigator.clipboard.writeText(prompt);if(mode==='code')act.textContent='복사 완료 ✓';}
@@ -379,7 +387,7 @@
           act.textContent='선택한 내용을 ⌘C / Ctrl+C로 복사';
         }
       };
-      return ()=>{choice=0;selected=extra.map(()=>true);paint();};
+      return ()=>{choice=0;retry();};
     }
   });
 })();
