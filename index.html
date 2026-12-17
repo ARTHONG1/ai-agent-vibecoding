@@ -169,13 +169,13 @@
   <div class="z hn-bar">
     <button class="primary" id="hnRun">▶ 시작</button>
     <button id="hnStep">↺ 처음부터</button>
-    <button id="hnErr" class="tg">오류 넣기</button>
+    <button id="hnErr" class="tg" aria-pressed="false">오류 넣기</button>
     <span class="hn-ctx">서류함(컨텍스트)<span class="hn-gauge"><i id="hnCtx"></i></span><b id="hnCtxN">0%</b></span>
   </div>
   <div class="z hn-era" id="hnEra"></div>
   <aside class="notes">
     <b>핵심:</b> LLM은 지금도 '다음 글자'만 출력합니다. 그 글(도구 호출 JSON)을 실제 클릭·검색·저장으로 바꾸고, 결과(스크린샷·로그)를 다시 읽혀 주는 프로그램이 <b>하네스</b>입니다.<br>
-    <b>시연:</b> 왼쪽 사람 → 가운데 하네스(유리 상자, 안에 AI 두뇌) → 오른쪽 실제 세상(달력·한글 파일·학부모 휴대폰). ▶ 시작을 누를 때마다 한 단계씩: 종이 카드가 날아가고, 위쪽 생각→행동→관찰 칩이 켜지며, 아래 자막과 말풍선(실제로 오가는 글)이 뜹니다. 오류 넣기를 켜고 시작하면 검증 실패 → 스스로 수정. 발송 단계에서 차단기가 멈추면 "선생님: 승인"을 직접 누르세요. 부품을 클릭하면 옆에 용어 말풍선.<br>
+    <b>시연:</b> 왼쪽 사람 → 가운데 하네스(유리 상자, 안에 AI 두뇌) → 오른쪽 실제 세상(달력·한글 파일·학부모 휴대폰). ▶ 시작을 한 번 누르면 결과 보고까지 자동 재생됩니다. 같은 버튼으로 일시정지·계속할 수 있습니다. 종이 카드가 날아가고, 위쪽 생각→행동→관찰 칩이 켜지며, 아래 자막과 말풍선(실제로 오가는 글)이 뜹니다. 오류 넣기를 켜고 시작하면 검증 실패 → 스스로 수정. 발송 전 선생님이 검토하고 승인하는 장면도 자동으로 재생됩니다. 실제 파일 저장이나 알림 발송은 없습니다. 부품을 클릭하면 옆에 용어 말풍선.<br>
     <b>왜 2024년에?</b> 하단 연표가 실행 중 차례로 켜짐: ReAct(2022.10) · 함수 호출(2023.6) · 화면 보는 눈+픽셀 세기 훈련 · 컴퓨터 사용(2024.10) · MCP(2024.11). 재료가 한꺼번에 맞물린 시점.
   </aside>
 </section>
@@ -1963,7 +1963,7 @@
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
   const ok = !!document.createElement('canvas').getContext('webgl2') && !new URLSearchParams(location.search).has('2d');
-  if (ok) { import('./ocean-3d.js?v=8').catch(console.warn); import('./instructor-gl.js'); import('./harness-gl.js'); await import('./cover-gl.js'); }
+  if (ok) { import('./ocean-3d.js?v=8').catch(console.warn); import('./instructor-gl.js'); import('./harness-gl.js?v=auto1'); await import('./cover-gl.js'); }
   else { const s = document.createElement('script'); s.src = 'cover-swarm.js'; s.onload = () => document.getElementById('s-cover').classList.contains('active') && HOOKS['s-cover'].enter(); document.body.appendChild(s); }
 </script>
 </body>

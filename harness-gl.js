@@ -223,7 +223,7 @@ const SCRIPT = err => [
   [['llm', 'call'], 'call', '주문서: 달력', 'out', 'LLM 출력 — 글자일 뿐', '{"tool":"calendar.search","query":"4학년 체험학습"}', 1, 0, 'AI는 손이 없습니다. <b>"달력 찾아 줘"라는 주문서(글자)</b>만 씁니다', 'think'],
   [['call', 'tools', 'cal'], 'tools', '달력 조회', 'act', '하네스가 실제 실행', 'GET calendar → 11/18(수) 09:00~14:30', 0, 0, '<b>하네스</b>가 주문서대로 <b>진짜 달력</b>을 엽니다', 'act', 'cal'],
   [['cal', 'obs', 'ctx'], 'obs', '결과', 'obs', '관찰 → 서류함', '11/18(수) 09:00~14:30 · 국립생물자원관', 1, 0, '결과를 <b>찍어서(관찰)</b> 다시 서류함에 넣습니다', 'see'],
-  [['ctx', 'llm', 'call'], 'loop', '주문서: 파일', 'out', 'LLM 출력', '{"tool":"file.write","path":"안내장.hwpx","body":"…귀가 15:30…"}', 1, 0, '<b>다시 읽고 → 다음 주문서</b>. 이 반복이 <b>에이전트 루프</b>입니다', 'think'],
+  [['ctx', 'llm', 'call'], 'loop', '주문서: 파일', 'out', 'LLM 출력', `{"tool":"file.write","path":"안내장.hwpx","body":"…귀가 ${err ? '15:30' : '14:30'}…"}`, 1, 0, '<b>다시 읽고 → 다음 주문서</b>. 이 반복이 <b>에이전트 루프</b>입니다', 'think'],
   [['call', 'tools', 'mcp', 'file'], 'mcp', '한글 저장', 'act', 'MCP로 실행', 'hwp-mcp → 안내장.hwpx 저장', 0, 0, '한글 프로그램은 <b>MCP(표준 꽂개)</b>로 연결해 저장합니다', 'act', err ? 'fileBad' : 'file'],
   ...(err ? [
     [['file', 'obs', 'ctx'], 'obs', '오류 발견', 'bad', '관찰: 검증 실패', 'check: 귀가 15:30 ≠ 일정 14:30 ✗', 1, 0, '확인해 보니 <b class="r">시간이 틀렸습니다!</b> 이 결과도 서류함으로', 'see'],
@@ -232,29 +232,49 @@ const SCRIPT = err => [
   ] : []),
   [['file', 'obs', 'ctx'], 'obs', '검증 통과', 'obs', '관찰', 'check: 일정·장소·준비물 일치 ✓', 1, 0, '다시 확인 → <b class="g">통과</b>', 'see'],
   [['ctx', 'llm', 'call', 'guard', 'goal'], 'guard', '승인 요청', 'out', 'LLM 출력 → 가드레일', '{"tool":"send_message","to":"4학년 학부모"} → 승인 필요', 1, 'hold', '발송은 되돌릴 수 없어 <b>차단기(가드레일)</b>가 멈추고 <b>선생님께 묻습니다</b>', 'think'],
-  [['guard', 'phone'], 'tools', '발송', 'act', '승인 후 실행', '학부모 42명에게 알림 발송', 1, 0, '승인되자 차단기가 열리고 <b>실제로 발송</b>됩니다', 'act', 'phone'],
+  [['guard', 'phone'], 'tools', '발송', 'act', '승인 후 실행', '학부모 42명에게 알림 발송', 1, 0, '선생님의 승인으로 차단기가 열리고 <b>발송을 시연</b>합니다', 'act', 'phone'],
   [['phone', 'obs', 'goal'], 'obs', '보고', 'obs', '사람에게 보고', '완료: 안내장.hwpx 저장 · 학부모 42명 발송', 0, 0, '끝나면 결과를 확인해 <b>사람에게 보고</b>합니다', 'see']
 ];
 
-let run = 0, errOn = false, ctxN = 0, moving = null, idx = 0, busy = false, holdRes = null, focus = null;
-const alive = t => t === run, wait = ms => new Promise(r => setTimeout(r, ms));
+let run = 0, errOn = false, ctxN = 0, moving = null, idx = 0, focus = null;
+let playing = false, paused = false, elapsed = 0, dwell = null;
+const alive = t => t === run;
+// 카드 이동과 자막 읽기 모두 같은 재생 시간을 사용한다.
+const wait = ms => new Promise(res => { dwell = { until: elapsed + ms, res }; });
 const setCtx = n => { ctxN = n; const pct = Math.min(100, Math.round(n / 10 * 100)); $('hnCtx').style.width = pct + '%'; $('hnCtxN').textContent = pct + '%'; sheets.forEach((s, i) => s.visible = i < n); };
 const setLoop = s => loopEl.querySelectorAll('[data-s]').forEach(e => e.classList.toggle('on', e.dataset.s === s));
 function travel(a, b, label, t, cls) {
   const e = E[a + '>' + b]; if (!e) return Promise.resolve();
   paint(pTex, label, PCOL[cls] || '#22d3ee');
-  return new Promise(res => { moving = { e, t0: performance.now(), dur: 1200, res, label, tok: t, col: new THREE.Color(PCOL[cls] || '#22d3ee') }; });
+  return new Promise(res => { moving = { e, t0: elapsed, dur: 1100, res, label, tok: t, col: new THREE.Color(PCOL[cls] || '#22d3ee') }; });
 }
 function worldFx(w) {
   if (w === 'cal') W3.cal.pulse = 1;
   if (w === 'file' || w === 'fileBad') { W3.file.pulse = 1; paintScreen(W3.file.g.userData.scr, '안내장.hwpx', ['4학년 현장체험학습 안내', '일시 11/18(수) 09:00', w === 'file' ? '귀가 14:30 ✓' : '귀가 15:30 ✗', '장소 국립생물자원관'], '#3b82f6', '#ffffff'.replace('#ffffff', '#101830')); }
   if (w === 'phone') { W3.phone.pulse = 1; paintScreen(W3.phone.g.userData.scr, '봉수초 알림', ['체험학습 안내장', '11/18(수) 09:00', '귀가 14:30', '첨부: 안내장.hwpx'], '#34d399'); }
 }
-const steps = () => SCRIPT(errOn);
-function setBtn() { const n = steps().length; $('hnRun').textContent = idx >= n ? '✓ 완료' : idx === 0 ? '▶ 시작' : `▶ 다음 (${idx}/${n})`; $('hnRun').disabled = busy || idx >= n || !!holdRes; }
-async function next() {
-  if (busy || holdRes) return; const S = steps(); if (idx >= S.length) return;
-  const t = run; busy = true; setBtn(); closeBub();
+function setBtn(total) {
+  $('hnRun').textContent = playing
+    ? `${paused ? '▶ 계속' : 'Ⅱ 일시정지'} (${idx + 1}/${total})`
+    : idx ? '↻ 다시 보기' : '▶ 시작';
+  $('hnErr').disabled = playing;
+}
+async function play() {
+  if (playing) { paused = !paused; setBtn(SCRIPT(errOn).length); return; }
+  if (idx) reset();
+  const t = run, S = SCRIPT(errOn);
+  playing = true;
+  for (idx = 0; idx < S.length; idx++) {
+    setBtn(S.length);
+    await playStep(S, t);
+    if (!alive(t)) return;
+  }
+  playing = false; setBtn(); setLoop(''); focus = null;
+  cap.innerHTML = '<i>✓</i><span>AI는 <b>글자만</b> 썼습니다. 실행·확인·반복은 모두 <b>하네스</b>가 했습니다</span>';
+  for (const n in N) N[n].lb.classList.remove('on');
+}
+async function playStep(S, t) {
+  closeBub();
   const [path, k, head, cls, tag, txt, add, hold, capt, ls, wf] = S[idx];
   cap.innerHTML = `<i>${idx + 1}</i><span>${capt}</span>`; cap.classList.add('show'); setLoop(ls);
   for (const n in N) N[n].lb.classList.toggle('on', path.includes(n));
@@ -265,22 +285,32 @@ async function next() {
   if (add && end === 'ctx' || add && k !== 'tools') { setCtx(Math.min(10, ctxN + add)); const s = sheets[Math.max(0, ctxN - 1)]; s.material[2] = new THREE.MeshStandardMaterial({ map: s.userData.papers[cls] || s.userData.papers.in, roughness: .85 }); }
   showData(end, cls, tag, txt);
   ERA.forEach(([, , ek], i) => S.slice(0, idx + 1).some(s => s[1] === ek) && $('hnEra').children[i].classList.add('on'));
-  idx++;
   if (hold) {
-    N.guard.g.userData.hold = true; const b = document.createElement('button'); b.className = 'primary ok'; b.textContent = '선생님: 승인'; b.id = 'hnOk'; $('hnRun').after(b);
-    await new Promise(r => { holdRes = r; b.onclick = r; window.__hn.approve = r; setBtn(); }); b.remove(); holdRes = null;
-    if (!alive(t)) return; N.guard.g.userData.hold = false; N.guard.g.userData.open = 1; N.goal.g.userData.nod = 1;
-    busy = false; return next();
+    N.guard.g.userData.hold = true;
+    await wait(2600);
+    if (!alive(t)) return;
+    N.guard.g.userData.hold = false; N.guard.g.userData.open = 1; N.goal.g.userData.nod = 1;
+    showData('goal', 'obs', '선생님 승인 · 모의 시연', '“안내장 내용과 받는 사람을 확인했어요. 발송해 주세요.”');
+    cap.innerHTML = '<i>✓</i><span><b>선생님이 확인하고 승인</b>한 뒤에만 발송할 수 있습니다</span>';
+    await wait(2300);
+  } else if (idx < S.length - 1) {
+    await wait(Math.min(3000, 1450 + txt.length * 25));
   }
-  busy = false; setBtn();
-  if (idx >= S.length) { setLoop(''); cap.innerHTML = '<i>✓</i><span>AI는 <b>글자만</b> 썼습니다. 실행·확인·반복은 모두 <b>하네스</b>가 했습니다</span>'; for (const n in N) N[n].lb.classList.remove('on'); focus = null; }
 }
-$('hnRun').onclick = () => next();
+$('hnRun').onclick = play;
 $('hnStep').onclick = () => reset();
-$('hnErr').onclick = e => { if (idx > 0) return; errOn = !errOn; e.target.classList.toggle('on', errOn); setBtn(); };
-function reset() { run++; moving = null; busy = false; if (holdRes) holdRes(); holdRes = null; idx = 0; focus = null; packet.visible = false; pkt.classList.remove('show'); setCtx(0); closeBub(); setLoop('');
-  cap.innerHTML = '<i>?</i><span>AI가 어떻게 <b>달력을 보고, 파일을 만들고, 발송</b>까지 할까요? <b>▶ 시작</b>을 누르세요</span>'; cap.classList.add('show');
-  $('hnOk')?.remove(); for (const n in N) N[n].lb.classList.remove('on'); $('hnEra').querySelectorAll('span').forEach(s => s.classList.remove('on'));
+$('hnErr').onclick = e => {
+  if (idx) reset();
+  errOn = !errOn;
+  e.currentTarget.classList.toggle('on', errOn);
+  e.currentTarget.setAttribute('aria-pressed', String(errOn));
+};
+function reset() {
+  run++; moving?.res(); dwell?.res(); moving = dwell = null;
+  playing = paused = false; elapsed = idx = 0; focus = null;
+  packet.visible = false; pkt.classList.remove('show'); setCtx(0); closeBub(); setLoop('');
+  cap.innerHTML = '<i>?</i><span>AI가 어떻게 <b>달력을 보고, 파일을 만들고, 발송</b>까지 할까요? <b>▶ 시작</b> 한 번으로 끝까지 재생됩니다</span>'; cap.classList.add('show');
+  for (const n in N) N[n].lb.classList.remove('on'); $('hnEra').querySelectorAll('span').forEach(s => s.classList.remove('on'));
   Object.assign(N.guard.g.userData, { hold: false, open: 0 }); resetWorld(); setBtn(); }
 
 // ---------- 상호작용 ----------
@@ -334,8 +364,10 @@ function frame(now) {
   Gu.armR.rotation.x = -.7 + (Gd.hold ? Math.sin(time * 3) * .12 : 0);
   board.userData.strip.emissiveIntensity = .7 + Math.sin(time * 1.4) * .2 + N.harness.pulse * 3;
   for (const id in E) { const m = E[id].mat; if (moving && moving.e.mat === m) continue; m.emissive.multiplyScalar(1 - Math.min(1, dt * 2)); m.color.lerp(cableOff, Math.min(1, dt * 2)); }
+  if (playing && !paused) elapsed += dt * 1000;
+  if (dwell && elapsed >= dwell.until) { dwell.res(); dwell = null; }
   if (moving) {
-    const { e, t0, dur, res, label, tok, col } = moving; const k = Math.min(1, (now - t0) / dur);
+    const { e, t0, dur, res, label, tok, col } = moving; const k = Math.min(1, (elapsed - t0) / dur);
     if (!alive(tok)) { moving = null; res(); }
     else { const kk = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2, u = e.dir > 0 ? kk : 1 - kk, p = e.curve.getPoint(u);
       packet.visible = true; packet.position.copy(p); packet.rotation.set(0, Math.atan2(-(e.curve.v2.z - e.curve.v0.z) * e.dir, (e.curve.v2.x - e.curve.v0.x) * e.dir), Math.sin(k * Math.PI) * .2);
@@ -351,5 +383,5 @@ HOOKS['s-hn'] = {
   leave() { cancelAnimationFrame(raf); reset(); }
 };
 reset();
-window.__hn = { next, select, reset, get ctx() { return ctxN; }, get idx() { return idx; }, approve: null, _d: { root, cam } };
+window.__hn = { next: play, select, reset, get ctx() { return ctxN; }, get idx() { return idx; }, _d: { root, cam } };
 if (slide.classList.contains('active')) HOOKS['s-hn'].enter();
