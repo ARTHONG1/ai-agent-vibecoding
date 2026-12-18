@@ -1,6 +1,7 @@
 // 41–44 · 인천 AIEP 공식 자료 슬라이드 인터랙션 (실제 공식 영상 임베드 · 탭 전환 · 풀스크린 라이트박스 · 이탈 시 자동 정지)
 (() => {
-  const SLIDE_IDS = ['s-aiep-intro', 's-aiep-step1', 's-aiep-step2', 's-aiep-step3', 's-aiep-math'];
+  const SLIDE_IDS = ['s-aiep-intro', 's-aiep-step1', 's-aiep-step2', 's-aiep-step3', 's-aiep-edutech', 's-aiep-math'];
+  let selectMathTab = null;
 
   // 1. 공용 풀스크린 라이트박스 (실제 이미지 / QR 확대)
   let lb = document.getElementById('aiepLightbox');
@@ -245,7 +246,32 @@
         });
       });
 
+      selectMathTab = activateMathTool;
       activateMathTool(0);
+    } else if (slide.id === 's-aiep-edutech') {
+      // 45쪽 전용: 전체 보기 vs 수학 특화만 강조 토글 + 수학 도구 클릭 시 46쪽 해당 탭 점프
+      const filterBtns = [...slide.querySelectorAll('.aiep-filter-btn')];
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const mode = btn.dataset.mode;
+          filterBtns.forEach((b) => b.classList.toggle('on', b === btn));
+          slide.classList.toggle('only-math', mode === 'math');
+        });
+      });
+
+      slide.querySelectorAll('[data-jump-math]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = parseInt(btn.dataset.jumpMath || '0', 10);
+          const all = [...document.querySelectorAll('#stage .slide')];
+          const targetIdx = all.findIndex((s) => s.id === 's-aiep-math');
+          if (targetIdx >= 0 && window.deck && typeof window.deck.go === 'function') {
+            window.deck.go(targetIdx);
+            if (typeof selectMathTab === 'function') selectMathTab(idx);
+          }
+        });
+      });
     } else {
       activateTab(0);
     }
