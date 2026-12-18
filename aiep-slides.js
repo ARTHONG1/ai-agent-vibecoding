@@ -249,7 +249,7 @@
       if (slide.id === 's-aiep-math') selectMathTab = activateMathTool;
       activateMathTool(0);
     } else if (slide.id === 's-aiep-edutech') {
-      // 45쪽 전용: 전체 보기 vs 수학 특화만 강조 토글 + 수학 도구 클릭 시 46쪽 해당 탭 점프
+      // 45쪽 전용: 전체 보기 vs 수학 특화 강조 vs 유료→무상 강조 3단 토글 + 수학 도구 클릭 시 46쪽 해당 탭 점프
       const filterBtns = [...slide.querySelectorAll('.aiep-filter-btn')];
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', (e) => {
@@ -257,6 +257,7 @@
           const mode = btn.dataset.mode;
           filterBtns.forEach((b) => b.classList.toggle('on', b === btn));
           slide.classList.toggle('only-math', mode === 'math');
+          slide.classList.toggle('only-free', mode === 'free');
         });
       });
 
