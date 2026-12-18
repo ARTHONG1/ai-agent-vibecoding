@@ -1392,3 +1392,16 @@
 .aiep-next-math-btn:hover {
   transform: translateY(-2px);
 }
+
+/* 47 · 3종 비교용 3열 탭 바 */
+.aiep-math-bar.cols3 {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.slide.aiep-slide.aiep-s5 {
+  background:
+    radial-gradient(1080px 660px at 84% 12%, rgba(251, 146, 60, 0.16), transparent 60%),
+    radial-gradient(960px 640px at 14% 88%, rgba(56, 189, 248, 0.19), transparent 60%),
+    linear-gradient(155deg, #071226 0%, #0d1c38 52%, #08132a 100%);
+}

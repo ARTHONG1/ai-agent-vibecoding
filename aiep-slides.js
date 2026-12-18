@@ -1,6 +1,6 @@
 // 41–44 · 인천 AIEP 공식 자료 슬라이드 인터랙션 (실제 공식 영상 임베드 · 탭 전환 · 풀스크린 라이트박스 · 이탈 시 자동 정지)
 (() => {
-  const SLIDE_IDS = ['s-aiep-intro', 's-aiep-step1', 's-aiep-step2', 's-aiep-step3', 's-aiep-edutech', 's-aiep-math'];
+  const SLIDE_IDS = ['s-aiep-intro', 's-aiep-step1', 's-aiep-step2', 's-aiep-step3', 's-aiep-edutech', 's-aiep-math', 's-aiep-math-tools'];
   let selectMathTab = null;
 
   // 1. 공용 풀스크린 라이트박스 (실제 이미지 / QR 확대)
@@ -246,7 +246,7 @@
         });
       });
 
-      selectMathTab = activateMathTool;
+      if (slide.id === 's-aiep-math') selectMathTab = activateMathTool;
       activateMathTool(0);
     } else if (slide.id === 's-aiep-edutech') {
       // 45쪽 전용: 전체 보기 vs 수학 특화만 강조 토글 + 수학 도구 클릭 시 46쪽 해당 탭 점프
