@@ -1500,10 +1500,17 @@
 }
 
 .aiep-math-tab.on .aiep-cost-badge.sso-only,
-.aiep-math-tab.on .aiep-cost-badge.portal-free {
+.aiep-math-tab.on .aiep-cost-badge.portal-free,
+.aiep-math-tab.on .aiep-cost-badge.staff-free {
   background: rgba(15, 23, 42, 0.48);
   border-color: rgba(255, 255, 255, 0.55);
   color: #ffffff;
+}
+
+.aiep-cost-badge.staff-free {
+  background: rgba(139, 92, 246, 0.22);
+  border-color: rgba(196, 181, 253, 0.56);
+  color: #ddd6fe;
 }
 
 /* ================= 45 · 리디자인: 초깔끔 3단 가로 앱 쇼케이스 (공식 로고 중심) ================= */
@@ -1512,7 +1519,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .aiep-seg {
@@ -1557,15 +1564,15 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 13px;
 }
 
 .aiep-shelf {
   display: grid;
-  grid-template-columns: 270px 1fr;
-  gap: 22px;
+  grid-template-columns: 274px 1fr;
+  gap: 20px;
   align-items: center;
-  padding: 18px 24px;
+  padding: 14px 22px;
   border-radius: 22px;
   background: rgba(11, 23, 48, 0.72);
   border: 1px solid rgba(148, 186, 255, 0.16);
@@ -1652,8 +1659,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 18px 10px 15px;
+  gap: 7px;
+  padding: 29px 8px 11px;
   border-radius: 18px;
   background: rgba(18, 34, 68, 0.62);
   border: 1px solid rgba(148, 186, 255, 0.16);
@@ -1663,9 +1670,9 @@
   transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.22s ease, box-shadow 0.2s ease;
 }
 
-.tier-trial .aiep-app,
-.tier-sso .aiep-app {
-  padding: 31px 8px 13px;
+.aiep-app.staff-scope {
+  border-color: rgba(196, 181, 253, 0.50);
+  background: linear-gradient(180deg, rgba(88, 28, 135, 0.24) 0%, rgba(18, 34, 68, 0.72) 100%);
 }
 
 button.aiep-app {
@@ -1680,11 +1687,11 @@ button.aiep-app:hover {
 }
 
 .aiep-app-icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 15px;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
   background: #ffffff;
-  padding: 8px;
+  padding: 7px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1700,7 +1707,7 @@ button.aiep-app:hover {
 }
 
 .aiep-app-name {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 800;
   color: #ffffff;
   line-height: 1.2;
@@ -1708,14 +1715,15 @@ button.aiep-app:hover {
 }
 
 .aiep-app-tag {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: #9bb6db;
   line-height: 1.2;
 }
 
-/* 수학 특화 상단 중앙 미니 마크 (아이콘과 겹침 방지) */
-.aiep-math-dot {
+/* 수학 특화 및 지원 대상 상단 중앙 미니 마크 (아이콘과 겹침 방지) */
+.aiep-math-dot,
+.aiep-scope-dot {
   position: absolute;
   top: 6px;
   left: 50%;
@@ -1725,6 +1733,9 @@ button.aiep-app:hover {
   font-weight: 850;
   padding: 2px 8px;
   border-radius: 999px;
+}
+
+.aiep-math-dot {
   background: rgba(20, 184, 166, 0.25);
   border: 1px solid rgba(94, 234, 212, 0.60);
   color: #5eead4;
@@ -1734,6 +1745,73 @@ button.aiep-app:hover {
   background: rgba(56, 189, 248, 0.18);
   border-color: rgba(125, 211, 252, 0.48);
   color: #bae6fd;
+}
+
+.aiep-scope-dot.teacher {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(110, 231, 183, 0.48);
+  color: #6ee7b7;
+}
+
+.aiep-scope-dot.staff {
+  background: rgba(139, 92, 246, 0.28);
+  border: 1px solid rgba(196, 181, 253, 0.68);
+  color: #ede9fe;
+}
+
+/* 45쪽 하단 지원 대상 구분 요약 바 (교원 vs 교직원 전체 + AI 교육비서 구분) */
+.aiep-scope-bar {
+  margin-top: 12px;
+  padding: 11px 20px;
+  border-radius: 14px;
+  background: rgba(10, 22, 46, 0.82);
+  border: 1px solid rgba(148, 186, 255, 0.20);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 14.5px;
+  color: #cfe0f7;
+}
+
+.aiep-scope-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.aiep-scope-pill {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 850;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.aiep-scope-pill.teacher {
+  background: rgba(16, 185, 129, 0.20);
+  border: 1px solid rgba(110, 231, 183, 0.50);
+  color: #6ee7b7;
+}
+
+.aiep-scope-pill.staff {
+  background: rgba(139, 92, 246, 0.26);
+  border: 1px solid rgba(196, 181, 253, 0.60);
+  color: #ede9fe;
+}
+
+.aiep-scope-sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(148, 186, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.aiep-scope-sub {
+  color: #9bb6db;
+  font-style: normal;
 }
 
 .aiep-app[data-math="1"] {

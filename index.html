@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="local-xray.css?v=pelagic5">
 <link rel="stylesheet" href="safety-slides.css?v=training4">
 <link rel="stylesheet" href="retention.css?v=1">
-<link rel="stylesheet" href="aiep-slides.css?v=6">
+<link rel="stylesheet" href="aiep-slides.css?v=7">
 </head>
 <body>
 <div id="stage">
@@ -2352,44 +2352,50 @@
   </div>
 
   <div class="aiep-shelves">
-    <!-- Row 1: 교육청 유료→무상 일괄 지원 (6종) -->
+    <!-- Row 1: 교육청 유료→무상 일괄 지원 (6종: 교원 대상 5종 + 교직원 전체 1종) -->
     <section class="aiep-shelf tier-free">
       <div class="aiep-shelf-meta">
         <span class="aiep-shelf-label">● 유료 → 무상 지원 (6종)</span>
         <h3>교육청 일괄 무상</h3>
-        <p>원래 유료지만 인천시교육청이 교원 약 3만 명에게 무료 라이선스 공급</p>
+        <p><strong style="color:#6ee7b7">교원 대상(약 3만 명)</strong> 5종과 <strong style="color:#ddd6fe">교직원 전체(행정직 포함)</strong> 1종 구분 지원</p>
       </div>
       <div class="aiep-app-row c6">
         <button type="button" class="aiep-app" data-jump-tool="1" title="클릭하면 47쪽 패들렛 수학 활용으로 이동">
+          <span class="aiep-scope-dot teacher">교원 대상</span>
           <div class="aiep-app-icon"><img src="images/aiep/logos/padlet.svg" alt="패들렛 로고"></div>
           <span class="aiep-app-name">패들렛</span>
           <span class="aiep-app-tag">협업 보드 · 최초</span>
         </button>
-        <button type="button" class="aiep-app" data-jump-tool="2" title="클릭하면 47쪽 미리캔버스 수학 활용으로 이동">
-          <div class="aiep-app-icon"><img src="images/aiep/logos/miricanvas.png" alt="미리캔버스 로고"></div>
-          <span class="aiep-app-name">미리캔버스 Pro</span>
-          <span class="aiep-app-tag">교직원 ~27.02</span>
-        </button>
         <button type="button" class="aiep-app" data-jump-tool="0" title="클릭하면 47쪽 퀴즈앤 수학 활용으로 이동">
+          <span class="aiep-scope-dot teacher">교원 대상</span>
           <div class="aiep-app-icon"><img src="images/aiep/logos/quizn.png" alt="퀴즈앤 로고"></div>
           <span class="aiep-app-name">퀴즈앤</span>
           <span class="aiep-app-tag">AI 퀴즈 · 보드</span>
         </button>
         <div class="aiep-app">
+          <span class="aiep-scope-dot teacher">교원 대상</span>
           <div class="aiep-app-icon"><img src="images/aiep/logos/kahoot.svg" alt="카훗 로고"></div>
           <span class="aiep-app-name">카훗</span>
           <span class="aiep-app-tag">게임 퀴즈 · 최초</span>
         </div>
         <div class="aiep-app">
+          <span class="aiep-scope-dot teacher">교원 대상</span>
           <div class="aiep-app-icon"><img src="images/aiep/logos/jajak.png" alt="자작자작 로고"></div>
           <span class="aiep-app-name">자작자작</span>
           <span class="aiep-app-tag">AI 글쓰기 · 책</span>
         </div>
         <div class="aiep-app">
+          <span class="aiep-scope-dot teacher">교원 대상</span>
           <div class="aiep-app-icon"><img src="images/aiep/logos/gemini.svg" alt="제미나이 로고"></div>
           <span class="aiep-app-name">제미나이</span>
           <span class="aiep-app-tag">생성형 AI</span>
         </div>
+        <button type="button" class="aiep-app staff-scope" data-jump-tool="2" title="클릭하면 47쪽 미리캔버스 수학 활용으로 이동">
+          <span class="aiep-scope-dot staff">교직원 전체 (행정직 포함)</span>
+          <div class="aiep-app-icon"><img src="images/aiep/logos/miricanvas.png" alt="미리캔버스 로고"></div>
+          <span class="aiep-app-name">미리캔버스 Pro</span>
+          <span class="aiep-app-tag">교육용 한정 · ~27.02</span>
+        </button>
       </div>
     </section>
 
@@ -2480,12 +2486,27 @@
     </section>
   </div>
 
+  <!-- 하단 지원 대상 구분 바 (교원 대상 vs 교직원 전체 + 별도 서비스 인천 AI 교육비서 구분) -->
+  <div class="aiep-scope-bar">
+    <div class="aiep-scope-item">
+      <span class="aiep-scope-pill teacher">교원 대상 (약 3만 명)</span>
+      <span><strong>패들렛 · 퀴즈앤 · 카훗 · 자작자작 · 제미나이</strong> <em class="aiep-scope-sub">(2026 AIEP · 테크빌 체더스 사업)</em></span>
+    </div>
+    <span class="aiep-scope-sep" aria-hidden="true"></span>
+    <div class="aiep-scope-item">
+      <span class="aiep-scope-pill staff">교직원 전체 (행정직 포함)</span>
+      <span><strong>미리캔버스 Pro</strong>(교육용 한정) · <em class="aiep-scope-sub">※ 별도 서비스 <strong>인천 AI 교육비서</strong>도 교직원 전체 대상(기간제·공무직·강사는 계정·권한 기준 상이)</em></span>
+    </div>
+  </div>
+
   <aside class="notes">
-    <b>3단 가로 구조로 한눈에 유·무상 구분:</b><br>
-    • <b>1행(초록 · 유료→무상 6종):</b> 인천시교육청이 교원 약 3만 명 대상으로 유료 라이선스를 일괄 무료 공급 (패들렛·미리캔버스 Pro·퀴즈앤·카훗·자작자작·제미나이).<br>
-    • <b>2행(노랑 · 6개월 무상 7종):</b> 에듀테크 소프트랩 실증 국산 제품 6개월 무료 체험 (홀링·매쓰홀릭T·매일국어T·매일독서 독도·심스페이스·와우아이디어스·다했니).<br>
-    • <b>3행(파랑 · SSO 연계·기본 제공):</b> 클래스팅 AI(유료 플랜은 학교별 별도), 진단수학(중·고 운영교 무상), EBS 문항(포털 기본), 캔바(교사 자체 무료) + 기본 클라우드·출판사 8종.<br>
-    상단 <b>「✨ 수학 5종 강조」</b>를 누르면 수학 도구만 밝게 돋보이고, 아이콘을 누르면 46·47쪽 영상으로 바로 이동합니다.
+    <b>유·무상 + 지원 대상(교원 vs 교직원 전체) 명확 구분:</b><br>
+    • <b>1행(초록 · 유료→무상 6종):</b><br>
+      &nbsp;&nbsp;- <b>교원 대상(약 3만 명 · AIEP 체더스 사업):</b> 패들렛·퀴즈앤·카훗·자작자작·제미나이 (행정직 포함 전체 교직원이 아닌 인천 지역 교원 대상 명시).<br>
+      &nbsp;&nbsp;- <b>교직원 전체(행정직 포함):</b> 미리캔버스 교육용 Pro (인천교육청 소속 교직원 전체 대상, 학교 교육용 한정, ~2027.02).<br>
+    • <b>참고(별도 서비스):</b> <b>인천 AI 교육비서</b>는 AIEP와 별개이며 관내 교직원 전체 대상이나, 기간제교원·교육공무직원·강사 등의 실제 이용 가능 여부는 교육청 계정·권한 부여 기준에 따라 달라질 수 있음.<br>
+    • <b>2행(노랑 · 6개월 무상 7종):</b> 에듀테크 소프트랩 실증 국산 제품 6개월 무료 체험.<br>
+    • <b>3행(파랑 · SSO 연계·기본 제공):</b> 클래스팅 AI(유료 플랜은 학교별 별도), 진단수학(중·고 운영교 무상), EBS 문항(포털 기본), 캔바(교사 자체 무료) + 기본 클라우드·출판사 8종.
   </aside>
 </section>
 
@@ -2870,7 +2891,7 @@
         </span>
       </div>
       <h2 class="aiep-title">초등 수학 수업 <span>유료→무상 에듀테크 3종</span></h2>
-      <p class="aiep-sub">원래 유료이지만 인천시교육청이 교원에게 무료 라이선스를 지원하는 핵심 수업 도구 3종</p>
+      <p class="aiep-sub">원래 유료이지만 인천시교육청이 무료 지원하는 핵심 수업 도구 3종 (교원 대상 2종 · 교직원 전체 1종)</p>
     </div>
     <nav class="aiep-stepper" aria-label="인천 AIEP 7페이지 이동">
       <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-intro">소개</button>
@@ -2886,16 +2907,16 @@
   <!-- 3종 선택 탭 바 (공식 로고 + 3종 모두 교육청 유료→무상 지원!) -->
   <div class="aiep-math-bar cols3" role="tablist" aria-label="초등 수학 수업 대표 에듀테크 선택">
     <button type="button" class="aiep-math-tab on" role="tab">
-      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/quizn.png" alt=""></span><span class="aiep-math-tab-name">퀴즈앤 × 수학</span></div><span class="aiep-cost-badge paid-free">유료→무상</span></div>
-      <span class="aiep-math-tab-sub">교육청 일괄 공급 · 형성평가 5분 컷 · AI 문제 생성</span>
+      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/quizn.png" alt=""></span><span class="aiep-math-tab-name">퀴즈앤 × 수학</span></div><span class="aiep-cost-badge paid-free">교원 · 유료→무상</span></div>
+      <span class="aiep-math-tab-sub">AIEP 교원 대상(약 3만 명) · 형성평가 5분 컷 · AI 문제 생성</span>
     </button>
     <button type="button" class="aiep-math-tab" role="tab">
-      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/padlet.svg" alt=""></span><span class="aiep-math-tab-name">패들렛 × 수학</span></div><span class="aiep-cost-badge paid-free">유료→무상</span></div>
-      <span class="aiep-math-tab-sub">전국 교육청 최초 공급 · 공책 풀이·조작 사진 비교</span>
+      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/padlet.svg" alt=""></span><span class="aiep-math-tab-name">패들렛 × 수학</span></div><span class="aiep-cost-badge paid-free">교원 · 유료→무상</span></div>
+      <span class="aiep-math-tab-sub">AIEP 교원 대상(전국 최초) · 공책 풀이·조작 사진 비교</span>
     </button>
     <button type="button" class="aiep-math-tab" role="tab">
-      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/miricanvas.png" alt=""></span><span class="aiep-math-tab-name">미리캔버스 Pro × 수학</span></div><span class="aiep-cost-badge paid-free">교직원 Pro 무상</span></div>
-      <span class="aiep-math-tab-sub">~2027.02 무상 · 도형·그래프 포스터 · AI/MCP</span>
+      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/miricanvas.png" alt=""></span><span class="aiep-math-tab-name">미리캔버스 Pro × 수학</span></div><span class="aiep-cost-badge staff-free">교직원 전체 Pro</span></div>
+      <span class="aiep-math-tab-sub">행정직 포함 · 학교 교육용 한정(~27.02) · 도형·그래프·MCP</span>
     </button>
   </div>
 
@@ -3056,7 +3077,7 @@
     <div class="aiep-math-panel on">
       <div class="aiep-math-hero">
         <div class="aiep-math-badges">
-          <span class="aiep-cost-badge paid-free lg">● 유료→무상 (2026 인천 AIEP 교육청 일괄 공급)</span>
+          <span class="aiep-cost-badge paid-free lg">● 유료→무상 · 교원 대상 (2026 인천 AIEP · 체더스 사업)</span>
           <span class="aiep-math-badge">도입 · 형성평가 5분 컷</span>
         </div>
         <div class="aiep-hero-title-row"><span class="aiep-hero-logo"><img src="images/aiep/logos/quizn.png" alt="퀴즈앤 로고"></span><h3>퀴즈앤 (QuizN) × 초등 수학</h3></div>
@@ -3077,7 +3098,7 @@
     <div class="aiep-math-panel">
       <div class="aiep-math-hero">
         <div class="aiep-math-badges">
-          <span class="aiep-cost-badge paid-free lg">● 유료→무상 (전국 교육청 최초 도입 · 일괄 공급)</span>
+          <span class="aiep-cost-badge paid-free lg">● 유료→무상 · 교원 대상 (전국 최초 · AIEP 체더스 사업)</span>
           <span class="aiep-math-badge">다중 풀이 실시간 비교</span>
         </div>
         <div class="aiep-hero-title-row"><span class="aiep-hero-logo"><img src="images/aiep/logos/padlet.svg" alt="패들렛 로고"></span><h3>패들렛 (Padlet) × 초등 수학</h3></div>
@@ -3098,7 +3119,7 @@
     <div class="aiep-math-panel">
       <div class="aiep-math-hero">
         <div class="aiep-math-badges">
-          <span class="aiep-cost-badge paid-free lg">● 교직원 교육용 Pro 무상 (~2027.02.28 · AIEP 도구모음)</span>
+          <span class="aiep-cost-badge staff-free lg">● 교직원 전체(행정직 포함) 교육용 Pro 무상 · 학교 교육용 한정 (~2027.02)</span>
           <span class="aiep-math-badge">도형·그래프 시각화 &amp; MCP</span>
         </div>
         <div class="aiep-hero-title-row"><span class="aiep-hero-logo"><img src="images/aiep/logos/miricanvas.png" alt="미리캔버스 로고"></span><h3>미리캔버스 × 초등 수학</h3></div>
@@ -3117,7 +3138,7 @@
   </div>
 
   <div class="aiep-math-summary">
-    <span><strong style="color:#6ee7b7">● 3종 모두 교육청 유료→무상 지원:</strong> <strong>퀴즈앤</strong>(형성평가) · <strong>패들렛</strong>(풀이 공유) · <strong>미리캔버스 Pro</strong>(도형·그래프 &amp; AI/MCP)</span>
+    <span>지원 대상 구분: <strong style="color:#6ee7b7">교원 대상(약 3만 명)</strong> 퀴즈앤·패들렛 (AIEP·체더스) · <strong style="color:#ddd6fe">교직원 전체(행정직 포함)</strong> 미리캔버스 Pro (학교 교육용 한정)</span>
     <span style="color:#94b3da;font-size:15px">근거: 2026 인천 AIEP 사업 &amp; 미리캔버스 공식 가이드</span>
   </div>
 
