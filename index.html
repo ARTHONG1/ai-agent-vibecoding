@@ -18,12 +18,13 @@
 <link rel="stylesheet" href="safety-slides.css?v=training4">
 <link rel="stylesheet" href="retention.css?v=1">
 <link rel="stylesheet" href="aiep-slides.css?v=8">
+<link rel="stylesheet" href="cover-yesong-temp.css?v=1">
 </head>
 <body>
 <div id="stage">
 
-<!-- 01 표지 -->
-<section class="slide" id="s-cover" data-title="표지">
+<!-- 01 표지 (임시 연수 표지 활성화: data-temp-cover="yesong" 제거 시 즉시 기존 표지로 원복) -->
+<section class="slide" id="s-cover" data-title="표지" data-temp-cover="yesong">
   <canvas class="bg" id="swarm"></canvas>
   <h1 class="sr-only">AI Agent와 바이브코딩</h1>
   <div class="cv-kicker kicker">2026 · Keynote</div>
@@ -3198,12 +3199,13 @@
 <script src="safety-slides.js?v=training4"></script>
 <script src="retention.js?v=1"></script>
 <script src="aiep-slides.js?v=6"></script>
+<script src="cover-yesong-temp.js?v=1"></script>
 <script src="deck.js?v=fs3"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체
   const ok = !!document.createElement('canvas').getContext('webgl2') && !new URLSearchParams(location.search).has('2d');
-  if (ok) { import('./ocean-3d.js?v=8').catch(console.warn); import('./instructor-gl.js'); import('./harness-gl.js?v=auto1'); await import('./cover-gl.js'); }
-  else { const s = document.createElement('script'); s.src = 'cover-swarm.js'; s.onload = () => document.getElementById('s-cover').classList.contains('active') && HOOKS['s-cover'].enter(); document.body.appendChild(s); }
+  if (ok) { import('./ocean-3d.js?v=8').catch(console.warn); import('./instructor-gl.js'); import('./harness-gl.js?v=auto1'); await import('./cover-gl.js?v=yesong1'); }
+  else { const s = document.createElement('script'); s.src = 'cover-swarm.js?v=yesong1'; s.onload = () => document.getElementById('s-cover').classList.contains('active') && HOOKS['s-cover'].enter(); document.body.appendChild(s); }
 </script>
 </body>
 </html>

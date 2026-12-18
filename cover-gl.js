@@ -2,7 +2,7 @@
 // 입자 물리는 모두 GPU 셰이더에서 계산(GPGPU) → CPU 부하 거의 0.
 // 품질 자동 조절: 시작 시 GPU 수준에 맞춰 입자 수를 고르고, 실행 중 FPS가 떨어지면 해상도를 낮춤.
 import * as THREE from './vendor/three/three.module.js';
-import { QUAD_VS, VEL_FS, POS_FS, PT_VS, PT_FS } from './cover-gl-shaders.js';
+import { QUAD_VS, VEL_FS, POS_FS, PT_VS, PT_FS } from './cover-gl-shaders.js?v=yesong1';
 
 const slide = document.getElementById('s-cover');
 const canvas = document.getElementById('swarm');
@@ -76,6 +76,29 @@ const mkRT = () => new THREE.WebGLRenderTarget(S, S, { type: floatOK ? THREE.Flo
   minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
 const dataTex = arr => { const t = new THREE.DataTexture(arr, S, S, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; };
 
+// ---- 커스텀 캔버스(글자+로고+다색 코드) → 목표 좌표 텍스처 (임시 연수 표지용) ----
+function canvasTargets(drawFn) {
+  const W = 1920, H = 1080, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  drawFn(x, W, H);
+  const d = x.getImageData(0, 0, W, H).data, cand = [];
+  for (let y = 0; y < H; y += 2) for (let xx = 0; xx < W; xx += 2) {
+    const idx = (y * W + xx) * 4;
+    if (d[idx + 3] > 128) cand.push(xx, y, Math.max(1, Math.min(6, Math.round(d[idx] / 40))));
+  }
+  const n = S * S, out = new Float32Array(n * 4), m = cand.length / 3;
+  const take = Math.min(n, Math.round(n * .90));
+  const hw = 14 * Math.tan(THREE.MathUtils.degToRad(20)) * (16 / 9), sc = hw * 2 / W;
+  for (let i = 0; i < n; i++) {
+    if (i < take && m > 0) {
+      const j = (Math.random() * m | 0) * 3, px = cand[j] + Math.random() * 2, py = cand[j + 1] + Math.random() * 2;
+      out.set([(px - W / 2) * sc, -(py - H / 2) * sc, (Math.random() - .5) * .07, cand[j + 2]], i * 4);
+    } else out.set([0, 0, 0, 0], i * 4);
+  }
+  for (let i = n - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; for (let k = 0; k < 4; k++) { const t = out[i * 4 + k]; out[i * 4 + k] = out[j * 4 + k]; out[j * 4 + k] = t; } }
+  return dataTex(out);
+}
+
 // ---- 글자 → 목표 좌표 텍스처 ----
 function textTargets(lines) {
   const W = 1920, H = 1080, c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -115,6 +138,11 @@ function build() {
   tgtTex.none = dataTex(new Float32Array(n * 4));
   tgtTex.A = textTargets([{ text: 'AI Agent', size: 400, y: 540, ls: -14 }]);
   tgtTex.B = textTargets([{ text: 'AI Agent와', size: 230, y: 380, white: true, ls: -8 }, { text: '바이브코딩', size: 330, y: 650, ls: -12 }]);
+  if (window.__coverTemp?.enabled) {
+    tgtTex.S1 = canvasTargets(window.__coverTemp.stages[1]);
+    tgtTex.S2 = canvasTargets(window.__coverTemp.stages[2]);
+    tgtTex.S3 = canvasTargets(window.__coverTemp.stages[3]);
+  }
   const common = { ...U, res: { value: new THREE.Vector2(S, S) }, tPos: { value: null }, tVel: { value: null }, tTarget: { value: tgtTex.none } };
   matVel = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: QUAD_VS, fragmentShader: VEL_FS, uniforms: common });
   matPos = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: QUAD_VS, fragmentShader: POS_FS, uniforms: { res: common.res, dt: U.dt, tPos: { value: null }, tVel: { value: null } } });
@@ -155,13 +183,21 @@ function resize() {
 addEventListener('resize', resize);
 
 // ---- 연출 단계 ----
-let phase = 'idle', phaseT = 0;
+let phase = 'idle', phaseT = 0, tempStep = -1, bloomBoost = 0;
 function setPhase(p) {
   phase = p; phaseT = 0;
+  if (p === 'temp1' || p === 'temp2' || p === 'temp3') {
+    matVel.uniforms.tTarget.value = p === 'temp1' ? tgtTex.S1 : p === 'temp2' ? tgtTex.S2 : tgtTex.S3;
+    U.shock.value.set(0, 0, 0, 0);
+    U.form.value = 0.06;
+    bloomBoost = p === 'temp3' ? 1.25 : 0.8;
+    if (p === 'temp2') countUp();
+    return;
+  }
   matVel.uniforms.tTarget.value = p === 'formA' ? tgtTex.A : p === 'final' ? tgtTex.B : tgtTex.none;
   if (p === 'burst') U.shock.value.set(0, 0, 0, 0);
   if (p === 'final') countUp();
-  hint.classList.toggle('hide', p !== 'idle');
+  if (!window.__coverTemp?.enabled) hint.classList.toggle('hide', p !== 'idle');
 }
 function countUp() {
   const el = document.getElementById('cvCount'), to = +el.dataset.total, t0 = performance.now();
@@ -180,14 +216,29 @@ slide.addEventListener('mousedown', e => { const w = toWorld(e); w && U.shock.va
 let raf = null, last = 0, fpsAcc = 0, fpsN = 0, slowSec = 0, fps = 60;
 function frame(now) {
   const dt = Math.min(.033, (now - last) / 1000 || .016); last = now;
-  const want = sub.classList.contains('on');
-  if (!want && phase !== 'idle') setPhase('idle');
-  if (want && phase === 'idle') setPhase('formA');
-  if (phase === 'formA' && phaseT > 3.2) setPhase('burst');
-  if (phase === 'burst' && phaseT > .5) setPhase('final');
+  const temp = window.__coverTemp?.enabled ? window.__coverTemp : null;
+  if (temp) {
+    const s = temp.getStep();
+    if (s !== tempStep) {
+      tempStep = s;
+      temp.syncUI(s);
+      setPhase(s === 0 ? 'idle' : `temp${s}`);
+    }
+  } else {
+    const want = sub.classList.contains('on');
+    if (!want && phase !== 'idle') setPhase('idle');
+    if (want && phase === 'idle') setPhase('formA');
+    if (phase === 'formA' && phaseT > 3.2) setPhase('burst');
+    if (phase === 'burst' && phaseT > .5) setPhase('final');
+  }
   phaseT += dt; U.time.value += dt; U.dt.value = dt;
-  U.form.value = phase === 'formA' || phase === 'final' ? Math.min(3, phaseT * .55) : Math.max(0, U.form.value - dt * 2);
-  U.settle.value = phase === 'final' ? Math.min(1, Math.max(0, phaseT - 2.5)) : 0;
+  const forming = phase === 'formA' || phase === 'final' || phase === 'temp1' || phase === 'temp2' || phase === 'temp3';
+  const speed = temp ? 1.15 : .55;
+  U.form.value = forming ? Math.min(3, phaseT * speed) : Math.max(0, U.form.value - dt * 2);
+  const settled = phase === 'final' || phase === 'temp1' || phase === 'temp2' || phase === 'temp3';
+  U.settle.value = settled ? Math.min(1.5, Math.max(0, (phaseT - (temp ? 0.65 : 2.5)) * (temp ? 1.6 : 1.0))) : 0;
+  bloomBoost = Math.max(0, bloomBoost - dt * 1.45);
+  compMat.uniforms.glow.value = (phase === 'temp3' ? 1.38 : temp ? 1.25 : 1.4) + bloomBoost;
   if (U.shock.value.w < 99) U.shock.value.w += dt * 9;
   // 카메라 미세 흔들림 (깊이감)
   const t = U.time.value; camera.position.x = Math.sin(t * .13) * .6; camera.position.y = Math.cos(t * .11) * .35; camera.lookAt(0, 0, 0);
@@ -203,7 +254,17 @@ function frame(now) {
 
 const ready = (async () => { try { await document.fonts.load('900 200px Pretendard'); await document.fonts.ready; } catch (e) {} build(); resize(); })();
 HOOKS['s-cover'] = {
-  async enter() { await ready; resize(); cancelAnimationFrame(raf); last = performance.now(); setPhase(sub.classList.contains('on') ? 'final' : 'idle'); raf = requestAnimationFrame(frame); },
+  async enter() {
+    await ready; resize(); cancelAnimationFrame(raf); last = performance.now();
+    if (window.__coverTemp?.enabled) {
+      tempStep = window.__coverTemp.getStep();
+      window.__coverTemp.syncUI(tempStep);
+      setPhase(tempStep === 0 ? 'idle' : `temp${tempStep}`);
+    } else {
+      setPhase(sub.classList.contains('on') ? 'final' : 'idle');
+    }
+    raf = requestAnimationFrame(frame);
+  },
   leave() { cancelAnimationFrame(raf); raf = null; }
 };
 window.__swarm = { get phase() { return phase; }, get fps() { return Math.round(fps); }, get tier() { return TIERS[tier].n; }, get pr() { return renderer.getPixelRatio(); }, gpu: () => window.__gpu,

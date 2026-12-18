@@ -10,10 +10,30 @@
   for (let i = 0; i < PAL; i++) { const t = i / (PAL - 1) * 2, k = Math.min(1, Math.floor(t)), f = t - k, a = stops[k], b = stops[k + 1];
     palette.push(`rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(',')})`); }
   const WHITE = PAL; palette.push('rgb(238,242,255)');
+  const AIEP_C = PAL + 1; palette.push('rgb(56,189,248)');
+  const GOLD_C = PAL + 2; palette.push('rgb(250,204,21)');
+  const ORG_C = PAL + 3; palette.push('rgb(249,115,22)');
+  const GRN_C = PAL + 4; palette.push('rgb(132,204,22)');
 
-  let P = [], A = [], B = [], ready = false;
+  let P = [], A = [], B = [], TS = {}, ready = false, tempStep = -1;
   const mouse = { x: -9999, y: -9999, down: 0 };
   let phase = 'idle', phaseT = 0, raf = null, last = 0, t = 0, shocks = [];
+
+  function sampleCanvas(drawFn, step) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    drawFn(x, W, H);
+    const d = x.getImageData(0, 0, W, H).data, pts = [];
+    for (let y = 0; y < H; y += step) for (let xx = 0; xx < W; xx += step) {
+      const idx = (y * W + xx) * 4;
+      if (d[idx + 3] > 140) {
+        const code = Math.max(1, Math.min(6, Math.round(d[idx] / 40)));
+        const col = code === 2 ? WHITE : code === 3 ? AIEP_C : code === 4 ? GOLD_C : code === 5 ? ORG_C : code === 6 ? GRN_C
+          : Math.max(0, Math.min(PAL - 1, Math.round((xx - 380) / 1160 * (PAL - 1))));
+        pts.push({ x: xx, y, c: col });
+      }
+    }
+    return pts.sort(() => Math.random() - .5);
+  }
 
   function sample(lines, step) {
     const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
@@ -32,7 +52,12 @@
     try { await Promise.all([document.fonts.load('900 200px Pretendard'), document.fonts.ready]); } catch (e) {}
     A = sample([{ text: 'AI Agent', size: 340, y: 520, ls: '-12px' }], 6);
     B = sample([{ text: 'AI Agent와', size: 200, y: 400, white: true, ls: '-6px' }, { text: '바이브코딩', size: 270, y: 640, ls: '-10px' }], 6);
-    const N = Math.max(A.length, B.length) + 700;
+    if (window.__coverTemp?.enabled) {
+      TS[1] = sampleCanvas(window.__coverTemp.stages[1], 6);
+      TS[2] = sampleCanvas(window.__coverTemp.stages[2], 6);
+      TS[3] = sampleCanvas(window.__coverTemp.stages[3], 6);
+    }
+    const N = Math.max(A.length, B.length, TS[1]?.length || 0, TS[2]?.length || 0, TS[3]?.length || 0) + 700;
     P = Array.from({ length: N }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, c: Math.random() * PAL | 0, tc: 0, tx: null, ty: null, delay: 0, s: Math.random() * .8 + .9 }));
     ready = true; document.getElementById('cvCount').textContent = '0';
   }
@@ -44,25 +69,38 @@
   }
   function setPhase(ph) {
     phase = ph; phaseT = 0;
+    if (ph === 'temp1' || ph === 'temp2' || ph === 'temp3') {
+      const k = +ph.slice(4);
+      shocks.push({ x: W / 2, y: H / 2, r: 0 });
+      assign(TS[k] || B);
+      if (k === 2) countUp();
+      return;
+    }
     if (ph === 'idle') P.forEach(p => p.tx = null);
     if (ph === 'formA') assign(A);
     if (ph === 'burst') P.forEach(p => { const dx = p.x - W / 2, dy = p.y - H / 2, d = Math.hypot(dx, dy) + 1; p.vx += dx / d * (8 + Math.random() * 10); p.vy += dy / d * (8 + Math.random() * 10); p.tx = null; });
     if (ph === 'final') { assign(B); countUp(); }
-    document.getElementById('cvHint').classList.toggle('hide', ph !== 'idle');
+    if (!window.__coverTemp?.enabled) document.getElementById('cvHint').classList.toggle('hide', ph !== 'idle');
   }
   function countUp() {
-    const el = document.getElementById('cvCount'), to = B.length, t0 = performance.now();
+    const el = document.getElementById('cvCount'), to = (TS[2] || B).length, t0 = performance.now();
     (function s(n) { const k = Math.min(1, (n - t0) / 2200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(s); })(t0);
   }
 
   function frame(now) {
     const dt = Math.min(.033, (now - last) / 1000 || .016); last = now; t += dt; phaseT += dt;
-    // 연출 진행: 단계 자동 전환 + 뒤로가기(조각 해제) 감지
-    const want = sub.classList.contains('on');
-    if (!want && phase !== 'idle') setPhase('idle');
-    if (want && phase === 'idle') setPhase('formA');
-    if (phase === 'formA' && phaseT > 3.1) setPhase('burst');
-    if (phase === 'burst' && phaseT > .45) setPhase('final');
+    const temp = window.__coverTemp?.enabled ? window.__coverTemp : null;
+    if (temp) {
+      const s = temp.getStep();
+      if (s !== tempStep) { tempStep = s; temp.syncUI(s); setPhase(s === 0 ? 'idle' : `temp${s}`); }
+    } else {
+      // 연출 진행: 단계 자동 전환 + 뒤로가기(조각 해제) 감지
+      const want = sub.classList.contains('on');
+      if (!want && phase !== 'idle') setPhase('idle');
+      if (want && phase === 'idle') setPhase('formA');
+      if (phase === 'formA' && phaseT > 3.1) setPhase('burst');
+      if (phase === 'burst' && phaseT > .45) setPhase('final');
+    }
 
     // 잔상(트레일)
     ctx.globalCompositeOperation = 'source-over';
@@ -97,7 +135,7 @@
     }
     // 그리기 (색상별 일괄)
     ctx.globalCompositeOperation = 'lighter';
-    const buckets = Array.from({ length: PAL + 1 }, () => []);
+    const buckets = Array.from({ length: palette.length }, () => []);
     for (const p of P) buckets[p.c].push(p);
     buckets.forEach((arr, i) => { if (!arr.length) return; ctx.fillStyle = palette[i];
       ctx.globalAlpha = i === WHITE ? .95 : .85;
@@ -121,7 +159,13 @@
   HOOKS['s-cover'] = {
     async enter() { await built; cancelAnimationFrame(raf); last = performance.now();
       ctx.fillStyle = '#070b18'; ctx.fillRect(0, 0, W, H);
-      if (sub.classList.contains('on')) setPhase('final'); else setPhase('idle');
+      if (window.__coverTemp?.enabled) {
+        tempStep = window.__coverTemp.getStep();
+        window.__coverTemp.syncUI(tempStep);
+        setPhase(tempStep === 0 ? 'idle' : `temp${tempStep}`);
+      } else {
+        if (sub.classList.contains('on')) setPhase('final'); else setPhase('idle');
+      }
       raf = requestAnimationFrame(frame); },
     leave() { cancelAnimationFrame(raf); raf = null; }
   };

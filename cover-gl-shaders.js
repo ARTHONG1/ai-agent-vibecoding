@@ -57,11 +57,23 @@ uniform sampler2D tPos, tVel, tTarget; uniform float form, size, pr;
 attribute vec2 ref; varying vec3 vCol; varying float vA;
 vec3 pal(float t){ vec3 a=vec3(.545,.361,.965), b=vec3(.133,.827,.933), c=vec3(.957,.447,.714);
   return t<.5 ? mix(a,b,t*2.) : mix(b,c,t*2.-1.); }
+vec3 palAiep(float t){ return mix(vec3(.15,.88,1.), vec3(.32,.52,1.), clamp(t,0.,1.)); }
+vec3 palGold(float t){ return mix(vec3(.99,.91,.30), vec3(.95,.66,.08), clamp(t,0.,1.)); }
+vec3 palGreen(float t){ return mix(vec3(.62,.84,.22), vec3(.28,.64,.18), clamp(t,0.,1.)); }
 void main(){ vec4 P=texture2D(tPos,ref), V=texture2D(tVel,ref), T=texture2D(tTarget,ref);
   float sp = length(V.xyz);
   float hue = fract(P.w*.7 + P.x*.04);
   vec3 c = pal(hue);
-  if (T.w > .5) { float tx = clamp(T.x/7.+.5, 0., 1.); c = mix(c, T.w > 1.5 ? vec3(.93,.95,1.) : pal(tx), smoothstep(.2,1.,form)); }
+  if (T.w > .5) {
+    float tx = clamp(T.x/7.+.5, 0., 1.);
+    vec3 tc = pal(tx);
+    if (T.w > 5.5) tc = palGreen(fract(P.w*.4 + tx));          // 6: 예송 느티나무 초록
+    else if (T.w > 4.5) tc = vec3(.99,.52,.10);                // 5: 예송 도약 오렌지
+    else if (T.w > 3.5) tc = palGold(fract(P.w*.4 + tx));      // 4: 예송 개나리 골드
+    else if (T.w > 2.5) tc = palAiep(tx);                      // 3: AIEP 일렉트릭 시안-블루
+    else if (T.w > 1.5) tc = vec3(.94,.96,1.);                 // 2: 순백
+    c = mix(c, tc, smoothstep(.2,1.,form));
+  }
   vCol = c + vec3(.35,.4,.6)*smoothstep(1.5, 6., sp);   // 빠를수록 하얗게 달아오름
   vA = T.w > .5 ? mix(.6, 1.2, smoothstep(.2,1.,form)) : mix(.6, .18, smoothstep(.2,1.,form));
   vec4 mv = modelViewMatrix*vec4(P.xyz,1.);
