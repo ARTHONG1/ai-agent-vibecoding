@@ -1505,3 +1505,332 @@
   border-color: rgba(255, 255, 255, 0.55);
   color: #ffffff;
 }
+
+/* ================= 45 · 리디자인: 초깔끔 3단 가로 앱 쇼케이스 (공식 로고 중심) ================= */
+.aiep-shelf-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.aiep-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(12, 24, 52, 0.85);
+  border: 1px solid rgba(148, 186, 255, 0.22);
+}
+
+.aiep-seg-btn {
+  border: 0;
+  background: transparent;
+  color: #9cb6dc;
+  font: 800 16px/1 Pretendard, sans-serif;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.aiep-seg-btn:hover {
+  color: #ffffff;
+}
+
+.aiep-seg-btn.on {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+}
+
+.aiep-seg-btn.math-seg.on {
+  background: linear-gradient(135deg, #0d9488, #06b6d4);
+  box-shadow: 0 4px 16px rgba(20, 184, 166, 0.42);
+}
+
+.aiep-shelves {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.aiep-shelf {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 18px 24px;
+  border-radius: 22px;
+  background: rgba(11, 23, 48, 0.72);
+  border: 1px solid rgba(148, 186, 255, 0.16);
+  border-left: 6px solid #38bdf8;
+}
+
+.aiep-shelf.tier-free {
+  border-left-color: #10b981;
+  background: linear-gradient(95deg, rgba(6, 78, 59, 0.24) 0%, rgba(11, 23, 48, 0.74) 32%);
+}
+
+.aiep-shelf.tier-trial {
+  border-left-color: #f59e0b;
+  background: linear-gradient(95deg, rgba(120, 53, 15, 0.22) 0%, rgba(11, 23, 48, 0.74) 32%);
+}
+
+.aiep-shelf.tier-sso {
+  border-left-color: #60a5fa;
+  background: linear-gradient(95deg, rgba(30, 58, 138, 0.24) 0%, rgba(11, 23, 48, 0.74) 32%);
+}
+
+.aiep-shelf-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aiep-shelf-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  width: fit-content;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.tier-free .aiep-shelf-label {
+  background: rgba(16, 185, 129, 0.20);
+  color: #6ee7b7;
+}
+
+.tier-trial .aiep-shelf-label {
+  background: rgba(245, 158, 11, 0.20);
+  color: #fde68a;
+}
+
+.tier-sso .aiep-shelf-label {
+  background: rgba(96, 165, 250, 0.20);
+  color: #bfdbfe;
+}
+
+.aiep-shelf-meta h3 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 850;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.aiep-shelf-meta p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: #a9c2e6;
+  word-break: keep-all;
+}
+
+/* 앱 타일 그리드 */
+.aiep-app-row {
+  display: grid;
+  gap: 14px;
+}
+
+.aiep-app-row.c6 { grid-template-columns: repeat(6, 1fr); }
+.aiep-app-row.c7 { grid-template-columns: repeat(7, 1fr); }
+.aiep-app-row.c5 { grid-template-columns: 1fr 1fr 1fr 1fr 1.65fr; }
+
+.aiep-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 10px 15px;
+  border-radius: 18px;
+  background: rgba(18, 34, 68, 0.62);
+  border: 1px solid rgba(148, 186, 255, 0.16);
+  color: #ffffff;
+  font-family: Pretendard, sans-serif;
+  text-align: center;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.22s ease, box-shadow 0.2s ease;
+}
+
+.tier-trial .aiep-app,
+.tier-sso .aiep-app {
+  padding: 31px 8px 13px;
+}
+
+button.aiep-app {
+  cursor: pointer;
+}
+
+button.aiep-app:hover {
+  transform: translateY(-4px);
+  background: rgba(28, 52, 102, 0.85);
+  border-color: rgba(125, 211, 252, 0.65);
+  box-shadow: 0 12px 26px rgba(2, 10, 28, 0.45);
+}
+
+.aiep-app-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  background: #ffffff;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(3, 10, 26, 0.35);
+  flex-shrink: 0;
+}
+
+.aiep-app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.aiep-app-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.aiep-app-tag {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #9bb6db;
+  line-height: 1.2;
+}
+
+/* 수학 특화 상단 중앙 미니 마크 (아이콘과 겹침 방지) */
+.aiep-math-dot {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 850;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.25);
+  border: 1px solid rgba(94, 234, 212, 0.60);
+  color: #5eead4;
+}
+
+.aiep-math-dot.sec {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(125, 211, 252, 0.48);
+  color: #bae6fd;
+}
+
+.aiep-app[data-math="1"] {
+  border-color: rgba(45, 212, 191, 0.38);
+}
+
+/* 포털 기본 연동 컴팩트 카드 (Row 3 오른쪽) */
+.aiep-basic-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(12, 26, 54, 0.65);
+  border: 1px dashed rgba(148, 186, 255, 0.28);
+  text-align: left;
+}
+
+.aiep-basic-card b {
+  font-size: 15px;
+  font-weight: 800;
+  color: #93c5fd;
+}
+
+.aiep-basic-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #bfd4f2;
+  word-break: keep-all;
+}
+
+/* '수학만 강조' 토글 활성화 시 */
+.slide.aiep-s-all.only-math .aiep-app:not([data-math="1"]),
+.slide.aiep-s-all.only-math .aiep-basic-card {
+  opacity: 0.18;
+  filter: grayscale(0.65);
+}
+
+.slide.aiep-s-all.only-math .aiep-app[data-math="1"] {
+  border-color: #2dd4bf;
+  background: rgba(13, 56, 82, 0.88);
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.55), 0 14px 32px rgba(13, 148, 136, 0.35);
+  transform: translateY(-3px);
+}
+
+/* 46 · 47쪽 탭 & 상세 헤더 공식 로고 */
+.aiep-tab-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+
+.aiep-tab-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.aiep-tab-head-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.aiep-hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.aiep-hero-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+.aiep-hero-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

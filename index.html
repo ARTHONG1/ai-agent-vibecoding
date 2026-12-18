@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="local-xray.css?v=pelagic5">
 <link rel="stylesheet" href="safety-slides.css?v=training4">
 <link rel="stylesheet" href="retention.css?v=1">
-<link rel="stylesheet" href="aiep-slides.css?v=5">
+<link rel="stylesheet" href="aiep-slides.css?v=6">
 </head>
 <body>
 <div id="stage">
@@ -2322,9 +2322,9 @@
   </aside>
 </section>
 
-<!-- 45 · 인천 AIEP 연계 에듀테크 전체 + 유·무상 지원 명확 구분 -->
+<!-- 45 · 인천 AIEP 연계 에듀테크 전체 — 공식 로고 쇼케이스 (유료→무상 / 6개월 실증 / SSO·기본 3단 구분) -->
 <section class="slide aiep-slide aiep-s-all" id="s-aiep-edutech" data-title="인천 AIEP 연계 에듀테크 전체 (유·무상 구분)">
-  <header class="aiep-head" style="margin-bottom:14px">
+  <div class="aiep-shelf-head">
     <div class="aiep-head-left">
       <div class="aiep-kicker-row">
         <span class="aiep-kicker">45 · 인천 AIEP · 연계 에듀테크 전체</span>
@@ -2332,143 +2332,160 @@
           <img class="aiep-logo" src="images/aiep/incheon-edu-logo.png" alt="인천광역시교육청">
         </span>
       </div>
-      <h2 class="aiep-title">인천 AIEP <span>연계 에듀테크 전체</span> · 유·무상 구분</h2>
-      <p class="aiep-sub">교육청 유료 라이선스 무상 제공 vs 국산 6개월 실증 무상 vs 단순 SSO 연계를 정확히 구분</p>
+      <h2 class="aiep-title">인천 AIEP 에듀테크, <span>유·무상 한눈에 보기</span></h2>
     </div>
-    <nav class="aiep-stepper" aria-label="인천 AIEP 7페이지 이동">
-      <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-intro">소개</button>
-      <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-step1">1단계</button>
-      <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-step2">2단계</button>
-      <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-step3">3단계</button>
-      <button type="button" class="aiep-step-btn on" data-jump-id="s-aiep-edutech">전체</button>
-      <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-math">수학AI</button>
-      <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-math-tools">수학수업</button>
-    </nav>
-  </header>
-
-  <div class="aiep-filter-row" style="margin-bottom:14px">
-    <div class="aiep-filter-btns" role="group" aria-label="에듀테크 강조 전환">
-      <button type="button" class="aiep-filter-btn on" data-mode="all">전체 보기</button>
-      <button type="button" class="aiep-filter-btn math-mode" data-mode="math">✨ 수학 특화만 강조</button>
-      <button type="button" class="aiep-filter-btn free-mode" data-mode="free">🎁 유료→무상 지원만 강조</button>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="aiep-seg" role="group" aria-label="보기 전환">
+        <button type="button" class="aiep-seg-btn on" data-mode="all">전체 17종</button>
+        <button type="button" class="aiep-seg-btn math-seg" data-mode="math">✨ 수학 5종 강조</button>
+      </div>
+      <nav class="aiep-stepper" aria-label="인천 AIEP 7페이지 이동" style="margin-top:0">
+        <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-intro">소개</button>
+        <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-step1">1단계</button>
+        <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-step2">2단계</button>
+        <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-step3">3단계</button>
+        <button type="button" class="aiep-step-btn on" data-jump-id="s-aiep-edutech">전체</button>
+        <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-math">수학AI</button>
+        <button type="button" class="aiep-step-btn" data-jump-id="s-aiep-math-tools">수학수업</button>
+      </nav>
     </div>
-    <div class="aiep-legend-bar" aria-label="지원 유형 범례">
-      <span class="aiep-cost-badge paid-free lg">● 유료→무상 (교육청 일괄)</span>
-      <span class="aiep-cost-badge trial-6m lg">● 6개월 무상 (실증 7종)</span>
-      <span class="aiep-cost-badge sso-only lg">● SSO 연계 (유료 별도·자체무료)</span>
-    </div>
-    <button type="button" class="aiep-next-math-btn" data-jump-id="s-aiep-math">수학 영상 보기 →</button>
   </div>
 
-  <div class="aiep-map-layout">
-    <div class="aiep-map-top" style="grid-template-columns: 1.26fr 1.18fr 0.84fr">
-      <!-- ① 수학 특화 & AI 코스웨어 (강조 열) -->
-      <section class="aiep-cat-box math-box">
-        <div class="aiep-cat-head">
-          <h3>📐 수학 특화 · AI 코스웨어</h3>
-          <span class="aiep-cat-count">초등 3종 + 중·고 2종</span>
+  <div class="aiep-shelves">
+    <!-- Row 1: 교육청 유료→무상 일괄 지원 (6종) -->
+    <section class="aiep-shelf tier-free">
+      <div class="aiep-shelf-meta">
+        <span class="aiep-shelf-label">● 유료 → 무상 지원 (6종)</span>
+        <h3>교육청 일괄 무상</h3>
+        <p>원래 유료지만 인천시교육청이 교원 약 3만 명에게 무료 라이선스 공급</p>
+      </div>
+      <div class="aiep-app-row c6">
+        <button type="button" class="aiep-app" data-jump-tool="1" title="클릭하면 47쪽 패들렛 수학 활용으로 이동">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/padlet.svg" alt="패들렛 로고"></div>
+          <span class="aiep-app-name">패들렛</span>
+          <span class="aiep-app-tag">협업 보드 · 최초</span>
+        </button>
+        <button type="button" class="aiep-app" data-jump-tool="2" title="클릭하면 47쪽 미리캔버스 수학 활용으로 이동">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/miricanvas.png" alt="미리캔버스 로고"></div>
+          <span class="aiep-app-name">미리캔버스 Pro</span>
+          <span class="aiep-app-tag">교직원 ~27.02</span>
+        </button>
+        <button type="button" class="aiep-app" data-jump-tool="0" title="클릭하면 47쪽 퀴즈앤 수학 활용으로 이동">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/quizn.png" alt="퀴즈앤 로고"></div>
+          <span class="aiep-app-name">퀴즈앤</span>
+          <span class="aiep-app-tag">AI 퀴즈 · 보드</span>
+        </button>
+        <div class="aiep-app">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/kahoot.svg" alt="카훗 로고"></div>
+          <span class="aiep-app-name">카훗</span>
+          <span class="aiep-app-tag">게임 퀴즈 · 최초</span>
         </div>
-        <div class="aiep-math-mini-list">
-          <button type="button" class="aiep-tool-btn" data-jump-math="0" data-support="trial-6m">
-            <div class="aiep-tool-left">
-              <div class="aiep-tool-name">홀링 (Holing) <span class="aiep-cost-badge trial-6m">6개월 무상</span> <span class="aiep-grade-tag">초·중</span></div>
-              <div class="aiep-tool-desc">게이미피케이션 초·중등 AI 자기주도 수학 앱 (실증)</div>
-            </div>
-            <span class="aiep-tool-go">영상 0:26 →</span>
-          </button>
-          <button type="button" class="aiep-tool-btn" data-jump-math="1" data-support="trial-6m">
-            <div class="aiep-tool-left">
-              <div class="aiep-tool-name">매쓰홀릭T <span class="aiep-cost-badge trial-6m">6개월 무상</span> <span class="aiep-grade-tag">초·중·고</span></div>
-              <div class="aiep-tool-desc">교과서 단원 연동 · 정밀 유형 진단 AI 수학 코스웨어 (실증)</div>
-            </div>
-            <span class="aiep-tool-go">영상 1:45 →</span>
-          </button>
-          <button type="button" class="aiep-tool-btn" data-jump-math="2" data-support="sso-only">
-            <div class="aiep-tool-left">
-              <div class="aiep-tool-name">클래스팅 AI <span class="aiep-cost-badge sso-only">SSO · 유료별도</span> <span class="aiep-grade-tag">초·중·고</span></div>
-              <div class="aiep-tool-desc">수학 포함 전교과 AI 진단·LMS (유료 플랜 학교별 확인)</div>
-            </div>
-            <span class="aiep-tool-go">영상 1:08 →</span>
-          </button>
-          <button type="button" class="aiep-tool-btn sec-grade" data-jump-math="3" data-support="portal-free">
-            <div class="aiep-tool-left">
-              <div class="aiep-tool-name">진단수학 <span class="aiep-cost-badge portal-free">중·고 운영교 무상</span></div>
-              <div class="aiep-tool-desc">인천시교육청 공동개발 · 서술·논술형 AI 자동 채점</div>
-            </div>
-            <span class="aiep-tool-go">영상 1:21 →</span>
-          </button>
-          <button type="button" class="aiep-tool-btn sec-grade" data-jump-math="4" data-support="portal-free">
-            <div class="aiep-tool-left">
-              <div class="aiep-tool-name">EBS 문항 제공 <span class="aiep-cost-badge portal-free">포털 기본 무상</span> <span class="aiep-grade-tag sec">중·고</span></div>
-              <div class="aiep-tool-desc">ptl.icedu.kr 자기주도학습지원 내장 AI·EBS 문항</div>
-            </div>
-            <span class="aiep-tool-go">영상 0:50 →</span>
-          </button>
+        <div class="aiep-app">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/jajak.png" alt="자작자작 로고"></div>
+          <span class="aiep-app-name">자작자작</span>
+          <span class="aiep-app-tag">AI 글쓰기 · 책</span>
         </div>
-      </section>
-
-      <!-- ② 범교과 협업·퀴즈·디자인·학급경영 (8종) -->
-      <section class="aiep-cat-box">
-        <div class="aiep-cat-head">
-          <h3>🧩 수업 협업 · 퀴즈 · 디자인</h3>
-          <span class="aiep-cat-count">범교과 8종</span>
-        </div>
-        <div class="aiep-ed-grid">
-          <div class="aiep-ed-chip" data-support="paid-free"><div class="aiep-ed-chip-top"><b>패들렛</b><span class="aiep-cost-badge paid-free">유료→무상</span></div><span>전국 교육청 최초 도입 · 실시간 협업 보드</span></div>
-          <div class="aiep-ed-chip" data-support="paid-free"><div class="aiep-ed-chip-top"><b>미리캔버스 Pro</b><span class="aiep-cost-badge paid-free">유료→무상</span></div><span>교직원 Pro 무상 (~2027.02) · 디자인·PPT</span></div>
-          <div class="aiep-ed-chip" data-support="paid-free"><div class="aiep-ed-chip-top"><b>퀴즈앤</b><span class="aiep-cost-badge paid-free">유료→무상</span></div><span>교육청 일괄 공급 · AI 퀴즈 · 형성평가</span></div>
-          <div class="aiep-ed-chip" data-support="paid-free"><div class="aiep-ed-chip-top"><b>카훗 (Kahoot!)</b><span class="aiep-cost-badge paid-free">유료→무상</span></div><span>전국 교육청 최초 도입 · 게임형 퀴즈 쇼</span></div>
-          <div class="aiep-ed-chip" data-support="sso-only"><div class="aiep-ed-chip-top"><b>캔바 (Canva)</b><span class="aiep-cost-badge sso-only">교사무료·SSO</span></div><span>교사 인증 자체 무료 + AIEP SSO 연동</span></div>
-          <div class="aiep-ed-chip" data-support="trial-6m"><div class="aiep-ed-chip-top"><b>와우아이디어스</b><span class="aiep-cost-badge trial-6m">6개월 무상</span></div><span>PBL 프로젝트 발상 · 과정중심 협업 (실증)</span></div>
-          <div class="aiep-ed-chip" data-support="trial-6m"><div class="aiep-ed-chip-top"><b>심스페이스</b><span class="aiep-cost-badge trial-6m">6개월 무상</span></div><span>AI 감정 일기 · 사회정서학습 SEL (실증)</span></div>
-          <div class="aiep-ed-chip" data-support="trial-6m"><div class="aiep-ed-chip-top"><b>다했니</b><span class="aiep-cost-badge trial-6m">6개월 무상</span></div><span>학급운영·과제 체크 관리 (2026 실증)</span></div>
-        </div>
-      </section>
-
-      <!-- ③ 국어·독서·글쓰기 & 생성형 AI (4종) -->
-      <section class="aiep-cat-box">
-        <div class="aiep-cat-head">
-          <h3>📚 국어 · 독서 · 생성형 AI</h3>
-          <span class="aiep-cat-count">4종</span>
-        </div>
-        <div class="aiep-ed-grid col1">
-          <div class="aiep-ed-chip" data-support="paid-free"><div class="aiep-ed-chip-top"><b>자작자작</b><span class="aiep-cost-badge paid-free">유료→무상</span></div><span>교육청 일괄 공급 · AI 글쓰기·디지털 책</span></div>
-          <div class="aiep-ed-chip" data-support="paid-free"><div class="aiep-ed-chip-top"><b>제미나이 (Gemini)</b><span class="aiep-cost-badge paid-free">유료→무상</span></div><span>2026 AIEP 사업 포함 · 생성형 AI 수업·업무</span></div>
-          <div class="aiep-ed-chip" data-support="trial-6m"><div class="aiep-ed-chip-top"><b>매일국어T</b><span class="aiep-cost-badge trial-6m">6개월 무상</span></div><span>AI 문해력·독해력 진단 맞춤 학습 (실증)</span></div>
-          <div class="aiep-ed-chip" data-support="trial-6m"><div class="aiep-ed-chip-top"><b>독도 (매일독서)</b><span class="aiep-cost-badge trial-6m">6개월 무상</span></div><span>㈜매일국어 AI 독서 진단 · E-Book · 독서 논술 (실증)</span></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- 하단: 포털 기본 연동 인프라 (빅테크 · 인천 자체 · 출판사 8종) -->
-    <div class="aiep-map-bottom">
-      <div class="aiep-infra-box">
-        <b>☁️ 글로벌 빅테크 SSO (포털 기본 무상)</b>
-        <div class="aiep-infra-tags">
-          <span>Google Workspace</span><span>NAVER WORKS</span><span>Microsoft 365</span>
+        <div class="aiep-app">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/gemini.svg" alt="제미나이 로고"></div>
+          <span class="aiep-app-name">제미나이</span>
+          <span class="aiep-app-tag">생성형 AI</span>
         </div>
       </div>
-      <div class="aiep-infra-box">
-        <b>🏫 인천 자체 교육서비스 (포털 기본 무상)</b>
-        <div class="aiep-infra-tags">
-          <span>인천무크</span><span>읽걷쓰</span><span>다락방</span><span>외 4종</span>
+    </section>
+
+    <!-- Row 2: 국산 소프트랩 실증 6개월 무상 (7종) -->
+    <section class="aiep-shelf tier-trial">
+      <div class="aiep-shelf-meta">
+        <span class="aiep-shelf-label">● 6개월 한시 무상 (7종)</span>
+        <h3>국산 실증 무상 체험</h3>
+        <p>에듀테크 소프트랩 실증 국산 제품 6개월 무료 제공 (연장·도입 별도)</p>
+      </div>
+      <div class="aiep-app-row c7">
+        <button type="button" class="aiep-app" data-math="1" data-jump-math="0" title="클릭하면 46쪽 홀링 영상으로 이동">
+          <span class="aiep-math-dot">초·중 수학</span>
+          <div class="aiep-app-icon"><img src="images/aiep/logos/holing.svg" alt="홀링 로고"></div>
+          <span class="aiep-app-name">홀링</span>
+          <span class="aiep-app-tag">게임형 수학</span>
+        </button>
+        <button type="button" class="aiep-app" data-math="1" data-jump-math="1" title="클릭하면 46쪽 매쓰홀릭T 영상으로 이동">
+          <span class="aiep-math-dot">초·중·고 수학</span>
+          <div class="aiep-app-icon"><img src="images/aiep/logos/matholic.svg" alt="매쓰홀릭T 로고"></div>
+          <span class="aiep-app-name">매쓰홀릭T</span>
+          <span class="aiep-app-tag">AI 수학 코스웨어</span>
+        </button>
+        <div class="aiep-app">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/maeilkugo.png" alt="매일국어T 로고"></div>
+          <span class="aiep-app-name">매일국어T</span>
+          <span class="aiep-app-tag">문해력 진단</span>
+        </div>
+        <div class="aiep-app">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/dokdo.png" alt="매일독서 독도 로고"></div>
+          <span class="aiep-app-name">독도 (매일독서)</span>
+          <span class="aiep-app-tag">AI 독서 · 논술</span>
+        </div>
+        <div class="aiep-app">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/seamspace.png" alt="심스페이스 로고"></div>
+          <span class="aiep-app-name">심스페이스</span>
+          <span class="aiep-app-tag">사회정서 SEL</span>
+        </div>
+        <div class="aiep-app">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/wowideas.png" alt="와우아이디어스 로고"></div>
+          <span class="aiep-app-name">와우아이디어스</span>
+          <span class="aiep-app-tag">창의발상 PBL</span>
+        </div>
+        <div class="aiep-app">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/dahandin.png" alt="다했니 로고"></div>
+          <span class="aiep-app-name">다했니</span>
+          <span class="aiep-app-tag">학급 운영</span>
         </div>
       </div>
-      <div class="aiep-infra-box math-rel">
-        <b>📖 출판사 8종 (SSO 연계 · 초등 수학 디지털 교구·학습지)</b>
-        <div class="aiep-infra-tags">
-          <span>T셀파</span><span>엠티처</span><span>두클래스</span><span>티칭허브</span><span>Y클라우드</span><span>비바샘</span><span>티솔루션</span><span>아이스크림에듀</span>
+    </section>
+
+    <!-- Row 3: 단순 SSO 연계 · 포털 기본 제공 -->
+    <section class="aiep-shelf tier-sso">
+      <div class="aiep-shelf-meta">
+        <span class="aiep-shelf-label">● SSO 연계 · 기본 제공</span>
+        <h3>로그인 연계 · 포털 기본</h3>
+        <p>통합 로그인(SSO) 연결 또는 포털 기본 제공 (유료 플랜은 학교별 확인)</p>
+      </div>
+      <div class="aiep-app-row c5">
+        <button type="button" class="aiep-app" data-math="1" data-jump-math="2" title="클릭하면 46쪽 클래스팅 AI 영상으로 이동">
+          <span class="aiep-math-dot">수학 포함</span>
+          <div class="aiep-app-icon"><img src="images/aiep/logos/classting.png" alt="클래스팅 AI 로고"></div>
+          <span class="aiep-app-name">클래스팅 AI</span>
+          <span class="aiep-app-tag">SSO · 유료 별도</span>
+        </button>
+        <button type="button" class="aiep-app" data-math="1" data-jump-math="3" title="클릭하면 46쪽 진단수학 영상으로 이동">
+          <span class="aiep-math-dot sec">중·고 수학</span>
+          <div class="aiep-app-icon"><img src="images/aiep/logos/jindanmath.png" alt="진단수학 로고"></div>
+          <span class="aiep-app-name">진단수학</span>
+          <span class="aiep-app-tag">중·고 운영교 무상</span>
+        </button>
+        <button type="button" class="aiep-app" data-math="1" data-jump-math="4" title="클릭하면 46쪽 EBS 문항 제공으로 이동">
+          <span class="aiep-math-dot sec">중·고 내장</span>
+          <div class="aiep-app-icon"><img src="images/aiep/logos/ebs.png" alt="EBS 문항 제공 로고"></div>
+          <span class="aiep-app-name">EBS 문항 제공</span>
+          <span class="aiep-app-tag">포털 기본 무상</span>
+        </button>
+        <div class="aiep-app">
+          <div class="aiep-app-icon"><img src="images/aiep/logos/canva.png" alt="캔바 로고"></div>
+          <span class="aiep-app-name">캔바</span>
+          <span class="aiep-app-tag">교사 자체 무료</span>
+        </div>
+        <div class="aiep-basic-card">
+          <b>포털 기본 연동 (무상)</b>
+          <p><strong>클라우드:</strong> Google · NAVER · MS 365<br><strong>인천 자체:</strong> 인천무크 · 읽걷쓰 · 다락방<br><strong>출판사 8종:</strong> T셀파 · 엠티처 · 비바샘 · 아이스크림에듀 등</p>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 
   <aside class="notes">
-    <b>가장 중요한 구분 포인트(반드시 안내):</b> 인천 AIEP에 연계됐다고 전부 영구 무료가 아닙니다!<br>
-    • <b>초록색(유료→무상 6종):</b> 인천시교육청이 교원 약 3만 명 대상으로 유료 라이선스를 직접 사서 무료 공급 (패들렛·카훗·퀴즈앤·자작자작·제미나이·미리캔버스 Pro).<br>
-    • <b>노란색(6개월 무상 실증 7종):</b> 에듀테크 소프트랩 실증 국산 제품 6개월 무료 제공 (홀링·매쓰홀릭T·매일국어T·매일독서 독도·심스페이스·와우아이디어스·다했니).<br>
-    • <b>회색(단순 SSO 연계):</b> 클래스팅 AI(유료 플랜은 학교별 확인), 캔바(교사 자체 무료 정책 + SSO).<br>
-    ※ 근거: 2026.07.14 인천시교육청 AI융합교육원 AIEP 사업 보도(MTN) &amp; 2026.08.06 인천 AIEP 공식 패들릿 체크리스트.
+    <b>3단 가로 구조로 한눈에 유·무상 구분:</b><br>
+    • <b>1행(초록 · 유료→무상 6종):</b> 인천시교육청이 교원 약 3만 명 대상으로 유료 라이선스를 일괄 무료 공급 (패들렛·미리캔버스 Pro·퀴즈앤·카훗·자작자작·제미나이).<br>
+    • <b>2행(노랑 · 6개월 무상 7종):</b> 에듀테크 소프트랩 실증 국산 제품 6개월 무료 체험 (홀링·매쓰홀릭T·매일국어T·매일독서 독도·심스페이스·와우아이디어스·다했니).<br>
+    • <b>3행(파랑 · SSO 연계·기본 제공):</b> 클래스팅 AI(유료 플랜은 학교별 별도), 진단수학(중·고 운영교 무상), EBS 문항(포털 기본), 캔바(교사 자체 무료) + 기본 클라우드·출판사 8종.<br>
+    상단 <b>「✨ 수학 5종 강조」</b>를 누르면 수학 도구만 밝게 돋보이고, 아이콘을 누르면 46·47쪽 영상으로 바로 이동합니다.
   </aside>
 </section>
 
@@ -2496,26 +2513,26 @@
     </nav>
   </header>
 
-  <!-- 5종 선택 탭 바 (초등 바로 활용 3종 우선 배치 + 중·고 참고 2종 · 지원유형 배지 표기) -->
+  <!-- 5종 선택 탭 바 (공식 로고 + 지원유형 배지 표기) -->
   <div class="aiep-math-bar" role="tablist" aria-label="인천 AIEP 수학 에듀테크 선택">
     <button type="button" class="aiep-math-tab on" role="tab">
-      <div class="aiep-math-tab-top"><span class="aiep-math-tab-name">① 홀링</span><span class="aiep-cost-badge trial-6m">6개월 무상</span></div>
+      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/holing.svg" alt=""></span><span class="aiep-math-tab-name">홀링</span></div><span class="aiep-cost-badge trial-6m">6개월 무상</span></div>
       <span class="aiep-math-tab-sub">초·중 · 게이미피케이션 수학 (실증)</span>
     </button>
     <button type="button" class="aiep-math-tab" role="tab">
-      <div class="aiep-math-tab-top"><span class="aiep-math-tab-name">② 매쓰홀릭T</span><span class="aiep-cost-badge trial-6m">6개월 무상</span></div>
+      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/matholic.svg" alt=""></span><span class="aiep-math-tab-name">매쓰홀릭T</span></div><span class="aiep-cost-badge trial-6m">6개월 무상</span></div>
       <span class="aiep-math-tab-sub">초·중·고 · AI 수학 코스웨어 (실증)</span>
     </button>
     <button type="button" class="aiep-math-tab" role="tab">
-      <div class="aiep-math-tab-top"><span class="aiep-math-tab-name">③ 클래스팅 AI</span><span class="aiep-cost-badge sso-only">SSO · 유료별도</span></div>
+      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/classting.png" alt=""></span><span class="aiep-math-tab-name">클래스팅 AI</span></div><span class="aiep-cost-badge sso-only">SSO · 유료별도</span></div>
       <span class="aiep-math-tab-sub">초·중·고 · 전교과 AI (학교별 도입)</span>
     </button>
     <button type="button" class="aiep-math-tab" role="tab">
-      <div class="aiep-math-tab-top"><span class="aiep-math-tab-name">④ 진단수학</span><span class="aiep-cost-badge portal-free">중·고 운영교</span></div>
+      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/jindanmath.png" alt=""></span><span class="aiep-math-tab-name">진단수학</span></div><span class="aiep-cost-badge portal-free">중·고 운영교</span></div>
       <span class="aiep-math-tab-sub">인천 공동개발 · 서술형 AI 채점</span>
     </button>
     <button type="button" class="aiep-math-tab" role="tab">
-      <div class="aiep-math-tab-top"><span class="aiep-math-tab-name">⑤ EBS 문항 제공</span><span class="aiep-cost-badge portal-free">포털 무상</span></div>
+      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/ebs.png" alt=""></span><span class="aiep-math-tab-name">EBS 문항</span></div><span class="aiep-cost-badge portal-free">포털 무상</span></div>
       <span class="aiep-math-tab-sub">중·고 · 포털 내장 자기주도 문항</span>
     </button>
   </div>
@@ -2732,7 +2749,7 @@
           <span class="aiep-cost-badge trial-6m lg">● 2026 인천 AIEP 국산 실증 · 6개월 무상 제공</span>
           <span class="aiep-math-badge">초·중등 수학 전문</span>
         </div>
-        <h3>홀링 (Holing)</h3>
+        <div class="aiep-hero-title-row"><span class="aiep-hero-logo"><img src="images/aiep/logos/holing.svg" alt="홀링 로고"></span><h3>홀링 (Holing)</h3></div>
         <p>㈜매쓰홀릭이 개발한 <strong>게이미피케이션 기반 초·중등 AI 자기주도 수학 학습 앱</strong></p>
       </div>
       <div class="aiep-math-list">
@@ -2753,7 +2770,7 @@
           <span class="aiep-cost-badge trial-6m lg">● 2026 인천 AIEP 국산 실증 · 6개월 무상 제공</span>
           <span class="aiep-math-badge">초·중·고 수학 전문</span>
         </div>
-        <h3>매쓰홀릭T <small style="font-size:19px;font-weight:600;color:#93c5fd">(현 매쓰홀릭스쿨)</small></h3>
+        <div class="aiep-hero-title-row"><span class="aiep-hero-logo"><img src="images/aiep/logos/matholic.svg" alt="매쓰홀릭T 로고"></span><h3>매쓰홀릭T <small style="font-size:19px;font-weight:600;color:#93c5fd">(현 매쓰홀릭스쿨)</small></h3></div>
         <p>학교 교과서 단원에 맞춰 <strong>정밀 진단 → 취약 유형 처방 → 완전학습</strong>을 지원하는 공교육 AI 수학 코스웨어</p>
       </div>
       <div class="aiep-math-list">
@@ -2774,7 +2791,7 @@
           <span class="aiep-cost-badge sso-only lg">● AIEP SSO 연계 · 유료 플랜은 학교별 도입 확인</span>
           <span class="aiep-math-badge">초·중·고 · 수학 포함 전교과</span>
         </div>
-        <h3>클래스팅 AI</h3>
+        <div class="aiep-hero-title-row"><span class="aiep-hero-logo"><img src="images/aiep/logos/classting.png" alt="클래스팅 AI 로고"></span><h3>클래스팅 AI</h3></div>
         <p>수학을 포함한 초등 주요 교과 <strong>AI 수준 진단 · 맞춤 문항 추천 · 학급 관리(LMS)</strong>를 한 화면에서 통합 운영</p>
       </div>
       <div class="aiep-math-list">
@@ -2795,7 +2812,7 @@
           <span class="aiep-cost-badge portal-free lg">● 인천시교육청 공동개발 · 중·고 운영교 무상 라이선스</span>
           <span class="aiep-math-badge">중·고등 전용 (참고)</span>
         </div>
-        <h3>진단수학</h3>
+        <div class="aiep-hero-title-row"><span class="aiep-hero-logo"><img src="images/aiep/logos/jindanmath.png" alt="진단수학 로고"></span><h3>진단수학</h3></div>
         <p>전국 공교육 최초로 인천에서 도입한 <strong>중·고등 수학 서술·논술형 AI 자동 채점</strong> 및 스마트 진단 플랫폼</p>
       </div>
       <div class="aiep-math-list">
@@ -2816,7 +2833,7 @@
           <span class="aiep-cost-badge portal-free lg">● 인천 AIEP 포털 기본 무상 내장</span>
           <span class="aiep-math-badge">중·고등 대상 (참고)</span>
         </div>
-        <h3>EBS 문항 제공 서비스 (중등)</h3>
+        <div class="aiep-hero-title-row"><span class="aiep-hero-logo"><img src="images/aiep/logos/ebs.png" alt="EBS 문항 제공 로고"></span><h3>EBS 문항 제공 서비스 (중등)</h3></div>
         <p>인천 AIEP 통합서비스(<code>ptl.icedu.kr</code>) <strong>‘자기주도학습지원’</strong>에 기본 탑재된 AI·EBS 문항 학습 서비스</p>
       </div>
       <div class="aiep-math-list">
@@ -2866,18 +2883,18 @@
     </nav>
   </header>
 
-  <!-- 3종 선택 탭 바 (3종 모두 교육청 유료→무상 지원!) -->
+  <!-- 3종 선택 탭 바 (공식 로고 + 3종 모두 교육청 유료→무상 지원!) -->
   <div class="aiep-math-bar cols3" role="tablist" aria-label="초등 수학 수업 대표 에듀테크 선택">
     <button type="button" class="aiep-math-tab on" role="tab">
-      <div class="aiep-math-tab-top"><span class="aiep-math-tab-name">① 퀴즈앤 (QuizN) × 수학</span><span class="aiep-cost-badge paid-free">유료→무상</span></div>
+      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/quizn.png" alt=""></span><span class="aiep-math-tab-name">퀴즈앤 × 수학</span></div><span class="aiep-cost-badge paid-free">유료→무상</span></div>
       <span class="aiep-math-tab-sub">교육청 일괄 공급 · 형성평가 5분 컷 · AI 문제 생성</span>
     </button>
     <button type="button" class="aiep-math-tab" role="tab">
-      <div class="aiep-math-tab-top"><span class="aiep-math-tab-name">② 패들렛 (Padlet) × 수학</span><span class="aiep-cost-badge paid-free">유료→무상</span></div>
+      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/padlet.svg" alt=""></span><span class="aiep-math-tab-name">패들렛 × 수학</span></div><span class="aiep-cost-badge paid-free">유료→무상</span></div>
       <span class="aiep-math-tab-sub">전국 교육청 최초 공급 · 공책 풀이·조작 사진 비교</span>
     </button>
     <button type="button" class="aiep-math-tab" role="tab">
-      <div class="aiep-math-tab-top"><span class="aiep-math-tab-name">③ 미리캔버스 Pro × 수학</span><span class="aiep-cost-badge paid-free">교직원 Pro 무상</span></div>
+      <div class="aiep-math-tab-top"><div class="aiep-tab-head-wrap"><span class="aiep-tab-logo"><img src="images/aiep/logos/miricanvas.png" alt=""></span><span class="aiep-math-tab-name">미리캔버스 Pro × 수학</span></div><span class="aiep-cost-badge paid-free">교직원 Pro 무상</span></div>
       <span class="aiep-math-tab-sub">~2027.02 무상 · 도형·그래프 포스터 · AI/MCP</span>
     </button>
   </div>
@@ -3042,7 +3059,7 @@
           <span class="aiep-cost-badge paid-free lg">● 유료→무상 (2026 인천 AIEP 교육청 일괄 공급)</span>
           <span class="aiep-math-badge">도입 · 형성평가 5분 컷</span>
         </div>
-        <h3>퀴즈앤 (QuizN) × 초등 수학</h3>
+        <div class="aiep-hero-title-row"><span class="aiep-hero-logo"><img src="images/aiep/logos/quizn.png" alt="퀴즈앤 로고"></span><h3>퀴즈앤 (QuizN) × 초등 수학</h3></div>
         <p>초등 수학 <strong>전시학습 확인 · 연산 퀴즈 · 단원 정리</strong>를 학생 가입 없이 게임처럼 진행하는 국산 플랫폼</p>
       </div>
       <div class="aiep-math-list">
@@ -3063,7 +3080,7 @@
           <span class="aiep-cost-badge paid-free lg">● 유료→무상 (전국 교육청 최초 도입 · 일괄 공급)</span>
           <span class="aiep-math-badge">다중 풀이 실시간 비교</span>
         </div>
-        <h3>패들렛 (Padlet) × 초등 수학</h3>
+        <div class="aiep-hero-title-row"><span class="aiep-hero-logo"><img src="images/aiep/logos/padlet.svg" alt="패들렛 로고"></span><h3>패들렛 (Padlet) × 초등 수학</h3></div>
         <p>초등 수학의 핵심인 <strong>“다른 친구는 어떻게 풀었지?”</strong>를 태블릿 사진 한 장으로 칠판에 실시간 전시</p>
       </div>
       <div class="aiep-math-list">
@@ -3084,7 +3101,7 @@
           <span class="aiep-cost-badge paid-free lg">● 교직원 교육용 Pro 무상 (~2027.02.28 · AIEP 도구모음)</span>
           <span class="aiep-math-badge">도형·그래프 시각화 &amp; MCP</span>
         </div>
-        <h3>미리캔버스 × 초등 수학</h3>
+        <div class="aiep-hero-title-row"><span class="aiep-hero-logo"><img src="images/aiep/logos/miricanvas.png" alt="미리캔버스 로고"></span><h3>미리캔버스 × 초등 수학</h3></div>
         <p>초등 <strong>도형·자료와 가능성 프로젝트</strong>부터 <strong>AI(MCP) 연동 수학 활동지·PPT 제작</strong>까지 한 번에 해결</p>
       </div>
       <div class="aiep-math-list">
@@ -3149,7 +3166,7 @@
 <script src="local-xray.js?v=pelagic5"></script>
 <script src="safety-slides.js?v=training4"></script>
 <script src="retention.js?v=1"></script>
-<script src="aiep-slides.js?v=5"></script>
+<script src="aiep-slides.js?v=6"></script>
 <script src="deck.js?v=fs3"></script>
 <script type="module">
   // WebGL2 지원 시 GPU 표지, 아니면 기존 2D 표지로 자동 대체

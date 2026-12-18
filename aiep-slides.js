@@ -2,6 +2,7 @@
 (() => {
   const SLIDE_IDS = ['s-aiep-intro', 's-aiep-step1', 's-aiep-step2', 's-aiep-step3', 's-aiep-edutech', 's-aiep-math', 's-aiep-math-tools'];
   let selectMathTab = null;
+  let selectMathToolTab = null;
 
   // 1. 공용 풀스크린 라이트박스 (실제 이미지 / QR 확대)
   let lb = document.getElementById('aiepLightbox');
@@ -247,17 +248,17 @@
       });
 
       if (slide.id === 's-aiep-math') selectMathTab = activateMathTool;
+      if (slide.id === 's-aiep-math-tools') selectMathToolTab = activateMathTool;
       activateMathTool(0);
     } else if (slide.id === 's-aiep-edutech') {
-      // 45쪽 전용: 전체 보기 vs 수학 특화 강조 vs 유료→무상 강조 3단 토글 + 수학 도구 클릭 시 46쪽 해당 탭 점프
-      const filterBtns = [...slide.querySelectorAll('.aiep-filter-btn')];
-      filterBtns.forEach((btn) => {
+      // 45쪽 전용: 전체 보기 vs 수학 특화 강조 토글 + 수학/수업도구 클릭 시 46·47쪽 해당 탭 점프
+      const segBtns = [...slide.querySelectorAll('.aiep-seg-btn')];
+      segBtns.forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const mode = btn.dataset.mode;
-          filterBtns.forEach((b) => b.classList.toggle('on', b === btn));
+          segBtns.forEach((b) => b.classList.toggle('on', b === btn));
           slide.classList.toggle('only-math', mode === 'math');
-          slide.classList.toggle('only-free', mode === 'free');
         });
       });
 
@@ -270,6 +271,19 @@
           if (targetIdx >= 0 && window.deck && typeof window.deck.go === 'function') {
             window.deck.go(targetIdx);
             if (typeof selectMathTab === 'function') selectMathTab(idx);
+          }
+        });
+      });
+
+      slide.querySelectorAll('[data-jump-tool]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = parseInt(btn.dataset.jumpTool || '0', 10);
+          const all = [...document.querySelectorAll('#stage .slide')];
+          const targetIdx = all.findIndex((s) => s.id === 's-aiep-math-tools');
+          if (targetIdx >= 0 && window.deck && typeof window.deck.go === 'function') {
+            window.deck.go(targetIdx);
+            if (typeof selectMathToolTab === 'function') selectMathToolTab(idx);
           }
         });
       });
