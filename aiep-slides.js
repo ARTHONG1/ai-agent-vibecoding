@@ -1,6 +1,6 @@
 // 41–44 · 인천 AIEP 공식 자료 슬라이드 인터랙션 (실제 공식 영상 임베드 · 탭 전환 · 풀스크린 라이트박스 · 이탈 시 자동 정지)
 (() => {
-  const SLIDE_IDS = ['s-aiep-intro', 's-aiep-step1', 's-aiep-step2', 's-aiep-step3'];
+  const SLIDE_IDS = ['s-aiep-intro', 's-aiep-step1', 's-aiep-step2', 's-aiep-step3', 's-aiep-math'];
 
   // 1. 공용 풀스크린 라이트박스 (실제 이미지 / QR 확대)
   let lb = document.getElementById('aiepLightbox');
@@ -181,7 +181,74 @@
       });
     });
 
-    activateTab(0);
+    // 45쪽 전용: 5종 수학 에듀테크 탭 + 좌측 미디어/우측 상세 연동
+    const mathTabs = [...slide.querySelectorAll('.aiep-math-tab')];
+    if (mathTabs.length) {
+      const mathMediaGroups = [...slide.querySelectorAll('.aiep-math-media')];
+      const mathPanels = [...slide.querySelectorAll('.aiep-math-panel')];
+
+      function activateMathTool(toolIdx) {
+        stopVideos(slide);
+        mathTabs.forEach((b, i) => b.classList.toggle('on', i === toolIdx));
+        mathPanels.forEach((p, i) => p.classList.toggle('on', i === toolIdx));
+        mathMediaGroups.forEach((g, i) => {
+          g.style.display = i === toolIdx ? 'flex' : 'none';
+        });
+        const grp = mathMediaGroups[toolIdx];
+        if (grp && typeof grp._activateSub === 'function') grp._activateSub(0);
+      }
+
+      mathMediaGroups.forEach((grp) => {
+        const subTabs = [...grp.querySelectorAll('.aiep-tab')];
+        const subPanes = [...grp.querySelectorAll('.aiep-pane')];
+        const gFoot = grp.querySelector('.aiep-foot-text');
+        const gYt = grp.querySelector('.aiep-yt-ext');
+        const gZoom = grp.querySelector('.aiep-zoom-foot');
+
+        function activateSub(sIdx) {
+          stopVideos(grp);
+          subTabs.forEach((b, i) => b.classList.toggle('on', i === sIdx));
+          subPanes.forEach((p, i) => p.classList.toggle('on', i === sIdx));
+          const pane = subPanes[sIdx];
+          if (!pane) return;
+          if (gFoot && pane.dataset.source) gFoot.textContent = pane.dataset.source;
+          const ytWrap = pane.querySelector('.aiep-yt-wrap');
+          const imgWrap = pane.querySelector('.aiep-img-wrap');
+          if (gYt) {
+            if (ytWrap && ytWrap.dataset.ytId) {
+              const st = parseInt(ytWrap.dataset.ytStart || '0', 10);
+              gYt.href = `https://www.youtube.com/watch?v=${ytWrap.dataset.ytId}${st > 0 ? `&t=${st}s` : ''}`;
+              gYt.style.display = 'inline-flex';
+            } else {
+              gYt.style.display = 'none';
+            }
+          }
+          if (gZoom) gZoom.style.display = imgWrap ? 'inline-flex' : 'none';
+        }
+
+        grp._activateSub = activateSub;
+        subTabs.forEach((b, i) => b.addEventListener('click', (e) => { e.stopPropagation(); activateSub(i); }));
+        if (gZoom) {
+          gZoom.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const activeImg = grp.querySelector('.aiep-pane.on .aiep-img-wrap');
+            if (activeImg) activeImg.click();
+          });
+        }
+        activateSub(0);
+      });
+
+      mathTabs.forEach((btn, idx) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          activateMathTool(idx);
+        });
+      });
+
+      activateMathTool(0);
+    } else {
+      activateTab(0);
+    }
   }
 
   window.HOOKS = window.HOOKS || {};

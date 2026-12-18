@@ -778,3 +778,276 @@
   background: #ef4444;
   border-color: #ef4444;
 }
+
+/* ================= 45 · 인천 AIEP 수학 에듀테크 5종 비교 ================= */
+.slide.aiep-slide.aiep-s4 {
+  background:
+    radial-gradient(1080px 660px at 14% 12%, rgba(56, 189, 248, 0.20), transparent 60%),
+    radial-gradient(960px 640px at 88% 88%, rgba(52, 211, 153, 0.17), transparent 60%),
+    linear-gradient(155deg, #061226 0%, #0b1c39 52%, #07132a 100%);
+}
+
+.aiep-math-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.aiep-math-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 186, 255, 0.24);
+  background: rgba(15, 30, 62, 0.72);
+  color: #cbdcf5;
+  font-family: Pretendard, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.aiep-math-tab:hover {
+  border-color: rgba(125, 211, 252, 0.58);
+  background: rgba(25, 48, 94, 0.85);
+  transform: translateY(-2px);
+}
+
+.aiep-math-tab.on {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.92), rgba(14, 165, 233, 0.88));
+  border-color: rgba(186, 230, 253, 0.85);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(14, 165, 233, 0.34);
+}
+
+.aiep-math-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.aiep-math-tab-name {
+  font-size: 21px;
+  font-weight: 850;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.aiep-math-tab-pill {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.20);
+  color: #bae6fd;
+  white-space: nowrap;
+}
+
+.aiep-math-tab.on .aiep-math-tab-pill {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.aiep-math-tab-pill.all-subj {
+  background: rgba(167, 139, 250, 0.22);
+  color: #ddd6fe;
+}
+
+.aiep-math-tab-sub {
+  font-size: 15px;
+  font-weight: 600;
+  color: #9bb8df;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.aiep-math-tab.on .aiep-math-tab-sub {
+  color: #e0f2fe;
+}
+
+.aiep-math-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1020px 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.aiep-math-panel {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 0;
+}
+
+.aiep-math-panel.on {
+  display: flex;
+}
+
+.aiep-math-hero {
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(20, 42, 86, 0.85), rgba(14, 65, 102, 0.65));
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aiep-math-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aiep-math-badge {
+  font-size: 14px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(125, 211, 252, 0.40);
+  color: #e0f2fe;
+}
+
+.aiep-math-badge.accent {
+  background: rgba(45, 212, 191, 0.20);
+  border-color: rgba(94, 234, 212, 0.45);
+  color: #ccfbf1;
+}
+
+.aiep-math-hero h3 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 850;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.aiep-math-hero p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+  color: #cfe2fa;
+  word-break: keep-all;
+}
+
+.aiep-math-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+}
+
+.aiep-math-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(15, 30, 62, 0.74);
+  border: 1px solid rgba(148, 186, 255, 0.20);
+}
+
+.aiep-math-item .aiep-num {
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  border-radius: 9px;
+  margin-top: 2px;
+}
+
+.aiep-math-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.aiep-math-item b {
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.aiep-math-item span {
+  font-size: 17px;
+  line-height: 1.4;
+  color: #c3d8f4;
+  word-break: keep-all;
+}
+
+.aiep-math-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(13, 148, 136, 0.20);
+  border: 1px solid rgba(94, 234, 212, 0.38);
+  font-size: 17px;
+  font-weight: 700;
+  color: #ccfbf1;
+  word-break: keep-all;
+}
+
+.aiep-math-tip a {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.aiep-math-tip a:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* EBS 문항 제공 서비스 대시보드 포커스 박스 */
+.aiep-ebs-focus {
+  position: absolute;
+  left: 29.1%;
+  top: 23.5%;
+  width: 12.6%;
+  height: 35.6%;
+  border-radius: 12px;
+  border: 3.5px solid #2dd4bf;
+  box-shadow: 0 0 0 9999px rgba(5, 13, 30, 0.44), 0 0 26px rgba(45, 212, 191, 0.65);
+  pointer-events: none;
+}
+
+/* 하단 1줄 비교 요약 띠 */
+.aiep-math-summary {
+  margin-top: 14px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: rgba(11, 24, 52, 0.80);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  font-size: 17px;
+  font-weight: 650;
+  color: #bfd6f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.aiep-math-summary strong {
+  color: #7dd3fc;
+  font-weight: 850;
+}
